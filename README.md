@@ -22,9 +22,9 @@ npm test
 
 The Playwright configuration uses Chrome at its usual Windows installation path. Set `CHROME_PATH` to another Chromium executable when needed. Start the development server before running tests. Set `PATHFLOW_TEST_URL` if the server uses a different port.
 
-The production origin is configured in `astro.config.mjs`. `src/content.config.ts` validates build-time content, and the shared editorial layout applies canonical URLs, social metadata, breadcrumbs and JSON-LD. Published flagship entries generate static pages. Published legacy entries retain their production URLs. Drafts and experiments stay out of routes, sitemaps and public discovery files.
+The canonical site is configured in `astro.config.mjs`. `src/content.config.ts` validates build-time content, and the shared editorial layout applies canonical URLs, social metadata, breadcrumbs and JSON-LD. Published entries generate static pages at their canonical paths. Previously published articles, topic archives and retained pages are shipped in the same artifact. Drafts and experiments stay out of routes, sitemaps and public discovery files.
 
-Run `npm run build` and `npm run validate:seo` to check the static SEO and migration contract. The [production inventory and route ownership plan](docs/seo-migration.md) documents how to verify a composite preview before any cutover. The [content backlog](docs/content-backlog.md) records the publication evidence required for each planned page.
+Run `npm run build` and `npm run validate:seo` to check the static SEO and migration contract. The manual [Pages workflow](.github/workflows/deploy-pages.yml) publishes the flagship artifact. The [production inventory and route ownership plan](docs/seo-migration.md) documents the edge route, verification and rollback. The [content backlog](docs/content-backlog.md) records the publication evidence required for each planned page.
 
 ## Product gallery lab
 

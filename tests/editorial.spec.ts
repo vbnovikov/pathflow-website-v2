@@ -27,7 +27,8 @@ test('the public catalogue and journal link to the right owners', async ({ page,
   await expect(page.getByRole('link', { name: /Pathfinder/ })).toHaveCount(0);
   await expect(page.locator('img[srcset]')).toHaveCount(1);
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Resources' }).click();
-  await expect(page.getByRole('link', { name: /What to Document Before an Automation Consultant Leaves/ })).toHaveAttribute('href', 'https://getpathflow.com/resources/automation-consultant-handoff-documentation/');
+  await page.getByRole('link', { name: /What to Document Before an Automation Consultant Leaves/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'What to Document Before an Automation Consultant Leaves' })).toBeVisible();
   const catalogue = await request.get('/products.json');
   expect(catalogue.ok()).toBe(true);
   expect((await catalogue.json()).products.map(({ id }: { id: string }) => id).sort()).toEqual(['acquisitions', 'documents', 'platform']);

@@ -7,8 +7,7 @@ import EditorialLinks from '../components/EditorialLinks.astro';
 import PrecisionCTA from '../components/PrecisionCTA.astro';
 import { bookingUrl } from '../content/homepage';
 import { alpineSources } from '../scene/assets';
-import { absolute, editorialHref, getEditorial, portfolio, productHref, sections, type EditorialCollection, type EditorialEntry } from '../content/editorial';
-import migration from '../../migration/manifest.json';
+import { absolute, editorialSnapshot, getEditorial, portfolio, productHref, sections, type EditorialCollection, type EditorialEntry } from '../content/editorial';
 
 type Document = { kind: 'directory'; collection: EditorialCollection } | { kind: 'entry'; entry: EditorialEntry } | { kind: 'products' };
 
@@ -19,15 +18,15 @@ export const getStaticPaths = (async () => {
     route(portfolio.path, { kind: 'products' }),
     ...Object.entries(sections).filter(([collection]) => published.some(entry => entry.collection === collection))
       .map(([collection, section]) => route(section.path, { kind: 'directory', collection: collection as EditorialCollection })),
-    ...published.filter(entry => entry.data.delivery === 'flagship')
-      .map(entry => route(entry.data.canonical, { kind: 'entry', entry })),
+    ...published.map(entry => route(entry.data.canonical, { kind: 'entry', entry })),
   ];
 }) satisfies GetStaticPaths;
 
 const page = Astro.props as Document;
 const { published, products, related } = await getEditorial();
 const entry = page.kind === 'entry' ? page.entry : undefined;
-const { Content } = entry ? await render(entry) : { Content: undefined };
+const snapshot = entry && editorialSnapshot(entry);
+const { Content } = entry && !snapshot ? await render(entry) : { Content: undefined };
 const section = page.kind === 'directory' ? sections[page.collection] : entry ? sections[entry.collection] : portfolio;
 const title = entry?.data.title ?? section.title;
 const description = entry?.data.description ?? section.description;
@@ -48,8 +47,8 @@ const entity = entry?.collection === 'services' ? { '@type': 'Service', name: ti
   } : undefined;
 
 const formatDate = (date: string) => new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date));
-const describe = (record: EditorialEntry) => ({ name: record.data.title, href: editorialHref(record), description: record.data.description, detail: record.data.date && formatDate(record.data.date) });
-const directory = page.kind === 'directory' ? published.filter(record => record.collection === page.collection)
+const describe = (record: EditorialEntry) => ({ name: record.data.title, href: record.data.canonical, description: record.data.description, detail: record.data.date && formatDate(record.data.date) });
+const directory = page.kind === 'directory' ? published.filter(record => record.collection === page.collection && !record.data.archive)
   .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || a.data.title.localeCompare(b.data.title)).map(describe) : [];
 const relatedLinks = entry ? related(entry).flatMap(record => {
   if (record.collection !== 'products') return [describe(record)];
@@ -59,17 +58,18 @@ const relatedLinks = entry ? related(entry).flatMap(record => {
 const platformLinks = products.find(record => record.id === 'platform');
 const platformCapabilities = platformLinks ? related(platformLinks).flatMap(record =>
   record.collection === 'solutions' && record.id !== 'platform' ? [describe(record)] : []) : [];
-const topics = migration.routes.filter(({ path, action }) => action === 'retain-legacy' && path.startsWith('/resources/topics/'))
-  .map(({ path }) => ({ path: absolute(path), name: path.split('/')[3]!.replaceAll('-', ' ') }));
+const topics = published.filter(record => record.collection === 'resources' && record.data.archive)
+  .map(({ data }) => ({ path: data.canonical, name: data.canonical.split('/')[3]!.replaceAll('-', ' ') }))
+  .sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <EditorialLayout heading={title} title={`${title} | Pathflow`} description={description} canonical={canonical}
-  breadcrumbs={breadcrumbs} type={entry ? 'WebPage' : 'CollectionPage'} date={entry?.data.date} image={heroImage} entity={entity}>
+  breadcrumbs={breadcrumbs} type={entry && !entry.data.archive ? 'WebPage' : 'CollectionPage'} date={entry?.data.date} image={heroImage} entity={entity}>
   {heroImage && <EditorialImage slot="lead-media" image={heroImage} srcset={page.kind === 'products' ? alpineSources : undefined} />}
-  {entry && Content && (
-    <article class="editorial-section editorial-copy" aria-label={title}>
+  {entry && (Content || snapshot) && (
+    <article class:list={['editorial-section editorial-copy', { 'editorial-snapshot': Boolean(snapshot) }]} aria-label={title}>
       {entry.data.date && <time datetime={entry.data.date}>{formatDate(entry.data.date)}</time>}
-      <Content />
+      {snapshot ? <Fragment set:html={snapshot} /> : Content && <Content />}
     </article>
   )}
   {entry && entry.data.links.length > 0 && (

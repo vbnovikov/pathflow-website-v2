@@ -3,7 +3,7 @@ import inventory from '../docs/production-inventory.json' with { type: 'json' };
 import manifest from '../migration/manifest.json' with { type: 'json' };
 
 const host = process.argv[2];
-assert(host, 'Pass the URL of a composite preview that serves the new flagship and both retained origins.');
+assert(host, 'Pass the URL of an apex or preview that serves the flagship and Acquisitions.');
 const base = new URL(host);
 const request = (path, options) => fetch(new URL(path, base), { redirect: 'manual', signal: AbortSignal.timeout(18_000), ...options });
 const canonical = (page) => page.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
@@ -69,7 +69,7 @@ checks.push(['/sitemap.xml', async () => {
   const response = await request('/sitemap.xml');
   assert.equal(response.status, 200);
   const children = locs(await response.text());
-  assert.deepEqual(new Set(children.map(url => new URL(url).pathname)), new Set(['/sitemap-0.xml', '/sitemap-legacy.xml', '/acquisitions/sitemap.xml']));
+  assert.deepEqual(new Set(children.map(url => new URL(url).pathname)), new Set(['/sitemap-0.xml', '/acquisitions/sitemap.xml']));
   const visible = new Set();
   for (const url of children) {
     const sitemap = await request(new URL(url).pathname);

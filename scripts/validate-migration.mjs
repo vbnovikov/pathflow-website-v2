@@ -18,13 +18,11 @@ const getTags = (html, type) => Array.from(html.matchAll(new RegExp(`<${type}\\b
 const existing = new Set(inventory.sitemaps.flagship.map(url => new URL(url).pathname));
 assert.equal(existing.size, manifest.routes.length, 'Every observed flagship sitemap entry has a manifest decision');
 const local = new Set(manifest.newRoutes);
-const legacy = new Set(manifest.legacyDiscovery);
 for (const { path, action } of manifest.routes) {
   assert(existing.delete(path), `Unknown or duplicate legacy path ${path}`);
-  assert(['preserve', 'migrate', 'retain-legacy'].includes(action));
-  const retained = action === 'retain-legacy';
-  assert.equal(routeFor(path).owner, retained ? 'legacy' : 'flagship', path);
-  (retained ? legacy : local).add(path);
+  assert(['preserve', 'migrate'].includes(action));
+  assert.equal(routeFor(path).owner, 'flagship', path);
+  local.add(path);
 }
 assert.equal(existing.size, 0);
 const ownedByAcquisitions = new Set(manifest.independent);
@@ -34,34 +32,35 @@ for (const path of [...ownedByAcquisitions, '/acquisitions', '/acquisitions/asse
 assert.deepEqual([...ownedByAcquisitions].sort(), [...inventory.sitemaps.acquisitions.map(url => new URL(url).pathname), '/acquisitions/sitemap.xml'].sort());
 
 for (const { from, to, status } of manifest.redirects) {
-  assert([301, 308].includes(status) && (local.has(to) || legacy.has(to)), `Invalid redirect ${from}`);
-  assert(!local.has(from) && !legacy.has(from) && !ownedByAcquisitions.has(from), `Redirect shadows a canonical ${from}`);
+  assert([301, 308].includes(status) && local.has(to), `Invalid redirect ${from}`);
+  assert(!local.has(from) && !ownedByAcquisitions.has(from), `Redirect shadows a canonical ${from}`);
   for (const variant of [from, `${from}/`]) {
     const response = handleMigrationRequest(new Request(`${origin}${variant}?ref=validation`), {});
     assert.equal(response.status, status);
     assert.equal(response.headers.get('location'), `${origin}${to}?ref=validation`);
   }
 }
-for (const path of [...local, ...legacy].filter(path => path !== '/' && path.endsWith('/'))) {
+for (const path of [...local].filter(path => path !== '/' && path.endsWith('/'))) {
   assert.deepEqual(routeFor(path.slice(0, -1)), { status: 308, to: path });
   assert.deepEqual(routeFor(path + 'index.html'), { status: 308, to: path });
 }
-for (const path of manifest.legacyAssets) assert.equal(routeFor(new URL(path, origin).pathname).owner, 'legacy', path);
-assert.equal(routeFor('/assets/future.css').owner, 'legacy');
-
 const files = (await readdir(dist, { recursive: true, withFileTypes: true })).filter(item => item.isFile())
   .map(file => relativePath(fileURLToPath(dist), join(file.parentPath, file.name)));
 const relative = new Set(files.map(path => '/' + path.replaceAll('\\', '/').replace(/^\/+/, '')));
 assert(![...relative].some(path => /^\/(?:lab|preview)(?:\/|$)/.test(path) ||
-  [...manifest.reservedPrefixes, ...manifest.legacyAssetPrefixes].some(prefix => path.startsWith(prefix))),
+  manifest.reservedPrefixes.some(prefix => path.startsWith(prefix))),
 'The production build contains a private or separately owned route');
+for (const path of [...manifest.legacyDiscovery, ...manifest.legacyAssets]) {
+  const pathname = new URL(path, origin).pathname;
+  assert.equal(routeFor(pathname).owner, 'flagship', path);
+  assert(relative.has(pathname), `The build is missing the preserved file ${pathname}`);
+}
 
 const productionPages = new Set([...relative].filter(path => path.endsWith('/index.html')).map(path => path.slice(0, -'index.html'.length)));
 assert.deepEqual(productionPages, local, 'The generated pages must match the migration manifest');
 assert.equal((await read('/404.html')).includes('noindex,follow'), true);
 assert.deepEqual(new Set(urls(await read('/sitemap-0.xml'))), new Set([...local].map(absolute)), 'Flagship sitemap lists exactly the indexable pages');
-assert.deepEqual(new Set(urls(await read('/sitemap-legacy.xml'))), new Set([...legacy].filter(path => path.endsWith('/')).map(absolute)), 'Retained canonical URLs stay discoverable');
-const sitemapChildren = new Set(['/sitemap-0.xml', '/sitemap-legacy.xml', '/acquisitions/sitemap.xml'].map(absolute));
+const sitemapChildren = new Set(['/sitemap-0.xml', '/acquisitions/sitemap.xml'].map(absolute));
 for (const path of ['/sitemap.xml', '/sitemap-index.xml']) assert.deepEqual(new Set(urls(await read(path))), sitemapChildren);
 assert.match(await read('/robots.txt'), /Sitemap: https:\/\/getpathflow\.com\/sitemap\.xml/);
 
@@ -107,7 +106,7 @@ for (const [path, html] of pages) {
     const url = new URL(href, absolute(path));
     if (url.origin !== origin) continue;
     const { pathname } = url;
-    assert(local.has(pathname) || legacy.has(pathname) || ownedByAcquisitions.has(pathname) || relative.has(pathname), `${path} links to missing ${href}`);
+    assert(local.has(pathname) || ownedByAcquisitions.has(pathname) || relative.has(pathname), `${path} links to missing ${href}`);
     if (url.hash && pages.has(pathname)) {
       const id = decodeURIComponent(url.hash.slice(1));
       assert(pages.get(pathname).includes(`id="${id}"`), `${path} links to missing fragment ${href}`);
@@ -124,4 +123,4 @@ const llms = await read('/llms.txt');
 for (const product of publishedProducts) assert(llms.includes(product.destination), `llms.txt omits ${product.id}`);
 for (const product of products.filter(product => product.maturity !== 'published')) assert(!llms.includes(`[${product.name}]`), `llms.txt lists ${product.id}`);
 assert((await stat(new URL('404.html', dist))).isFile());
-console.log(`Validated ${pages.size} static pages, ${legacy.size} retained paths, ${manifest.redirects.length} aliases and the Acquisitions boundary.`);
+console.log(`Validated ${pages.size} static pages, ${manifest.redirects.length} aliases, preserved assets and the Acquisitions boundary.`);

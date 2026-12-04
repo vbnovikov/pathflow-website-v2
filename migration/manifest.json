@@ -4,12 +4,10 @@
   "reservedPrefixes": [
     "/acquisitions"
   ],
-  "legacyAssetPrefixes": [
-    "/assets/"
-  ],
   "homepageFragments": [
     "care",
-    "connections"
+    "connections",
+    "services"
   ],
   "legacyDiscovery": [
     "/feed.xml"
@@ -21,11 +19,11 @@
     },
     {
       "path": "/businesses/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/consultants/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/services/",
@@ -41,7 +39,7 @@
     },
     {
       "path": "/solutions/architecture/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/solutions/documents/",
@@ -49,11 +47,11 @@
     },
     {
       "path": "/platform/mcp/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/platform/handoffs/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/",
@@ -61,155 +59,155 @@
     },
     {
       "path": "/resources/topics/highlevel/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/gohighlevel/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/ghl/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/github/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/github-actions/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/self-hosted-runners/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/n8n/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/infrastructure/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/automation/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/security/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/mcp/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/devops/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/agents/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/delivery/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/cloud/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/web/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/crm/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/operations/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/ai-usage-limits/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/architecture/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/ci-cd/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/client-delivery/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/crm-automation/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/deployment-infrastructure/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/gohighlevel-project-management/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/incident-analysis/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/lead-intake/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/reliability/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/topics/workflow-automation/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/cve-2026-79748-mcp-registry-remote-shell/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/highlevel-project-management-crm-client-delivery/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/github-self-hosted-runner-brownouts-2026/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/github-outage-retry-storm-workflow-design/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/zapier-vs-n8n-client-automation/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/automation-consultant-handoff-documentation/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/connect-website-lead-forms-to-crm/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/secure-client-vps-before-deployment/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/resources/your-vps-is-running-xmrig-now-what/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/work/",
@@ -241,15 +239,15 @@
     },
     {
       "path": "/services/dashboards-reporting/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/services/managed-automation/",
-      "action": "retain-legacy"
+      "action": "migrate"
     },
     {
       "path": "/services/n8n-automation/",
-      "action": "retain-legacy"
+      "action": "migrate"
     }
   ],
   "independent": [
@@ -361,7 +359,10 @@
   ],
   "pendingConsolidations": [
     {
-      "paths": ["/resources/topics/gohighlevel/", "/resources/topics/ghl/"],
+      "paths": [
+        "/resources/topics/gohighlevel/",
+        "/resources/topics/ghl/"
+      ],
       "candidate": "/resources/topics/highlevel/",
       "review": "Compare archive membership and existing search and referral evidence before merging. Preserve all three until review."
     }

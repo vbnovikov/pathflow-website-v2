@@ -20,8 +20,8 @@ export const portfolio = {
 } as const;
 
 export const absolute = (path: string) => new URL(path, origin).href;
-export const editorialHref = (entry: EditorialEntry) =>
-  entry.data.delivery === 'legacy' ? absolute(entry.data.canonical) : entry.data.canonical;
+const snapshots = import.meta.glob<string>('./published/*.html', { eager: true, query: '?raw', import: 'default' });
+export const editorialSnapshot = (entry: EditorialEntry) => entry.data.snapshot && snapshots[`./published/${entry.data.snapshot}.html`];
 
 export function productHref(url: string) {
   const destination = new URL(url);
@@ -44,7 +44,7 @@ export async function getEditorial() {
       throw new Error(`Reserved or duplicate editorial route ${path}`);
     }
     paths.add(path);
-    if (entry.data.maturity === 'published' && entry.data.delivery === 'flagship' && !entry.body?.trim()) {
+    if (entry.data.maturity === 'published' && !entry.body?.trim() && !editorialSnapshot(entry)) {
       throw new Error(`Published page ${path} requires editorial content.`);
     }
   }

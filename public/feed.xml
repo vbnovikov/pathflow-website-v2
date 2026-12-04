@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Pathflow Resources</title>
+    <link>https://getpathflow.com/resources/</link>
+    <description>Guides and field notes for connected systems, automation, infrastructure, and client delivery.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 01 Sep 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>CVE-2026-79748: Your MCP Registry Might Be a Remote Shell</title>
+      <link>https://getpathflow.com/resources/cve-2026-79748-mcp-registry-remote-shell/</link>
+      <guid isPermaLink="true">https://getpathflow.com/resources/cve-2026-79748-mcp-registry-remote-shell/</guid>
+      <description>CVE-2026-79748 turned MCPHub server configuration into remote command execution. Here is what consultants should check before deploying shared MCP infrastructure.</description>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+      <category>Security</category><category>MCP</category><category>Agents</category><category>Infrastructure</category><category>MCPHub</category><category>CVE-2026-79748</category><category>Client infrastructure</category>
+    </item>
+    <item>
+      <title>HighLevel Now Has Project Management. Should Your CRM Also Run Client Delivery?</title>
+      <link>https://getpathflow.com/resources/highlevel-project-management-crm-client-delivery/</link>
+      <guid isPermaLink="true">https://getpathflow.com/resources/highlevel-project-management-crm-client-delivery/</guid>
+      <description>HighLevel Project Management brings CRM-linked tasks, Spaces, Lists, Kanban views, and AI spend controls into sharper focus. Here is how to choose the right boundary for client delivery work.</description>
+      <pubDate>Tue, 25 Aug 2026 00:00:00 GMT</pubDate>
+      <category>CRM</category><category>Delivery</category><category>Automation</category><category>Operations</category><category>HighLevel</category><category>GoHighLevel</category><category>GHL</category><category>GoHighLevel project management</category><category>Client delivery</category><category>AI usage limits</category>
+    </item>
+    <item>
+      <title>GitHub's 8-Hour Outage Is a Workflow Design Lesson: Retries Can Make Failures Worse</title>
+      <link>https://getpathflow.com/resources/github-outage-retry-storm-workflow-design/</link>
+      <guid isPermaLink="true">https://getpathflow.com/resources/github-outage-retry-storm-workflow-design/</guid>
+      <description>GitHub's August 17 outage showed how retries can amplify failures. Design safer n8n and automation workflows with backoff, jitter, retry budgets, idempotency and queue limits.</description>
+      <pubDate>Sat, 22 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Automation</category><category>Reliability</category><category>n8n</category><category>Architecture</category><category>Incident Analysis</category>
+    </item>
+    <item>
+      <title>GitHub Self-Hosted Runner Brownouts Start August 24: Check Your Deployment Infrastructure</title>
+      <link>https://getpathflow.com/resources/github-self-hosted-runner-brownouts-2026/</link>
+      <guid isPermaLink="true">https://getpathflow.com/resources/github-self-hosted-runner-brownouts-2026/</guid>
+      <description>GitHub begins brownouts for outdated self-hosted Actions runners on August 24, 2026. Check runner versions, update behavior, deployment tests and fallback plans before enforcement.</description>
+      <pubDate>Sat, 22 Aug 2026 00:00:00 GMT</pubDate>
+      <category>DevOps</category><category>Infrastructure</category><category>Operations</category><category>GitHub Actions</category><category>Self-hosted runners</category><category>CI/CD</category><category>Deployment infrastructure</category>
+    </item>
+    <item>
+      <title>Your VPS is running XMRig. Now what?</title>
+      <link>https://getpathflow.com/resources/your-vps-is-running-xmrig-now-what/</link>
+      <guid isPermaLink="true">https://getpathflow.com/resources/your-vps-is-running-xmrig-now-what/</guid>
+      <description>A practical incident-response field note for unauthorized cryptomining on a client VPS.</description>
+      <pubDate>Sun, 16 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Security</category><category>Infrastructure</category><category>Operations</category><category>Cloud</category><category>Incident response</category>
+    </item>
+    <item>
+      <title>How to Secure a Client VPS Before You Deploy Anything</title>
+      <link>https://getpathflow.com/resources/secure-client-vps-before-deployment/</link>
+      <guid isPermaLink="true">https://getpathflow.com/resources/secure-client-vps-before-deployment/</guid>
+      <description>A practical baseline for access, network exposure, patching, containers, secrets, backups, monitoring and operational ownership before a client workload goes live.</description>
+      <pubDate>Sun, 16 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Security</category><category>Infrastructure</category><category>Operations</category><category>Cloud</category><category>DevOps</category>
+    </item>
+    <item>
+      <title>How to Connect Website Lead Forms Directly to a CRM</title>
+      <link>https://getpathflow.com/resources/connect-website-lead-forms-to-crm/</link>
+      <guid isPermaLink="true">https://getpathflow.com/resources/connect-website-lead-forms-to-crm/</guid>
+      <description>A practical pattern for sending public website leads securely into the system where they will actually be worked.</description>
+      <pubDate>Sun, 16 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Integrations</category><category>Web</category><category>CRM</category><category>Automation</category><category>Security</category><category>Websites</category><category>Lead intake</category>
+    </item>
+    <item>
+      <title>What to Document Before an Automation Consultant Leaves</title>
+      <link>https://getpathflow.com/resources/automation-consultant-handoff-documentation/</link>
+      <guid isPermaLink="true">https://getpathflow.com/resources/automation-consultant-handoff-documentation/</guid>
+      <description>A practical handoff guide for automation systems that need to survive beyond the person who originally built them.</description>
+      <pubDate>Sun, 16 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Delivery</category><category>Automation</category><category>Security</category><category>Operations</category><category>Handoff</category><category>Documentation</category>
+    </item>
+    <item>
+      <title>Zapier vs n8n for Client Automation: Which Should You Actually Deliver?</title>
+      <link>https://getpathflow.com/resources/zapier-vs-n8n-client-automation/</link>
+      <guid isPermaLink="true">https://getpathflow.com/resources/zapier-vs-n8n-client-automation/</guid>
+      <description>Both can automate client work. The more important question is what happens after the automation is delivered.</description>
+      <pubDate>Sun, 16 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Automation</category><category>Delivery</category><category>Client delivery</category><category>Infrastructure</category>
+    </item>
+  </channel>
+</rss>

@@ -27,14 +27,11 @@ export default {
     const url = new URL(request.url);
     const preview = url.origin !== apex;
     try {
-      const legacy = current => preview ? forwardPublicFile(current, apex) : fetch(current, { redirect: 'manual' });
       const acquisitions = current => env.ACQUISITIONS.fetch(current);
       const isRead = request.method === 'GET' || request.method === 'HEAD';
-      const response = !isRead && !preview && !url.pathname.startsWith('/acquisitions')
-        ? await legacy(request)
-        : !isRead && preview
-          ? new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
-          : await handleMigrationRequest(request, { flagship: current => serveFlagship(current, env.FLAGSHIP_URL), legacy, acquisitions });
+      const response = !isRead && !url.pathname.startsWith('/acquisitions')
+        ? new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
+        : await handleMigrationRequest(request, { flagship: current => serveFlagship(current, env.FLAGSHIP_URL), acquisitions });
 
       if (!preview) return response;
       const result = new Response(response.body, response);

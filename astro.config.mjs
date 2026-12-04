@@ -16,6 +16,6 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [sitemap({
     filter: url => !/^\/(?:404|lab|preview|acquisitions)(?:[/.]|$)/.test(new URL(url).pathname),
-    customSitemaps: ['https://getpathflow.com/sitemap-legacy.xml', 'https://getpathflow.com/acquisitions/sitemap.xml'],
+    customSitemaps: ['https://getpathflow.com/acquisitions/sitemap.xml'],
   }), localLab],
 });

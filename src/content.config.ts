@@ -17,7 +17,8 @@ const editorial = z.object({
   description: z.string().min(1),
   canonical: z.string().regex(/^\/(?:[a-z0-9-]+\/)+$/),
   maturity: z.enum(['published', 'draft', 'experimental']),
-  delivery: z.enum(['flagship', 'legacy']).default('flagship'),
+  snapshot: z.string().regex(/^[a-z0-9-]+$/).optional(),
+  archive: z.boolean().default(false),
   date: z.iso.date().optional(),
   image: z.object({
     src: z.string().startsWith('/images/'), alt: z.string().min(1),

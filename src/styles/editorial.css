@@ -50,6 +50,13 @@
 .editorial-copy ol { padding-inline-start: 1.45rem; }
 .editorial-copy li { padding-inline-start: 0.4rem; }
 .editorial-copy li + li { margin-top: 0.5rem; }
+.editorial-snapshot > * + *, .editorial-snapshot section + section { margin-top: 2rem; }
+.editorial-snapshot h3 { color: var(--ink); line-height: 1.3; }
+.editorial-snapshot img { height: auto; }
+.editorial-snapshot pre, .editorial-snapshot table { display: block; max-width: 100%; overflow-x: auto; }
+.editorial-snapshot pre { padding: 1rem; border: 1px solid var(--rule); background: #091320; }
+.editorial-snapshot :is(th, td) { padding: 0.55rem; border-bottom: 1px solid var(--rule); text-align: left; }
+.editorial-snapshot blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 1px solid var(--blue); }
 .editorial-topic-list { display: flex; flex-wrap: wrap; gap: 0.8rem 1.25rem; list-style: none; padding: 0; }
 
 @media (max-width: 740px) {

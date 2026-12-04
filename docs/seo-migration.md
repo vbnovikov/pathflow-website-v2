@@ -8,8 +8,7 @@ Observed December 4, 2026. The original flagship source is `PathflowSystems/Path
 
 | Owner | Candidate handling |
 | --- | --- |
-| Flagship | `/` preserves the homepage route. Twelve existing canonical pages migrate in place, including `/services/`, `/products/`, `/resources/`, `/work/`, five service details, `/solutions/documents/`, `/platform/` and the Farm Financing Ontario case study. Three new pages cover the solutions and integrations directories and HighLevel. |
-| Legacy flagship | Preserve 46 canonical pages through the original site until their full content is migrated. These include all nine journal articles, 29 topic archives and eight service or solution pages. Preserve `/feed.xml`, the `/assets/` namespace and the known published asset paths through the same origin. |
+| Flagship | `pathflow-website-v2` serves the homepage and all 58 other previously published flagship routes. The build includes all nine journal articles, 29 topic archives, `/feed.xml` and the known published assets at their existing paths. Three new pages cover the solutions and integrations directories and HighLevel. |
 | Acquisitions marketing | The existing Worker matches `getpathflow.com/acquisitions*`. Keep the entire match with that Worker, including its explicit handling of invalid paths, HTML, redirects, assets, pricing and sitemap. The landing page canonical ends with `/`. The other three canonicals have no trailing slash. |
 | Application hosts | Keep application traffic on its current host. The public destination for Acquisitions is the marketing page. `acquisitions.getpathflow.com` remains its application URL. |
 | Original aliases | The route policy issues HTTP `301` on both slash variants of the 14 aliases recorded by the original repo. Production currently returns a slash-normalization `301` followed by a `200` alias page for those observed no-slash requests. The candidate resolves each alias directly to the existing final canonical. |
@@ -17,16 +16,16 @@ Observed December 4, 2026. The original flagship source is `PathflowSystems/Path
 
 The [migration manifest](../migration/manifest.json) lists the observed route set and its handling. The [route policy](../migration/route-policy.mjs) implements the redirect response and upstream selection. Keep Acquisitions first in the routing order. The existing independent Worker owns its redirects, and the Acquisitions contact Worker keeps its separate origin. [Acquisitions sitemap](https://getpathflow.com/acquisitions/sitemap.xml), [Acquisitions router configuration](https://github.com/vbnovikov/pathflow-acquisitions-website/blob/main/workers/acquisitions-router/wrangler.toml).
 
-The `/sitemap.xml` address becomes a sitemap index. It lists the new static pages, the still-served legacy URLs and the independently maintained Acquisitions sitemap. Each HTML canonical belongs in one child sitemap. The original RSS address continues to serve the nine published items. The Astro build generates the new site’s own static pages and assets, including `404.html`.
+The `/sitemap.xml` address is a sitemap index for the complete flagship and the independently maintained Acquisitions sitemap. Each HTML canonical belongs in one child sitemap. The original RSS address serves the nine published items. The Astro build includes `404.html` and all known existing flagship pages and assets. The previously published body snapshots in `src/content/published/` use the editorial layout with the original links, headings and sources, and load without the original application bundle.
 
 ## Preflight and cutover
 
 1. Build the candidate and run `npm run validate:seo`. This checks the generated routes, all same-site links, metadata, JSON-LD, sitemap ownership, production indexing boundaries, and the redirect policy.
-2. Configure a private composite preview with distinct origins or service bindings for the next flagship and retained legacy site. Use an origin address that resolves directly to each upstream when `getpathflow.com` is switched. Keep the Acquisitions route on its existing Worker. When previewing the router in isolation, pass its Acquisitions callback to the current independent service. Return upstream redirects and statuses intact. Avoid an SPA rewrite to `/index.html` for missing routes.
-3. Run `npm run verify:cutover -- https://<composite-preview>`. This checks the full known page set plus real redirects, legacy assets, child sitemaps, RSS and 404s. Review title, content and social-image parity for updated pages. Use the live crawler and edge checks below on the composite candidate as it will run in production.
-4. Review Search Console, referral and edge logs for unlisted routes before approving a switch. Confirm both the retained origin and Acquisitions will remain available behind their own routing. Preserve the old routing configuration for rollback.
+2. Run the manual GitHub Pages workflow. Validate the artifact behind `pathflow-flagship-router` on its preview hostname, which serves `X-Robots-Tag: noindex, nofollow`. The router uses the project Pages origin for every flagship request and the existing Acquisitions service binding for its independent prefix.
+3. Run `npm run verify:cutover -- https://<preview>`. This checks the full known page set plus real redirects, existing assets, child sitemaps, RSS and 404s. Review title, content and social-image parity for updated pages.
+4. Attach the router to `getpathflow.com/*`. The existing `getpathflow.com/acquisitions*` route remains with its Worker. Run the same HTTP verification against the apex and inspect crawler responses. Check Search Console, referrals and edge logs for previously unknown URLs.
 
-GitHub Pages can serve Astro’s static artifact and `404.html`. The edge supplies the permanent redirects and selects the legacy or independent origin. The repository does not contain a deployment workflow or activate Pages. The current root deployment remains in service.
+GitHub Pages serves the Astro artifact. The edge implements permanent redirects and serves the flagship’s HTTP 404 response. Production traffic requires only the new Pages artifact and the separate Acquisitions Worker. Rollback removes the `getpathflow.com/*` route for `pathflow-flagship-router` while preserving the more specific Acquisitions route.
 
 ## SEO and crawler observations
 
