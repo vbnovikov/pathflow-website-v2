@@ -1,0 +1,103 @@
+---
+import { exhibits } from '../gallery/catalog';
+import '../gallery/gallery.css';
+
+interface Props { lab?: boolean }
+const { lab = false } = Astro.props;
+const total = String(exhibits.length).padStart(2, '0');
+const instructionsId = lab ? 'gallery-lab-instructions' : 'products-gallery-instructions';
+---
+
+<div class="gallery" data-gallery data-gallery-lab={lab ? true : undefined}>
+  <p class="gallery-instructions" id={instructionsId}>Drag or use the arrow keys to browse.</p>
+  <div class="gallery-stage" data-gallery-stage role="region" aria-label="Interactive product gallery" aria-describedby={instructionsId} tabindex="-1">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+
+  <div class="gallery-desk">
+    <ol class="gallery-catalog" data-gallery-catalog aria-label="Pathflow exhibits" tabindex="0">
+      {exhibits.map((product, index) => (
+        <li
+          class="exhibit"
+          id={lab ? undefined : product.id}
+          tabindex={lab ? undefined : -1}
+          data-exhibit={product.id}
+          data-name={product.name}
+          data-purpose={product.purpose}
+          data-ink={product.ink}
+          style={`--exhibit-ink:${product.ink}`}
+        >
+          <article>
+            <figure class="exhibit-cover">
+              <img src={product.cover} alt="" width="540" height="810" decoding="async" loading={lab && index === 0 ? 'eager' : 'lazy'} />
+              <span aria-hidden="true" class="print-title">{product.name}</span>
+            </figure>
+            <div class="exhibit-detail">
+              <div>
+                <p class="exhibit-purpose">{product.purpose}</p>
+                {lab ? <h2>{product.name}</h2> : <h3>{product.name}</h3>}
+              </div>
+              <div class="exhibit-copy">
+                <p>{product.description}</p>
+                {product.href ? <a href={product.href}>Visit Pathflow {product.name} <span aria-hidden="true">↗</span></a> : lab && (
+                  <a href={`/#${product.id}`}>View {product.name} on the flagship <span aria-hidden="true">↗</span></a>
+                )}
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
+
+    <div class="gallery-controls" aria-label="Gallery controls">
+      <button type="button" data-gallery-step="-1" aria-label="Previous product">←</button>
+      <span aria-hidden="true"><span data-gallery-counter>01</span> / {total}</span>
+      <button type="button" data-gallery-step="1" aria-label="Next product">→</button>
+    </div>
+  </div>
+
+  <nav class="gallery-index" aria-label="Exhibit index">
+    <ol>
+      {exhibits.map((product, index) => (
+        <li>
+          <button type="button" data-gallery-index={index}>
+            <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {product.name}
+          </button>
+        </li>
+      ))}
+    </ol>
+  </nav>
+  <p class="gallery-sr" data-gallery-status role="status"></p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-gallery]:not([data-gallery-lab])')) {
+    let disposed = false;
+    let gallery: ReturnType<typeof import('../gallery/controller').mountGallery>;
+    const destination = document.getElementById(window.location.hash.slice(1));
+    const portfolio = root.closest('#products');
+    async function start() {
+      observer.disconnect();
+      const { mountGallery } = await import('../gallery/controller');
+      if (disposed) return;
+      if (destination && destination === portfolio && window.location.hash === '#products') {
+        const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+        if (navigation?.type !== 'back_forward' && destination.getBoundingClientRect().top > innerHeight * 0.75) {
+          destination.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      }
+      gallery = mountGallery(root);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) void start();
+    }, { rootMargin: '240px' });
+    if (destination && (destination === portfolio || root.contains(destination))) void start();
+    else observer.observe(root);
+    window.addEventListener('pagehide', event => {
+      if (event.persisted) return;
+      disposed = true;
+      observer.disconnect();
+      gallery?.dispose();
+    });
+  }
+</script>

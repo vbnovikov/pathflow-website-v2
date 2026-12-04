@@ -1,0 +1,37 @@
+---
+import { caseStudy } from '../content/homepage';
+---
+
+<section class="featured section-shell" id="work" aria-labelledby="work-title">
+  <article class="case-study">
+    <div class="case-copy">
+      <h2 id="work-title">{caseStudy.name}</h2>
+      <p>{caseStudy.description}</p>
+      <a class="text-link" href={caseStudy.url}>Read the case study <span aria-hidden="true">↗</span></a>
+    </div>
+    <fieldset class="case-views">
+      <legend class="visually-hidden">Explore the project</legend>
+      <input class="visually-hidden" type="radio" name="case-view" id="view-site" checked />
+      <input class="visually-hidden" type="radio" name="case-view" id="view-flow" />
+      <div class="case-selector">
+        <label for="view-site">Website</label>
+        <label for="view-flow">Lead intake flow</label>
+      </div>
+      <div class="case-stage">
+        <figure class="site-view">
+          <a class="site-capture" href={caseStudy.website} aria-label="Visit the Farm Financing Ontario website">
+            <img src={caseStudy.image} alt="Farm Financing Ontario homepage in forest green and cream" width="1080" height="638" loading="lazy" decoding="async" />
+          </a>
+        </figure>
+        <figure class="flow-view">
+          <figcaption>From inquiry to CRM</figcaption>
+          <ol>
+            {caseStudy.leadPath.map(({ name, detail }) => (
+              <li><strong>{name}</strong><span>{detail}</span></li>
+            ))}
+          </ol>
+        </figure>
+      </div>
+    </fieldset>
+  </article>
+</section>

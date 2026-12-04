@@ -1,0 +1,272 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Appearance = {
+  variant?: 'optical' | 'satin' | 'outline';
+  size?: 'regular' | 'compact';
+  arrow?: 'right' | 'diagonal' | 'none';
+};
+
+type Props = Appearance & (
+  | (Omit<HTMLAttributes<'a'>, 'type'> & { href: string; type?: never })
+  | (HTMLAttributes<'button'> & { href?: never })
+);
+
+const {
+  href,
+  type,
+  variant = 'optical',
+  size = 'regular',
+  arrow = 'right',
+  class: className,
+  ...attributes
+} = Astro.props;
+const Element = href === undefined ? 'button' : 'a';
+---
+
+<Element
+  {...attributes}
+  href={href}
+  type={Element === 'button' ? (type ?? 'button') : undefined}
+  class:list={['precision-cta', `precision-cta--${variant}`, { 'precision-cta--compact': size === 'compact' }, className]}
+  data-precision-cta
+  data-arrow={arrow}
+>
+  <span class="precision-cta__label"><slot /></span>
+  {arrow !== 'none' && (
+    <svg class="precision-cta__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+      <path
+        d={arrow === 'diagonal' ? 'M4 12l8-8M5 4h7v7' : 'M2.5 8h10m-4-4 4 4-4 4'}
+        stroke="currentColor"
+        stroke-width="1.25"
+        stroke-linecap="square"
+        stroke-linejoin="miter"
+      />
+    </svg>
+  )}
+</Element>
+
+<script>
+  const pointerMotion = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+  for (const control of document.querySelectorAll<HTMLElement>('[data-precision-cta]')) {
+    let request = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let angle = -38;
+
+    const paint = () => {
+      request = 0;
+      const box = control.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+
+      const x = Math.max(0, Math.min(1, (pointerX - box.left) / box.width));
+      const y = Math.max(0, Math.min(1, (pointerY - box.top) / box.height));
+      const dx = (x - 0.5) * box.width;
+      const dy = (y - 0.5) * box.height;
+
+      // Keep the reflection stable near the center and take the short route across 360°.
+      if (Math.hypot(dx, dy) > 5) {
+        const target = Math.atan2(dx, -dy) * 180 / Math.PI;
+        angle += ((target - angle + 540) % 360 + 360) % 360 - 180;
+      }
+
+      control.style.setProperty('--pf-cta-x', `${(x * 100).toFixed(2)}%`);
+      control.style.setProperty('--pf-cta-y', `${(y * 100).toFixed(2)}%`);
+      control.style.setProperty('--pf-cta-angle', `${angle.toFixed(2)}deg`);
+    };
+
+    const move = (event: PointerEvent) => {
+      if (!pointerMotion.matches || event.pointerType === 'touch' || control.matches(':disabled')) return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!request) request = requestAnimationFrame(paint);
+    };
+
+    const clear = () => {
+      cancelAnimationFrame(request);
+      request = 0;
+      angle = -38;
+      for (const property of ['--pf-cta-x', '--pf-cta-y', '--pf-cta-angle']) control.style.removeProperty(property);
+    };
+
+    control.addEventListener('pointerenter', move);
+    control.addEventListener('pointermove', move, { passive: true });
+    control.addEventListener('pointerleave', clear);
+    control.addEventListener('pointercancel', clear);
+    pointerMotion.addEventListener('change', clear);
+    window.addEventListener('pagehide', (event) => {
+      clear();
+      if (!event.persisted) pointerMotion.removeEventListener('change', clear);
+    });
+  }
+</script>
+
+<style>
+  @property --pf-cta-angle {
+    syntax: '<angle>';
+    inherits: true;
+    initial-value: -38deg;
+  }
+
+  @property --pf-cta-sweep {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: -14deg;
+  }
+
+  .precision-cta {
+    --face-top: #1b2a3c;
+    --face-bottom: #101a28;
+    --rim-top: #687f98;
+    --rim-bottom: #34465b;
+    --rim-glint: #cae1f7;
+    --rim-halo: #779fc5;
+    --surface-glint: #c2d9f32b;
+    --surface-wash: #6a8db013;
+    --contact-shadow: #02070d68;
+    --edge-light: 0.84;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    min-height: 3.3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1.05rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background:
+      linear-gradient(165deg, var(--face-top), var(--face-bottom) 82%) padding-box,
+      linear-gradient(142deg, var(--rim-top), var(--rim-bottom) 65%, var(--rim-top)) border-box;
+    box-shadow: 0 2px 4px var(--contact-shadow);
+    color: #e6eef8;
+    font: inherit;
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      --pf-cta-angle 260ms cubic-bezier(0.2, 0.65, 0.3, 1),
+      box-shadow 180ms ease,
+      translate 150ms ease;
+  }
+
+  .precision-cta--satin {
+    --face-top: #e0eaf3;
+    --face-bottom: #a9bdd3;
+    --rim-top: #f1f6fb;
+    --rim-bottom: #899fb8;
+    --rim-glint: #ffffff;
+    --rim-halo: #c2dfff;
+    --surface-glint: #ffffff5c;
+    --surface-wash: #c9e2f634;
+    color: #0b1b30;
+  }
+
+  .precision-cta--outline {
+    --face-top: #111d2b;
+    --face-bottom: #0b1320;
+    --rim-top: #5c738e;
+    --rim-bottom: #40516a;
+    --surface-glint: #a7c9f41b;
+    --surface-wash: #91aac218;
+    --edge-light: 0.73;
+    box-shadow: none;
+    color: #d8e5f3;
+  }
+
+  .precision-cta--compact {
+    min-height: 2.75rem;
+    gap: 0.6rem;
+    padding: 0.55rem 0.85rem;
+    font: 0.75rem / 1.45 var(--mono, monospace);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .precision-cta::before,
+  .precision-cta::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .precision-cta::before {
+    z-index: -1;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from calc(var(--pf-cta-angle, -38deg) + var(--pf-cta-sweep, -14deg) - 90deg),
+      transparent 18deg, var(--rim-halo) 64deg, var(--rim-glint) 90deg,
+      var(--rim-halo) 116deg, transparent 162deg
+    );
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: opacity 240ms ease, --pf-cta-sweep 520ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+
+  .precision-cta::after {
+    z-index: -1;
+    inset: 0;
+    border-radius: 1px;
+    background:
+      radial-gradient(ellipse 79% 135% at var(--pf-cta-x, 22%) var(--pf-cta-y, 0%), var(--surface-glint), transparent 73%),
+      linear-gradient(118deg, var(--surface-wash), transparent 68%);
+    transition: opacity 250ms ease;
+  }
+
+  .precision-cta__arrow {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex: none;
+    opacity: 0.8;
+    transition: translate 220ms cubic-bezier(0.2, 0.65, 0.3, 1), opacity 180ms ease;
+  }
+
+  .precision-cta:enabled:active,
+  a.precision-cta:active {
+    translate: 0 1px;
+    box-shadow: inset 0 2px 3px var(--contact-shadow);
+  }
+
+  .precision-cta:not(:disabled):is(:hover, :focus-visible)::before {
+    --pf-cta-sweep: 10deg;
+    opacity: var(--edge-light);
+  }
+
+  .precision-cta:not(:disabled):is(:hover, :focus-visible)::after { opacity: 1; }
+  .precision-cta:not(:disabled):active::after { opacity: 0.48; }
+  .precision-cta:focus-visible { outline: 2px solid #c1dbf7; outline-offset: 4px; }
+  .precision-cta:not(:disabled):is(:hover, :focus-visible) .precision-cta__arrow { translate: 2px 0; opacity: 1; }
+  .precision-cta[data-arrow='diagonal']:not(:disabled):is(:hover, :focus-visible) .precision-cta__arrow { translate: 1px -1px; }
+  .precision-cta:disabled { opacity: 0.55; cursor: default; }
+
+  @media (max-width: 1050px) {
+    .precision-cta--compact { font-size: 0.65rem; }
+  }
+
+  @media (max-width: 790px) {
+    .precision-cta { min-height: 3rem; gap: 0.45rem; padding-inline: 0.68rem; font-size: 0.875rem; }
+    .precision-cta--compact { min-height: 2.45rem; padding-inline: 0.6rem; font-size: 0.59rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .precision-cta, .precision-cta::before, .precision-cta::after, .precision-cta__arrow {
+      transition: none;
+      translate: none !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .precision-cta { background: ButtonFace; color: ButtonText; border-color: ButtonText; box-shadow: none; }
+    .precision-cta::before, .precision-cta::after { display: none; }
+    .precision-cta:focus-visible { outline-color: Highlight; }
+    .precision-cta:disabled { color: GrayText; border-color: GrayText; opacity: 1; }
+  }
+</style>

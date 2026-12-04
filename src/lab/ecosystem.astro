@@ -1,0 +1,365 @@
+---
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/manrope';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import AmbientField from '../components/AmbientField.astro';
+import CinematicIntro from '../components/CinematicIntro.astro';
+import { photoPlanes } from '../scene/assets';
+import { environmentLabels, environmentNames } from '../scene/environment';
+import { copyNames, defaultSequence, studyNames } from '../scene/sequence';
+import '../styles/global.css';
+
+const frameControls = [
+  ['at', 'Keyframe boundary', 0, 1, 0.01],
+  ['camera.x', 'Camera X', -1, 1, 0.01], ['camera.y', 'Camera Y', -1, 1, 0.01],
+  ['camera.z', 'Camera Z', 5, 12, 0.1], ['camera.fov', 'Field of view', 20, 55, 0.5],
+  ['camera.tilt', 'Camera tilt (rad)', -0.2, 0.2, 0.005], ['camera.yaw', 'Camera yaw (rad)', -0.2, 0.2, 0.005],
+  ['field.light', 'Contour illumination', 0, 1.4, 0.01], ['field.analysis', 'Terrain definition', 0, 1, 0.01],
+  ['field.mist', 'Atmospheric density', 0, 1, 0.01], ['field.grid', 'Registration grid', 0, 1, 0.01],
+  ['field.draft', 'Architecture linework', 0, 1, 0.01], ['field.current', 'Wave study', 0, 1, 0.01],
+  ['field.route', 'Road trace', 0, 1, 0.01], ['field.map', 'Orbital graticule', 0, 1, 0.01],
+] as const;
+const planeControls = [
+  ['x', 'X (%)', -60, 115, 0.5], ['y', 'Y (%)', -35, 120, 0.5],
+  ['width', 'Width (%)', 5, 130, 0.5], ['height', 'Height (%)', 5, 130, 0.5],
+  ['scale', 'Image scale', 1, 2, 0.01], ['angle', 'Rotation (deg)', -15, 15, 0.25],
+  ['depth', 'Parallax depth', 0, 3, 0.05], ['opacity', 'Opacity', 0, 1, 0.01],
+  ['cropX', 'Crop position X', 0, 1, 0.01], ['cropY', 'Crop position Y', 0, 1, 0.01],
+  ['mask', 'Corner cut (%)', 0, 30, 0.5],
+  ['layer', 'Layer order', -2, 4, 1],
+] as const;
+const placementControls = [
+  ['x', 'X', -65, 110, 0.5], ['y', 'Y', -65, 110, 0.5], ['opacity', 'Opacity', 0, 1, 0.01],
+] as const;
+const sequenceControls = [
+  ['travel', 'Scroll distance (svh)', 100, 280, 1],
+  ['scrub', 'Scroll easing (seconds)', 0, 1, 0.01],
+  ['pointer', 'Pointer influence', 0, 2, 0.01], ['pointerRadius', 'Influence radius', 0.08, 0.7, 0.01],
+  ['density', 'Contour density', 8, 54, 1], ['warp', 'Optical distortion', 0, 0.8, 0.01],
+  ['speed', 'Field phase per scroll', 0, 2, 0.01],
+] as const;
+const ambientControls = [
+  ['density', 'Contour density', 6, 34, 0.1],
+  ['displacement', 'Terrain displacement', 0, 1.25, 0.01],
+  ['opacity', 'Opacity', 0, 0.35, 0.005],
+  ['pointer', 'Pointer influence', 0, 0.9, 0.01],
+  ['perspective', 'Perspective', 0, 0.65, 0.01],
+  ['illumination', 'Illumination', 0, 1, 0.01],
+  ['surface', 'Reflective surface', 0, 1, 0.01],
+  ['transition', 'Scroll easing', 0.08, 0.9, 0.01],
+  ['yaw', 'Map rotation (rad)', -0.6, 0.6, 0.01],
+  ['drift', 'Field position', 0, 4, 0.01],
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Ecosystem lab | Pathflow</title>
+  </head>
+  <body>
+    <main class="lab">
+      <aside>
+        <a href="/">← Back to homepage</a>
+        <h1>Ecosystem lab</h1>
+        <p>Scrub the sequence or select a keyframe to edit its composition.</p>
+        <label class="scrub" for="progress">Scroll progress <output id="progress-value" for="progress">0%</output></label>
+        <input id="progress" type="range" min="0" max="1" step="0.001" value="0" />
+        <p>Chapter <output id="current-chapter">Introduction</output></p>
+
+        <form id="scene-controls">
+          <label for="frame">Keyframe</label>
+          <select id="frame">
+            {defaultSequence.frames.map((frame, index) => <option value={index}>{frame.label}</option>)}
+          </select>
+          <details open>
+            <summary>Camera, atmosphere and timing</summary>
+            {frameControls.map(([key, label, min, max, step]) => (
+              <label for={key}>
+                {label}<output for={key}></output>
+                <input id={key} data-frame-control={key} type="range" {min} {max} {step} />
+              </label>
+            ))}
+          </details>
+          <details>
+            <summary>Photographic planes</summary>
+            <label for="plane">Plane</label>
+            <select id="plane">
+              {photoPlanes.map(({ name }) => <option value={name} selected={name === 'mountains'}>{name}</option>)}
+            </select>
+            {planeControls.map(([key, label, min, max, step]) => (
+              <label for={`plane-${key}`}>
+                {label}<output for={`plane-${key}`}></output>
+                <input id={`plane-${key}`} data-plane-control={key} type="range" {min} {max} {step} />
+              </label>
+            ))}
+          </details>
+          <details>
+            <summary>Editorial placement</summary>
+            <label for="placement">Layer</label>
+            <select id="placement">
+              <optgroup label="Chapter copy">
+                {copyNames.map(name => <option value={`copy.${name}`}>{name}</option>)}
+              </optgroup>
+              <optgroup label="Visual studies">
+                {studyNames.map(name => <option value={`studies.${name}`}>{name}</option>)}
+              </optgroup>
+            </select>
+            {[...placementControls, ['width', 'Width (%)', 12, 88, 0.5] as const].map(([key, label, min, max, step]) => (
+              <label for={`placement-${key}`}>
+                {label}<output for={`placement-${key}`}></output>
+                <input id={`placement-${key}`} data-placement-control={key} type="range" {min} {max} {step} />
+              </label>
+            ))}
+          </details>
+          <details>
+            <summary>Scroll and shader settings</summary>
+            {sequenceControls.map(([key, label, min, max, step]) => (
+              <label for={key}>
+                {label}<output for={key}>{defaultSequence[key]}</output>
+                <input id={key} data-sequence-control={key} value={defaultSequence[key]} type="range" {min} {max} {step} />
+              </label>
+            ))}
+          </details>
+          <details>
+            <summary>Ambient background</summary>
+            <label for="environment-progress">Environment sweep <output id="environment-position" for="environment-progress">Opening collage</output></label>
+            <input id="environment-progress" type="range" min="0" max={environmentNames.length - 1} step="0.01" value="0" />
+            <label for="environment-state">Section settings</label>
+            <select id="environment-state">
+              {environmentNames.map(name => <option value={name}>{environmentLabels[name]}</option>)}
+            </select>
+            {ambientControls.map(([key, label, min, max, step]) => (
+              <label for={`ambient-${key}`}>
+                {label}<output for={`ambient-${key}`}></output>
+                <input id={`ambient-${key}`} data-ambient-setting={key} type="range" {min} {max} {step} />
+              </label>
+            ))}
+          </details>
+        </form>
+        <button id="export" type="button">Export JSON</button>
+        <pre id="config-output" aria-label="Exported configuration"></pre>
+      </aside>
+      <div class="lab-preview ambient-layered">
+        <AmbientField preview />
+        <div data-lab-cinematic><CinematicIntro manual /></div>
+        <div class="ambient-readout" data-lab-editorial hidden>
+          <h2 data-environment-heading>Selected work</h2>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+
+<script>
+  import { type PhotoName } from '../scene/assets';
+  import { cinematicEnvironments, defaultEnvironments, environmentLabels, environmentNames, environmentPreviews, type Environment, type EnvironmentName } from '../scene/environment';
+  import { defaultSequence, type CameraPose, type Composition, type FieldPose, type PlanePose, type SequenceSettings, type StudyPose } from '../scene/sequence';
+
+  const config = structuredClone(defaultSequence);
+  const environments = structuredClone(defaultEnvironments);
+  const scene = document.querySelector<HTMLElement>('[data-cinema]');
+  const progress = document.querySelector<HTMLInputElement>('#progress');
+  const frameSelect = document.querySelector<HTMLSelectElement>('#frame');
+  const planeSelect = document.querySelector<HTMLSelectElement>('#plane');
+  const placementSelect = document.querySelector<HTMLSelectElement>('#placement');
+  const progressValue = document.querySelector<HTMLOutputElement>('#progress-value');
+  const currentChapter = document.querySelector<HTMLOutputElement>('#current-chapter');
+  const ambient = document.querySelector<HTMLElement>('[data-ambient-preview]');
+  const environmentProgress = document.querySelector<HTMLInputElement>('#environment-progress');
+  const environmentSelect = document.querySelector<HTMLSelectElement>('#environment-state');
+  const environmentPosition = document.querySelector<HTMLOutputElement>('#environment-position');
+  const labCinematic = document.querySelector<HTMLElement>('[data-lab-cinematic]');
+  const labEditorial = document.querySelector<HTMLElement>('[data-lab-editorial]');
+  const environmentHeading = document.querySelector<HTMLElement>('[data-environment-heading]');
+  const ambientControls = [...document.querySelectorAll<HTMLInputElement>('[data-ambient-setting]')];
+  const frameControls = [...document.querySelectorAll<HTMLInputElement>('[data-frame-control]')];
+  const planeControls = [...document.querySelectorAll<HTMLInputElement>('[data-plane-control]')];
+  const placementControls = [...document.querySelectorAll<HTMLInputElement>('[data-placement-control]')];
+  const sequenceControls = [...document.querySelectorAll<HTMLInputElement>('[data-sequence-control]')];
+  const frameIndex = () => Number(frameSelect?.value ?? 0);
+  const frame = () => config.frames[frameIndex()]!;
+  const plane = () => frame().planes[(planeSelect?.value || 'mountains') as PhotoName];
+  function placement() {
+    const [group, name] = (placementSelect?.value ?? 'copy.intro').split('.');
+    return group === 'studies' ? frame().studies[name as keyof Composition['studies']] : frame().copy[name as keyof Composition['copy']];
+  }
+
+  function updateControl(control: HTMLInputElement, value: number) {
+    control.value = String(value);
+    const output = control.parentElement?.querySelector('output');
+    if (output) output.value = String(Number(value.toFixed(3)));
+  }
+
+  function loadControls() {
+    for (const control of frameControls) {
+      const [group, property] = (control.dataset.frameControl ?? '').split('.');
+      const index = frameIndex();
+      if (group === 'at') {
+        control.disabled = index === 0 || index === config.frames.length - 1;
+        control.min = String(index ? config.frames[index - 1]!.at + 0.01 : 0);
+        control.max = String(config.frames[index + 1] ? config.frames[index + 1]!.at - 0.01 : 1);
+        updateControl(control, frame().at);
+      } else if (group === 'camera') {
+        updateControl(control, frame().camera[property as keyof CameraPose]);
+      } else {
+        updateControl(control, frame().field[property as keyof FieldPose]);
+      }
+    }
+    for (const control of planeControls) updateControl(control, plane()[control.dataset.planeControl as keyof PlanePose]);
+    for (const control of placementControls) {
+      const values = placement();
+      const key = control.dataset.placementControl as keyof StudyPose;
+      control.disabled = !(key in values);
+      if (!control.disabled) updateControl(control, (values as StudyPose)[key]);
+      else if (control.previousElementSibling) control.previousElementSibling.textContent = '';
+    }
+  }
+
+  function preview(syncEnvironment = true) {
+    const position = Number(progress?.value ?? 0);
+    const next = config.frames.findIndex(candidate => candidate.at >= position);
+    const to = config.frames[Math.max(0, next)]!;
+    const from = config.frames[Math.max(0, next - 1)]!;
+    const chapter = position >= from.at + (to.at - from.at) * 0.55 ? to.chapter : from.chapter;
+    if (progressValue) progressValue.value = `${Math.round(position * 100)}%`;
+    if (currentChapter) currentChapter.value = chapter;
+    scene?.dispatchEvent(new CustomEvent('cinema-preview', { detail: { progress: position, config } }));
+    if (syncEnvironment) {
+      const end = Math.max(1, cinematicEnvironments.findIndex(stop => stop[0] >= position));
+      const from = cinematicEnvironments[end - 1]![0];
+      const blend = (position - from) / (cinematicEnvironments[end]![0] - from);
+      const environmentValue = end - 1 + blend;
+      if (environmentProgress) environmentProgress.value = String(environmentValue);
+      showEnvironment(environmentValue);
+    }
+  }
+
+  function jumpToFrame() {
+    if (progress) progress.value = String(frame().at);
+    preview();
+  }
+
+  function showEnvironment(position: number) {
+    const index = Math.round(position);
+    const name = environmentNames[index]!;
+    const reading = index >= cinematicEnvironments.length;
+    if (labCinematic) labCinematic.hidden = reading;
+    if (labEditorial) labEditorial.hidden = !reading;
+    if (environmentHeading) environmentHeading.textContent = environmentLabels[name];
+    if (environmentPosition) environmentPosition.value = environmentLabels[name];
+    if (ambient) {
+      environmentPreviews.set(ambient, { states: environments, position });
+      ambient.dispatchEvent(new Event('ambient-preview'));
+    }
+  }
+
+  function previewEnvironment() {
+    const position = Number(environmentProgress?.value ?? 0);
+    if (position < cinematicEnvironments.length - 0.5 && progress) {
+      const start = Math.floor(position);
+      const from = cinematicEnvironments[start]![0];
+      const to = cinematicEnvironments[start + 1]?.[0] ?? from;
+      progress.value = String(from + (to - from) * (position - start));
+      preview(false);
+    }
+    showEnvironment(position);
+  }
+
+  function loadEnvironment() {
+    const selected = environmentSelect?.value as EnvironmentName;
+    for (const control of ambientControls) {
+      updateControl(control, environments[selected][control.dataset.ambientSetting as keyof Environment]);
+    }
+  }
+
+  environmentProgress?.addEventListener('input', previewEnvironment);
+  environmentSelect?.addEventListener('change', () => {
+    loadEnvironment();
+    if (environmentProgress) environmentProgress.value = String(environmentNames.indexOf(environmentSelect.value as EnvironmentName));
+    previewEnvironment();
+  });
+  for (const control of ambientControls) control.addEventListener('input', () => {
+    const selected = environmentSelect?.value as EnvironmentName;
+    const key = control.dataset.ambientSetting as keyof Environment;
+    environments[selected][key] = control.valueAsNumber;
+    updateControl(control, control.valueAsNumber);
+    if (environmentProgress) environmentProgress.value = String(environmentNames.indexOf(selected));
+    previewEnvironment();
+  });
+
+  progress?.addEventListener('input', () => preview());
+  frameSelect?.addEventListener('change', () => { loadControls(); jumpToFrame(); });
+  planeSelect?.addEventListener('change', loadControls);
+  placementSelect?.addEventListener('change', loadControls);
+  for (const control of frameControls) control.addEventListener('input', () => {
+    const [group, property] = (control.dataset.frameControl ?? '').split('.');
+    const value = Number(control.value);
+    if (group === 'at') frame().at = value;
+    else if (group === 'camera') frame().camera[property as keyof CameraPose] = value;
+    else frame().field[property as keyof FieldPose] = value;
+    updateControl(control, value);
+    jumpToFrame();
+  });
+  for (const control of planeControls) control.addEventListener('input', () => {
+    const value = Number(control.value);
+    plane()[control.dataset.planeControl as keyof PlanePose] = value;
+    updateControl(control, value);
+    jumpToFrame();
+  });
+  for (const control of placementControls) control.addEventListener('input', () => {
+    const value = Number(control.value);
+    (placement() as StudyPose)[control.dataset.placementControl as keyof StudyPose] = value;
+    updateControl(control, value);
+    jumpToFrame();
+  });
+  for (const control of sequenceControls) control.addEventListener('input', () => {
+    const key = control.dataset.sequenceControl as Exclude<keyof SequenceSettings, 'frames'>;
+    config[key] = Number(control.value);
+    updateControl(control, config[key]);
+    preview();
+  });
+  document.querySelector('#export')?.addEventListener('click', () => {
+    const json = JSON.stringify({ ...config, environment: environments }, null, 2);
+    const output = document.querySelector('#config-output');
+    if (output) output.textContent = json;
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    link.href = url;
+    link.download = 'pathflow-cinematic-sequence.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  loadControls();
+  loadEnvironment();
+  previewEnvironment();
+</script>
+
+<style>
+  .lab { display: grid; grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr); min-height: 100vh; align-items: start; }
+  aside { padding: 1.35rem; background: #101c2b; border-right: 1px solid var(--rule); }
+  h1 { margin-top: 1.15rem; font-size: 2.7rem; }
+  aside > p { color: var(--muted); font-size: 0.85rem; }
+  .lab-preview { position: sticky; top: 0; min-width: 0; }
+  .ambient-readout { min-height: clamp(28rem, 77svh, 56rem); padding: 20% 7% 12%; }
+  .ambient-readout[hidden] { display: none; }
+  .ambient-readout h2 { margin-top: 1rem; font-size: clamp(3rem, 7vw, 6.4rem); line-height: 1; }
+  label, summary { display: block; font-size: 0.8rem; margin: 0.75rem 0 0.25rem; }
+  summary { cursor: pointer; padding-block: 0.4rem; font-weight: 700; }
+  input, select { display: block; width: 100%; margin: 0.32rem 0 0.65rem; accent-color: var(--blue); }
+  select { padding: 0.35rem; }
+  details { border-top: 1px solid var(--rule); }
+  details label { color: #d0deef; }
+  output { color: var(--blue); padding-left: 0.3rem; }
+  label output { float: right; }
+  button { background: #a7caff; border: 0; color: #081222; padding: 0.65rem; font-weight: 700; cursor: pointer; margin-top: 1rem; }
+  pre { max-height: 12rem; overflow: auto; white-space: pre-wrap; font-size: 0.68rem; }
+  @media (max-width: 760px) {
+    .lab { grid-template-columns: 1fr; }
+    .lab-preview { position: relative; grid-row: 1; }
+  }
+</style>

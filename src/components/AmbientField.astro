@@ -1,0 +1,93 @@
+---
+interface Props { preview?: boolean }
+const { preview = false } = Astro.props;
+---
+
+<div class="ambient-field" data-ambient="static" data-ambient-preview={preview ? '' : undefined} aria-hidden="true">
+  <canvas></canvas>
+</div>
+
+<script>
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  for (const root of document.querySelectorAll<HTMLElement>('[data-ambient]')) {
+    const canvas = root.querySelector('canvas');
+    if (!canvas) continue;
+    const surface = canvas;
+    let dispose: (() => void) | undefined;
+    let revision = 0;
+    let available = true;
+
+    async function sync() {
+      const current = ++revision;
+      if (!motion.matches) {
+        dispose?.();
+        dispose = undefined;
+        return;
+      }
+      if (dispose || !available) return;
+      try {
+        if (!surface.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' })) {
+          available = false;
+          return;
+        }
+        const { mountAmbient } = await import('../scene/ambient');
+        if (current === revision) dispose = mountAmbient(root, surface);
+      } catch {
+        available = false;
+      }
+    }
+
+    motion.addEventListener('change', sync);
+    void sync();
+    window.addEventListener('pagehide', event => {
+      if (event.persisted) return;
+      revision++;
+      dispose?.();
+      motion.removeEventListener('change', sync);
+    });
+  }
+</script>
+
+<style is:global>
+  .ambient-layered { isolation: isolate; }
+  .ambient-field {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 74% 68%, #101e30 0%, #0a1421 43%, #080f1a 77%);
+  }
+  .ambient-field[data-ambient-preview] { position: absolute; }
+  .ambient-field::before {
+    content: '';
+    position: absolute;
+    inset: 2% -5% -14% 16%;
+    background: url('/images/alpine-tones.webp') center / cover no-repeat;
+    opacity: 0.09;
+    mask-image: radial-gradient(ellipse at 65% 65%, #000 8%, transparent 70%);
+  }
+  .ambient-field canvas { display: block; width: 100%; height: 100%; visibility: hidden; }
+  .ambient-field[data-ambient='canvas']::before { visibility: hidden; }
+  .ambient-field[data-ambient='canvas']:not([data-ambient-occluded]) canvas { visibility: visible; }
+
+  .ambient-layered .hero { background: linear-gradient(105deg, #080f1a29 6%, #080f1a0d 66%); }
+  .ambient-layered .cinema[data-cinematic='on'] .cinema-stage {
+    background: linear-gradient(108deg, #080f1a5c, #080f1a1c 63%);
+  }
+  .ambient-layered .cinema-chapter { background-color: #0a14216b; }
+  .ambient-layered .cinema-resolution { background-color: #0b142259; }
+  .ambient-layered .featured {
+    background: linear-gradient(180deg, #0b1422da, #0b14225c 23%, #0b142247 76%, #0b142280);
+  }
+  .ambient-layered .portfolio {
+    background: linear-gradient(180deg, #0b152326, #0b15234d 30% 68%, #0b152324 90%, transparent);
+  }
+  .ambient-layered .contact {
+    background: radial-gradient(ellipse at 78% 100%, #192f4d99, transparent 64%), #0a142245;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ambient-field[data-ambient='canvas']::before { visibility: visible; }
+    .ambient-field canvas { display: none; }
+  }
+</style>

@@ -1,0 +1,240 @@
+---
+import { alpineSources, expandedSources, photographicAssets, photoPlanes } from '../scene/assets';
+import { products } from '../scene/config';
+import { caseStudy } from '../content/homepage';
+import PathflowMark from './PathflowMark.astro';
+import PhotoAnnotation from './PhotoAnnotation.astro';
+import PrecisionCTA from './PrecisionCTA.astro';
+
+interface Props { manual?: boolean }
+const { manual = false } = Astro.props;
+const openingPanels = products.slice(0, 3);
+const openingIndex = products.slice(3);
+---
+
+<div class="cinema" data-cinema data-manual={manual ? '' : undefined}>
+  <div class="cinema-stage" data-stage>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy" data-copy="intro">
+        <h1 id="hero-title">Your business.<br /><em>One connected system.</em></h1>
+        <p class="hero-description">We design websites, engineer software and connect the systems that run your business.</p>
+        <div class="hero-actions" data-copy-actions>
+          <PrecisionCTA variant="satin" href={manual ? '/#work' : '#work'}>Explore Pathflow</PrecisionCTA>
+          <PrecisionCTA variant="optical" href={manual ? '/#solutions' : '#solutions'}>See how it works</PrecisionCTA>
+        </div>
+      </div>
+      <div class="ecosystem" data-scene data-render="fallback">
+        <div class="scene-grid" aria-hidden="true"></div>
+        <div class="scene-thread thread-upper" aria-hidden="true"></div>
+        <div class="scene-thread thread-lower" aria-hidden="true"></div>
+        {photoPlanes.map(({ name }) => (
+          <div class={`photo photo-${name}`} data-photo={name}>
+            <div class="photo-surface">
+              <img
+                src={photographicAssets[name]}
+                srcset={name === 'mountains' ? alpineSources : undefined}
+                sizes={name === 'mountains' ? '(min-width: 1200px) 62vw, (min-width: 900px) 68vw, 94vw' : undefined}
+                alt=""
+                loading={name === 'terrain' || name === 'earth' || name === 'topography' || name === 'alpineDetail' ? 'lazy' : 'eager'}
+                decoding="async"
+                fetchpriority={name === 'mountains' ? 'high' : 'low'}
+              />
+              <PhotoAnnotation photo={name} />
+              {name === 'mountains' && <span class="contours-fallback" aria-hidden="true"></span>}
+            </div>
+          </div>
+        ))}
+        <div class="scene-film film-upright" aria-hidden="true"></div>
+        <div class="scene-film film-foot" aria-hidden="true"></div>
+        <span class="scene-registration" aria-hidden="true"></span>
+        <div class="opening-products" data-opening-products role="group" aria-label="Pathflow product ecosystem">
+          {openingPanels.map(product => (
+            <div class={`panel-mount panel-${product.id}`}>
+              <a href={`${manual ? '/' : ''}#${product.id}`} class="product-panel" data-product={product.id}>
+                <span class="panel-title">{product.name}</span>
+                <span class="panel-purpose">{product.purpose}</span>
+                <span class="panel-light" aria-hidden="true"></span>
+              </a>
+            </div>
+          ))}
+          <div class="product-index">
+            {openingIndex.map(product => (
+              <a href={`${manual ? '/' : ''}#${product.id}`} data-product={product.id} aria-label={`${product.name}: ${product.purpose}`}>
+                {product.name}<span class="panel-light" aria-hidden="true"></span>
+              </a>
+            ))}
+          </div>
+          <span class="scene-signature" aria-hidden="true"><PathflowMark /> Pathflow product ecosystem</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="cinema-mist" aria-hidden="true"></div>
+    <div class="cinema-field" aria-hidden="true">
+      <div class="cinema-survey"></div>
+      <canvas class="scene-canvas"></canvas>
+    </div>
+
+    <section class="cinema-chapter cinema-design" aria-labelledby="design-title">
+      <div class="chapter-copy" data-copy="design">
+        <h2 id="design-title">Designed to<br /><em>be remembered.</em></h2>
+        <p>Distinctive websites, digital experiences and visual identities built with precision and purpose.</p>
+      </div>
+      <div class="chapter-visual design-visual" aria-hidden="true">
+        <img src={photographicAssets.architecture} alt="" loading="lazy" width="440" height="293" />
+        <PhotoAnnotation photo="architecture" />
+      </div>
+      <figure class="study project-study" data-study="project">
+        <img src={caseStudy.image} alt="Farm Financing Ontario homepage" width="1080" height="638" loading="lazy" decoding="async" />
+        <figcaption><span>{caseStudy.name}</span><span>Website · Selected work</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="cinema-chapter cinema-systems" aria-labelledby="systems-title">
+      <div class="chapter-copy" data-copy="systems">
+        <h2 id="systems-title">Complex systems.<br /><em>Considered engineering.</em></h2>
+        <p>Custom software, data infrastructure, integrations and intelligent business automation.</p>
+      </div>
+      <div class="chapter-visual terrain-visual" aria-hidden="true">
+        <img src={photographicAssets.mountains} srcset={alpineSources} sizes="(min-width: 900px) 55vw, 90vw" alt="" width="1040" height="693" loading="lazy" />
+      </div>
+      <figure class="study relief-study" data-study="relief">
+        <img src="/images/alpine-tones.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
+        <figcaption><span>Alpine tonal study</span><span>Contours derived from the photograph</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="cinema-chapter cinema-flow" aria-labelledby="flow-title">
+      <div class="chapter-copy" data-copy="flow">
+        <h2 id="flow-title">Make the<br /><em>work flow.</em></h2>
+        <p>Connect the tools, data and handoffs your team works with every day.</p>
+      </div>
+      <div class="chapter-visual flow-visual" aria-hidden="true">
+        <img src={photographicAssets.ocean} srcset={expandedSources.ocean} sizes="(min-width: 900px) 55vw, 90vw" alt="" width="768" height="512" loading="lazy" />
+        <PhotoAnnotation photo="ocean" />
+      </div>
+      <figure class="study intake-study" data-study="intake">
+        <figcaption>{caseStudy.name} <span>Financing intake</span></figcaption>
+        <ol>{caseStudy.leadPath.map(step => <li>{step.name}</li>)}</ol>
+      </figure>
+    </section>
+
+    <section class="cinema-chapter cinema-orbit" aria-labelledby="orbit-title">
+      <div class="chapter-copy" data-copy="orbit">
+        <h2 id="orbit-title">See the<br /><em>whole system.</em></h2>
+        <p>Bring data, software and operations into one view.</p>
+      </div>
+      <div class="chapter-visual orbit-visual" aria-hidden="true">
+        <img src={photographicAssets.earth} srcset={expandedSources.earth} sizes="(min-width: 900px) 55vw, 90vw" alt="" width="768" height="512" loading="lazy" />
+        <PhotoAnnotation photo="earth" />
+      </div>
+    </section>
+
+    <section class="cinema-chapter cinema-resolution" aria-labelledby="resolution-title">
+      <div class="chapter-copy" data-copy="resolve">
+        <h2 id="resolution-title">Design and engineering,<br /><em>end to end.</em></h2>
+        <div class="chapter-actions" data-copy-actions>
+          <a href={manual ? '/#solutions' : '#solutions'} class="text-link">Explore our capabilities</a>
+          <a href={manual ? '/#products' : '#products'} class="text-link">Browse Pathflow products</a>
+        </div>
+      </div>
+    </section>
+    {!manual && <a class="cinema-skip" href="#work">Skip introduction <span aria-hidden="true">↓</span></a>}
+  </div>
+</div>
+
+<script>
+  import { setupProductNodes } from '../scene/products';
+  import type { SequenceSettings } from '../scene/sequence';
+
+  type Preview = { progress: number; config: SequenceSettings };
+  const desktopMotion = matchMedia('(min-width: 900px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-cinema]')) {
+    const stage = root.querySelector<HTMLElement>('[data-stage]');
+    const collage = root.querySelector<HTMLElement>('[data-scene]');
+    if (!stage || !collage) continue;
+    const surface = stage;
+    const artwork = collage;
+    const manual = root.hasAttribute('data-manual');
+    const disposeProducts = setupProductNodes(root, reduced, collage);
+    let director: ReturnType<typeof import('../scene/director').mountDirector>;
+    let disposeGraphics: (() => void) | undefined;
+    let visible = false;
+    let revision = 0;
+    let preview: Preview | undefined;
+
+    async function sync() {
+      const current = ++revision;
+      if (!manual && !desktopMotion.matches) {
+        disposeGraphics?.();
+        disposeGraphics = undefined;
+        director?.dispose();
+        director = undefined;
+        return;
+      }
+      if (!director) {
+        try {
+          const { mountDirector } = await import('../scene/director');
+          if (current !== revision) return;
+          const hash = window.location.hash;
+          const anchor = hash ? document.getElementById(hash.slice(1)) : null;
+          const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+          director = mountDirector(root, manual);
+          if (director && anchor && !root.contains(anchor) && !manual && navigation?.type !== 'back_forward') {
+            // Installing the sticky stage changes the offsets of the native anchor targets below it.
+            anchor.scrollIntoView({ behavior: 'instant' });
+          }
+          if (director && preview) {
+            director.setSettings(preview.config);
+            director.setProgress(preview.progress);
+          }
+        } catch {
+          return;
+        }
+      }
+      if (reduced.matches) {
+        disposeGraphics?.();
+        disposeGraphics = undefined;
+        return;
+      }
+      if (!director || !visible || disposeGraphics) return;
+      try {
+        const canvas = surface.querySelector('canvas');
+        if (!canvas?.getContext('webgl2')) return;
+        const { mountScene } = await import('../scene/lifecycle');
+        if (current === revision) disposeGraphics = mountScene(surface, artwork, canvas);
+      } catch {
+        artwork.dataset.render = 'fallback';
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? false;
+      if (visible) void sync();
+    });
+    observer.observe(surface);
+    const updatePreview = (event: Event) => {
+      preview = (event as CustomEvent<Preview>).detail;
+      director?.setSettings(preview.config);
+      director?.setProgress(preview.progress);
+    };
+    if (manual) root.addEventListener('cinema-preview', updatePreview);
+    desktopMotion.addEventListener('change', sync);
+    reduced.addEventListener('change', sync);
+    void sync();
+
+    window.addEventListener('pagehide', event => {
+      if (event.persisted) return;
+      revision++;
+      observer.disconnect();
+      desktopMotion.removeEventListener('change', sync);
+      reduced.removeEventListener('change', sync);
+      root.removeEventListener('cinema-preview', updatePreview);
+      disposeProducts();
+      disposeGraphics?.();
+      director?.dispose();
+    });
+  }
+</script>

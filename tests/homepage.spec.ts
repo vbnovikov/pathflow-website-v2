@@ -1,0 +1,218 @@
+import { test, expect } from '@playwright/test';
+
+function startsBelowNavigation(element: Element) {
+  const header = document.querySelector('.site-header')!.getBoundingClientRect();
+  const gap = element.getBoundingClientRect().top - header.bottom;
+  return Math.abs(header.top) < 1 && gap >= -1 && gap < 40;
+}
+
+test('renders the homepage and navigates to content', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Your business. One connected system.' })).toBeVisible();
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(navigation).toBeVisible();
+  await expect(page.locator('[data-product]')).toHaveCount(6);
+  await page.getByRole('link', { name: 'Explore Pathflow' }).click();
+  await expect(page).toHaveURL(/#work$/);
+  await expect(page.getByRole('heading', { name: 'Farm Financing Ontario' })).toBeVisible();
+  await navigation.getByRole('link', { name: 'Products' }).click();
+  await expect(page).toHaveURL(/#products$/);
+  await expect(page.getByRole('heading', { name: 'Pathflow products' })).toBeVisible();
+  await navigation.getByRole('link', { name: 'Resources' }).click();
+  await expect(page).toHaveURL(/#resources$/);
+  await expect(page.getByRole('heading', { name: 'Engineering journal' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+test('the hero fills the opening viewport and navigation stays above the content', async ({ page }, info) => {
+  const mobile = info.project.name === 'mobile';
+  if (!mobile) await page.setViewportSize({ width: 1691, height: 1268 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const stage = mobile ? page.locator('.hero') : page.locator('[data-cinematic="on"] [data-stage]');
+  await expect(stage).toBeVisible();
+  await expect.poll(() => stage.evaluate(element => {
+    const hero = element.getBoundingClientRect();
+    const header = document.querySelector('.site-header')!.getBoundingClientRect();
+    return Math.max(Math.abs(hero.top - header.bottom), Math.abs(hero.bottom - window.innerHeight));
+  })).toBeLessThan(2);
+
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  await navigation.getByRole('link', { name: 'Solutions' }).click();
+  await expect(page).toHaveURL(/#solutions$/);
+  await expect.poll(() => page.locator('#solutions').evaluate(startsBelowNavigation)).toBe(true);
+  await expect(navigation).toBeInViewport();
+});
+
+test('product panels respond to keyboard focus', async ({ page }) => {
+  await page.goto('/');
+  const panel = page.locator('[data-product="acquisitions"]');
+  await panel.focus();
+  await expect(panel).toBeFocused();
+  await expect(page.locator('[data-scene]')).toHaveAttribute('data-active', 'acquisitions');
+  await panel.press('Enter');
+  await expect(page).toHaveURL(/#acquisitions$/);
+  await expect(page.locator('#acquisitions')).toBeVisible();
+});
+
+test('the portfolio showcase opens the exhibit named by a product link', async ({ page }, info) => {
+  await page.goto('/#documents');
+  const gallery = page.locator('#products [data-gallery]');
+  await expect(gallery).toHaveAttribute('data-view', info.project.name === 'mobile' ? 'static' : '3d');
+  await expect(gallery).toHaveAttribute('data-selected', 'documents');
+  await expect(gallery.getByRole('link', { name: 'Visit Pathflow Documents' })).toBeInViewport();
+  if (info.project.name === 'desktop') {
+    const stage = gallery.locator('[data-gallery-stage]');
+    await expect(stage).toHaveCSS('border-top-width', '0px');
+    expect(await stage.evaluate(element => {
+      const bounds = element.getBoundingClientRect();
+      return Math.abs(bounds.left) < 1 && Math.abs(bounds.right - document.documentElement.clientWidth) < 1;
+    })).toBe(true);
+  }
+  await page.getByRole('button', { name: 'Next product' }).click();
+  await expect(gallery).toHaveAttribute('data-selected', 'conversations');
+  await page.evaluate(() => { window.location.hash = '#campaigns'; });
+  await expect(gallery).toHaveAttribute('data-selected', 'campaigns');
+  await expect(gallery.locator('#campaigns')).toBeFocused();
+});
+
+test('preserves editorial content and controls without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const page = await context.newPage(); await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Your business. One connected system.' })).toBeVisible();
+  await expect(page.locator('[data-scene]')).toHaveAttribute('data-render', 'fallback');
+  await expect(page.locator('[data-product]')).toHaveCount(6);
+  await expect(page.locator('[data-cinematic="on"]')).toHaveCount(0);
+  await expect(page.locator('#products [data-exhibit]')).toHaveCount(6);
+  await expect(page.locator('#products [data-gallery-stage]')).toBeHidden();
+  for (const chapter of ['design-title', 'flow-title', 'systems-title', 'orbit-title', 'resolution-title']) {
+    await expect(page.locator(`#${chapter}`)).toBeVisible();
+  }
+  await page.locator('label[for="view-flow"]').click();
+  await expect(page.getByText('From inquiry to CRM')).toBeVisible();
+  await expect(page.getByText('Accepted inquiries reach Cashly CRM', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Visit the Farm Financing Ontario website' })).toBeHidden();
+  await page.getByText('Data engineering & migration', { exact: true }).click();
+  await expect(page.getByText('Map, clean and move business data', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: /How to Connect Website Lead Forms/ })).toBeVisible();
+  await context.close();
+});
+
+test('falls back when WebGL 2 is unavailable', async ({ page }) => {
+  await page.addInitScript(() => { const original = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function(this: HTMLCanvasElement, type: string, ...args: unknown[]) { if (type === 'webgl2') return null; return (original as Function).call(this, type, ...args); } as typeof original; });
+  await page.goto('/');
+  await expect(page.locator('[data-scene]')).toHaveAttribute('data-render', 'fallback');
+  await expect(page.locator('[data-product="forms"]')).toBeVisible();
+});
+
+test('the development inspector exports parameters', async ({ page }) => {
+  await page.goto('/lab/ecosystem');
+  await expect(page.getByRole('heading', { name: 'Ecosystem lab' })).toBeVisible();
+  await page.locator('#progress').fill('0.53');
+  await expect(page.locator('[data-cinema]')).toHaveAttribute('data-progress', '0.5300');
+  await expect(page.locator('#current-chapter')).toHaveText('Computation');
+  await page.locator('#frame').selectOption({ label: 'Photograph and tonal contours' });
+  await page.getByText('Editorial placement', { exact: true }).click();
+  await page.locator('#placement').selectOption('studies.relief');
+  await page.locator('#placement-width').fill('30');
+  await expect(page.locator('[data-study="relief"]')).toHaveAttribute('style', /--study-width: 30\.00%/);
+  await page.getByText('Scroll and shader settings', { exact: true }).click();
+  await page.locator('#speed').fill('1.5');
+  await page.getByRole('button', { name: 'Export JSON' }).click();
+  await expect(page.locator('#config-output')).toContainText('"speed": 1.5');
+});
+
+test('the cinematic stage reverses its shared photographic transform', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'The mobile page uses static editorial chapters.');
+  await page.goto('/');
+  const scene = page.locator('[data-cinema]');
+  await expect(scene).toHaveAttribute('data-cinematic', 'on');
+  const mountain = scene.locator('[data-photo="mountains"]');
+  const image = await mountain.locator('img').evaluate(node => (node as HTMLImageElement).currentSrc);
+  const travel = await scene.evaluate(node => ({
+    start: node.getBoundingClientRect().top + window.scrollY - Number.parseFloat(getComputedStyle(node.querySelector<HTMLElement>('[data-stage]')!).top),
+    distance: (node as HTMLElement).offsetHeight - node.querySelector<HTMLElement>('[data-stage]')!.offsetHeight,
+  }));
+  async function scrub(progress: number) {
+    await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), travel.start + travel.distance * progress);
+    await expect.poll(() => scene.evaluate((node, target) => {
+      const { progress: current, targetProgress } = (node as HTMLElement).dataset;
+      return Math.abs(Number(targetProgress) - target) < 0.002 && current === targetProgress;
+    }, progress)).toBe(true);
+  }
+  await expect(scene.locator('[data-opening-products] [data-product]')).toHaveCount(6);
+  await scrub(0.30);
+  const recomposed = await mountain.evaluate(node => node.style.transform);
+  await expect(scene).toHaveAttribute('data-chapter', 'Design');
+  await expect(scene.locator('[data-study="project"]')).toHaveCSS('opacity', '1');
+  await scrub(0.53);
+  await expect(scene).toHaveAttribute('data-chapter', 'Computation');
+  await expect(scene.locator('[data-scene]')).toHaveAttribute('data-relief', '');
+  expect(await mountain.evaluate(node => node.style.transform)).not.toBe(recomposed);
+  await scrub(0.75);
+  await expect(scene).toHaveAttribute('data-chapter', 'Flow');
+  await expect(scene.locator('[data-study="intake"]')).toHaveCSS('opacity', '1');
+  await scrub(0.90);
+  await expect(scene).toHaveAttribute('data-chapter', 'Orbit');
+  await scrub(0.30);
+  expect(await mountain.evaluate(node => node.style.transform)).toBe(recomposed);
+  expect(await mountain.locator('img').evaluate(node => (node as HTMLImageElement).currentSrc)).toBe(image);
+  await scene.getByRole('link', { name: 'Skip introduction' }).click();
+  await expect(page).toHaveURL(/#work$/);
+  await expect.poll(() => page.locator('#work').evaluate(startsBelowNavigation)).toBe(true);
+
+  const deepLink = await page.context().newPage();
+  await deepLink.goto('/#solutions');
+  await expect(deepLink.locator('[data-cinematic="on"]')).toBeVisible();
+  await expect.poll(() => deepLink.locator('#solutions').evaluate(startsBelowNavigation)).toBe(true);
+  await deepLink.close();
+});
+
+test('reduced motion uses the composed editorial sections in reading order', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('[data-cinematic="on"]')).toHaveCount(0);
+  const headings = await page.locator('.cinema-chapter h2').evaluateAll(elements => elements.map(element => element.id));
+  expect(headings).toEqual(['design-title', 'systems-title', 'flow-title', 'orbit-title', 'resolution-title']);
+  await expect(page.getByText('Contours derived from the photograph')).toBeVisible();
+});
+
+test('a mouse-wheel step eases the artwork while the browser scrolls normally', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'The mobile page uses static editorial chapters.');
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(this: HTMLCanvasElement, type: string, ...args: unknown[]) {
+      return type === 'webgl2' ? null : (original as Function).call(this, type, ...args);
+    } as typeof original;
+  });
+  await page.goto('/');
+  const scene = page.locator('[data-cinema]');
+  await expect(scene).toHaveAttribute('data-cinematic', 'on');
+  await page.evaluate(() => document.fonts.ready);
+  await page.mouse.move(12, 210);
+  const observations = scene.evaluate(node => new Promise<{ y: number; progress: number; target: number }[]>(resolve => {
+    const samples: { y: number; progress: number; target: number }[] = [];
+    const start = performance.now();
+    let scrolled = 0;
+    function record(now: number) {
+      const { progress, targetProgress } = (node as HTMLElement).dataset;
+      samples.push({ y: window.scrollY, progress: Number(progress), target: Number(targetProgress) });
+      if (!scrolled && window.scrollY > 0) scrolled = now;
+      if (scrolled ? now - scrolled > 850 : now - start > 2500) resolve(samples);
+      else requestAnimationFrame(record);
+    }
+    requestAnimationFrame(record);
+  }));
+  await page.mouse.wheel(0, 460);
+  const samples = await observations;
+  const settled = samples.at(-1)!;
+  expect(settled.y).toBeGreaterThan(350);
+  expect(settled.progress).toBeGreaterThan(0.1);
+  expect(Math.abs(settled.progress - settled.target)).toBeLessThan(0.001);
+  const eased = new Set(samples
+    .filter(sample => sample.y > 0 && sample.progress > 0 && sample.progress < sample.target - 0.001)
+    .map(sample => sample.progress));
+  expect(eased.size).toBeGreaterThanOrEqual(2);
+  await page.mouse.wheel(0, -460);
+  await expect(scene).toHaveAttribute('data-progress', '0.0000');
+});

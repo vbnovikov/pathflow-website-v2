@@ -1,0 +1,42 @@
+---
+import type { PhotoName } from '../scene/assets';
+interface Props { photo: PhotoName }
+const { photo } = Astro.props;
+---
+
+{photo === 'architecture' && (
+  <svg class="photo-analysis photo-analysis-architecture" viewBox="0 0 440 293" fill="none" aria-hidden="true">
+    <g class="construction">
+      <path d="M275 7V293M293 20V293M0 226L275 7L374 94M0 289L440 58M155 293V252M204 293V226" />
+      <path d="M48 188L49 237M94 147V212M137 117V190M184 79V164M230 43V141M325 47V119M356 74V102" />
+      <path d="M264 7h22m-11-7v20M85 147h20m-11-9v18M276 146h18m-9-9v18M196 226h16m-8-8v16" />
+    </g>
+    <path class="trace" pathLength="1" d="M0 226L275 7L374 94M0 289L440 58M275 7V146M155 293V252" />
+  </svg>
+)}
+{photo === 'road' && (
+  <svg class="photo-analysis photo-analysis-road" viewBox="0 0 510 339" fill="none" aria-hidden="true">
+    <path class="construction" d="M375 339C341 271 288 236 200 216C123 197 108 183 155 171C180 163 220 157 259 150" />
+    <path class="trace" pathLength="1" d="M370 339C335 267 286 235 199 216C125 198 115 183 153 171C182 162 226 156 256 151" />
+    <path class="construction" d="M299 258l19-12M232 225l8-14M151 203l6-13M160 171l-5-13M217 158l-2-10" />
+  </svg>
+)}
+{photo === 'ocean' && (
+  <svg class="photo-analysis photo-analysis-ocean" viewBox="0 0 480 320" fill="none" aria-hidden="true">
+    <g class="construction">
+      <path d="M12 194C123 229 119 314 411 318M17 165C137 190 144 275 475 311M29 135C130 167 140 257 464 292M45 111C151 132 142 237 435 275M105 103C177 104 172 215 408 260M165 99C219 88 216 210 390 250M222 101C269 120 254 184 358 231" />
+      <path d="m73 191 6 10-11-3m55 36 12 11-16 1m91-13 12 9-14 2m73 29 13 9-16 4m49-18 13 7-15 5m-145-118 7 8-11-2" />
+    </g>
+    <path class="trace" pathLength="1" d="M47 114C146 139 155 237 447 276M108 101C181 110 168 217 408 261" />
+  </svg>
+)}
+{photo === 'earth' && (
+  <svg class="photo-analysis photo-analysis-earth" viewBox="0 0 480 320" fill="none" aria-hidden="true">
+    <g class="construction">
+      <path d="M0 162Q222 87 480 115M0 189Q235 100 480 131M0 222Q233 111 480 151M0 268Q248 127 480 178M42 313Q246 147 480 213" />
+      <path d="M35 147Q68 222 158 318M108 128Q152 209 257 304M184 116Q220 186 347 278M259 109Q286 169 432 250M331 105Q363 170 480 207" />
+    </g>
+    <path class="trace" pathLength="1" d="M0 162Q222 87 480 115M59 216l83-27 104 22 79-36 102 13" />
+    <path class="construction" d="M137 189h10m-5-5v10m99 17h10m-5-5v10m74-36h10m-5-5v10" />
+  </svg>
+)}
