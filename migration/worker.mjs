@@ -1,6 +1,7 @@
 import { handleMigrationRequest } from './route-policy.mjs';
 
 const apex = 'https://getpathflow.com';
+const canonicalHost = new URL(apex).hostname;
 
 function forwardPublicFile(request, origin) {
   const path = new URL(request.url);
@@ -25,6 +26,10 @@ async function serveFlagship(request, origin) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === canonicalHost && url.protocol === 'http:') {
+      url.protocol = 'https:';
+      return Response.redirect(url, 301);
+    }
     const preview = url.origin !== apex;
     try {
       const acquisitions = current => env.ACQUISITIONS.fetch(current);

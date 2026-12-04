@@ -90,6 +90,16 @@ checks.push(['/robots.txt', async () => {
   assert.match(await response.text(), /^Sitemap:\s*https:\/\/getpathflow\.com\/sitemap\.xml\s*$/m);
 }]);
 
+if (base.origin === manifest.origin) {
+  for (const alias of ['http://getpathflow.com/', 'https://www.getpathflow.com/']) {
+    checks.push([alias, async () => {
+      const response = await request(alias);
+      assert.equal(response.status, 301);
+      assert.equal(response.headers.get('location'), `${manifest.origin}/`);
+    }]);
+  }
+}
+
 const failures = [];
 const count = checks.length;
 await Promise.all(Array.from({ length: 6 }, async () => {
