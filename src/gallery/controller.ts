@@ -108,6 +108,7 @@ export function mountGallery(root: HTMLElement) {
     announce(index);
     if (moveFocus) {
       (immersive ? surface : root).scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (!immersive) card.querySelector('.exhibit-copy a')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
       card.focus({ preventScroll: true });
     }
   }

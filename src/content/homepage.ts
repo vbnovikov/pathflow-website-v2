@@ -4,11 +4,11 @@ export const bookingUrl =
   'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1ejTXovOc_jVNvzOBE3_I4SBrYLvGJ_SGHX65CWHUhVPBbd_p9EIkIRs-5G3LqODcJP_zHrt1D';
 
 export const navigation = [
-  { label: 'Solutions', href: '#solutions' },
-  { label: 'Work', href: '#work' },
-  { label: 'Products', href: '#products' },
-  { label: 'Resources', href: '#resources' },
-  { label: 'Company', href: '#company' },
+  { label: 'Solutions', anchor: '#solutions', path: '/solutions/' },
+  { label: 'Work', anchor: '#work', path: '/work/' },
+  { label: 'Products', anchor: '#products', path: '/products/' },
+  { label: 'Resources', anchor: '#resources', path: '/resources/' },
+  { label: 'Company', anchor: '#company', path: '/#company' },
 ] as const;
 
 export const capabilities = [
@@ -36,7 +36,7 @@ export const capabilities = [
 
 export const caseStudy = {
   name: 'Farm Financing Ontario',
-  url: `${origin}/work/farm-financing-ontario/`,
+  url: '/work/farm-financing-ontario/',
   website: 'https://farmfinancingontario.ca/',
   image: '/images/farm-financing-ontario.webp',
   description: 'Pathflow built a public website for farm and rural financing, with a secure intake workflow that sends financing inquiries directly to the CRM.',
@@ -65,5 +65,5 @@ export const articles = [
   },
 ] as const;
 
-export const portfolioUrl = `${origin}/products/`;
-export const resourceUrl = `${origin}/resources/`;
+export const portfolioUrl = '/products/';
+export const resourceUrl = '/resources/';

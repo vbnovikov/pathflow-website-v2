@@ -1,0 +1,34 @@
+---
+import PathflowMark from './PathflowMark.astro';
+import PrecisionCTA from './PrecisionCTA.astro';
+import { bookingUrl, navigation } from '../content/homepage';
+
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+---
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a href="/" class="brand" aria-label="Pathflow home"><PathflowMark />Pathflow</a>
+  <nav aria-label="Main navigation">
+    {navigation.map(({ label, anchor, path }) => (
+      <a href={home ? anchor : path} aria-current={!home && Astro.url.pathname === path ? 'page' : undefined}>{label}</a>
+    ))}
+  </nav>
+  <PrecisionCTA href={bookingUrl} variant="outline" size="compact" arrow="diagonal">Book a consultation</PrecisionCTA>
+</header>
+
+<script>
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const updateHeaderHeight = () => {
+      document.documentElement.style.setProperty('--site-header-height', `${header.getBoundingClientRect().height}px`);
+    };
+    updateHeaderHeight();
+    const size = new ResizeObserver(updateHeaderHeight);
+    size.observe(header);
+    window.addEventListener('pagehide', event => {
+      if (!event.persisted) size.disconnect();
+    });
+  }
+</script>

@@ -35,6 +35,7 @@ body, figure { margin: 0; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
 [id] { scroll-margin-top: 1.5rem; }
+.fragment-anchor { display: block; height: 0; }
 img { display: block; max-width: 100%; }
 p { line-height: 1.65; }
 
@@ -301,6 +302,8 @@ details[open] .capability-toggle::after { transform: rotate(0); }
   font-size: 0.8rem;
 }
 .site-footer .brand { --pathflow-mark-size: 1.55rem; color: var(--ink); font-size: 1.3rem; }
+.footer-navigation { display: flex; flex-wrap: wrap; gap: 0.5rem 1.15rem; }
+.footer-navigation a:hover { color: var(--blue); }
 .site-footer small { margin-left: auto; }
 
 @media (max-width: 1050px) {

@@ -1,0 +1,30 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BaseLayout from './BaseLayout.astro';
+import '../styles/editorial.css';
+
+type Props = ComponentProps<typeof BaseLayout> & { heading: string };
+const { heading, description, breadcrumbs = [], ...seo } = Astro.props;
+---
+
+<BaseLayout description={description} breadcrumbs={breadcrumbs} {...seo}>
+  <div class="editorial-shell">
+    {breadcrumbs.length > 0 && (
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          {breadcrumbs.map(({ name, path }, index) => (
+            <li>{index === breadcrumbs.length - 1 ? <span aria-current="page">{name}</span> : <a href={path}>{name}</a>}</li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <header class="editorial-lead">
+      <div>
+        <h1>{heading}</h1>
+        <p>{description}</p>
+      </div>
+      <slot name="lead-media" />
+    </header>
+    <slot />
+  </div>
+</BaseLayout>

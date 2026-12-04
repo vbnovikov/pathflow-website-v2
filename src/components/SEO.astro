@@ -1,0 +1,61 @@
+---
+import { absolute, origin } from '../content/editorial';
+
+export interface Crumb { name: string; path: string }
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  image?: { src: string; alt: string };
+  breadcrumbs?: Crumb[];
+  type?: 'WebPage' | 'CollectionPage' | 'AboutPage';
+  entity?: Record<string, unknown>;
+  date?: string;
+  index?: boolean;
+}
+
+const { title, description, canonical, image = { src: '/images/alpine-wide.webp', alt: 'Snow-covered alpine ridges under a dark sky' },
+  breadcrumbs = [], type = 'WebPage', entity, date, index = true } = Astro.props;
+const url = canonical && absolute(canonical);
+const socialImage = absolute(image.src);
+const organization = {
+  '@type': 'Organization', '@id': `${origin}/#organization`, name: 'Pathflow', url: `${origin}/`,
+  logo: absolute('/pf_black_transparent.png'), email: 'vladimir@getpathflow.com',
+};
+const site = { '@type': 'WebSite', '@id': `${origin}/#website`, name: 'Pathflow', url: `${origin}/`, publisher: { '@id': organization['@id'] }, inLanguage: 'en' };
+const page = url && {
+  '@type': type, '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'en',
+  isPartOf: { '@id': site['@id'] }, primaryImageOfPage: { '@type': 'ImageObject', url: socialImage },
+  ...(breadcrumbs.length > 0 && { breadcrumb: { '@id': `${url}#breadcrumbs` } }),
+  ...(entity && { mainEntity: { '@id': `${url}#main-entity` } }),
+};
+const graph = url && [organization, site, page, ...(breadcrumbs.length ? [{
+  '@type': 'BreadcrumbList', '@id': `${url}#breadcrumbs`,
+  itemListElement: breadcrumbs.map(({ name, path }, i) => ({ '@type': 'ListItem', position: i + 1, name, item: absolute(path) })),
+}] : []), ...(entity ? [{
+  ...entity, '@id': `${url}#main-entity`, url, name: entity.name ?? title, description,
+  ...(entity['@type'] === 'Service' && { provider: { '@id': organization['@id'] } }),
+  ...(entity['@type'] === 'Article' && {
+    headline: entity.name ?? title, image: socialImage, datePublished: date, publisher: { '@id': organization['@id'] },
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+  }),
+}] : [])];
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={index ? 'index,follow' : 'noindex,follow'} />
+{url && <link rel="canonical" href={url} />}
+<meta property="og:type" content={entity?.['@type'] === 'Article' ? 'article' : 'website'} />
+<meta property="og:site_name" content="Pathflow" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{url && <meta property="og:url" content={url} />}
+<meta property="og:image" content={socialImage} />
+<meta property="og:image:alt" content={image.alt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImage} />
+<meta name="twitter:image:alt" content={image.alt} />
+{graph && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />}

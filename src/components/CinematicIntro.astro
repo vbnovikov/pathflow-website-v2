@@ -1,6 +1,6 @@
 ---
 import { alpineSources, expandedSources, photographicAssets, photoPlanes } from '../scene/assets';
-import { products } from '../scene/config';
+import products from '../content/products.json';
 import { caseStudy } from '../content/homepage';
 import PathflowMark from './PathflowMark.astro';
 import PhotoAnnotation from './PhotoAnnotation.astro';
@@ -8,8 +8,9 @@ import PrecisionCTA from './PrecisionCTA.astro';
 
 interface Props { manual?: boolean }
 const { manual = false } = Astro.props;
-const openingPanels = products.slice(0, 3);
-const openingIndex = products.slice(3);
+const openingProducts = products.filter(product => product.gallery);
+const openingPanels = openingProducts.slice(0, 3);
+const openingIndex = openingProducts.slice(3);
 ---
 
 <div class="cinema" data-cinema data-manual={manual ? '' : undefined}>

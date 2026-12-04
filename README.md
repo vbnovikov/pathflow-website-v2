@@ -22,13 +22,15 @@ npm test
 
 The Playwright configuration uses Chrome at its usual Windows installation path. Set `CHROME_PATH` to another Chromium executable when needed. Start the development server before running tests. Set `PATHFLOW_TEST_URL` if the server uses a different port.
 
-The deployment URL is configured in `astro.config.mjs`, metadata in `src/pages/index.astro`, and `public/robots.txt`. The homepage uses existing public Pathflow URLs for the portfolio, booking, case study and journal. These links and the editorial content live in `src/content/homepage.ts`.
+The production origin is configured in `astro.config.mjs`. `src/content.config.ts` validates build-time content, and the shared editorial layout applies canonical URLs, social metadata, breadcrumbs and JSON-LD. Published flagship entries generate static pages. Published legacy entries retain their production URLs. Drafts and experiments stay out of routes, sitemaps and public discovery files.
+
+Run `npm run build` and `npm run validate:seo` to check the static SEO and migration contract. The [production inventory and route ownership plan](docs/seo-migration.md) documents how to verify a composite preview before any cutover. The [content backlog](docs/content-backlog.md) records the publication evidence required for each planned page.
 
 ## Product gallery lab
 
 The product gallery lives in the homepage portfolio at `/#products`. Use the exhibit index, arrow keys, previous and next buttons, or drag the room. Smaller screens, reduced motion and browsers without WebGL use the horizontal HTML catalogue. The homepage loads the 3D scene as the portfolio approaches the viewport.
 
-Use the development-only `/lab/product-gallery` route to adjust the geometry, camera, floor, lighting and interaction live. Apply changes in `src/gallery/settings.ts`. The gallery follows `src/scene/config.ts`. Replace the temporary 540 × 810 WebP covers in `src/gallery/art/` using the product IDs in `src/gallery/catalog.ts`. The same catalogue supplies the exhibit descriptions and destinations.
+Use the development-only `/lab/product-gallery` route to adjust the geometry, camera, floor, lighting and interaction live. Apply changes in `src/gallery/settings.ts`. `src/content/products.json` supplies the gallery, portfolio, related content and public catalogue. Replace the temporary 540 × 810 WebP covers in `src/gallery/art/` using the IDs in `src/gallery/catalog.ts`. The public `/products.json` and `/llms.txt` include verified, published products.
 
 The six cover images were generated together using ImageGen and cropped into individual WebP files. The source prompt follows.
 

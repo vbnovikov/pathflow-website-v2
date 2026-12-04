@@ -1,4 +1,4 @@
-import { products } from '../scene/config';
+import products from '../content/products.json';
 import acquisitionsCover from './art/acquisitions.webp?url';
 import dataloaderCover from './art/dataloader.webp?url';
 import documentsCover from './art/documents.webp?url';
@@ -17,34 +17,17 @@ export type Exhibit = {
 };
 
 const treatments = {
-  acquisitions: {
-    cover: acquisitionsCover, ink: '#b8d7cf',
-    description: 'Bring lead acquisition and follow-up into a single workflow, from the first inquiry to the next conversation.',
-  },
-  dataloader: {
-    cover: dataloaderCover, ink: '#bed3ed',
-    description: 'Move CRM data between systems and give the records your team relies on a clear path into their new home.',
-  },
-  documents: {
-    cover: documentsCover, ink: '#e3d3bb',
-    description: 'Collect, organize and route client documents as part of the work your team already does.',
-  },
-  conversations: {
-    cover: conversationsCover, ink: '#e4bea9',
-    description: 'Keep messages and customer context together so the next conversation can pick up where the last one ended.',
-  },
-  campaigns: {
-    cover: campaignsCover, ink: '#d5c5e7',
-    description: 'Plan campaigns and review their performance alongside the work they set in motion.',
-  },
-  forms: {
-    cover: formsCover, ink: '#d0dac1',
-    description: 'Collect structured information and route each request to the right place.',
-  },
-} satisfies Record<typeof products[number]['id'], Pick<Exhibit, 'cover' | 'ink' | 'description'>>;
+  acquisitions: { cover: acquisitionsCover, ink: '#b8d7cf' },
+  dataloader: { cover: dataloaderCover, ink: '#bed3ed' },
+  documents: { cover: documentsCover, ink: '#e3d3bb' },
+  conversations: { cover: conversationsCover, ink: '#e4bea9' },
+  campaigns: { cover: campaignsCover, ink: '#d5c5e7' },
+  forms: { cover: formsCover, ink: '#d0dac1' },
+} satisfies Record<string, Pick<Exhibit, 'cover' | 'ink'>>;
 
-export const exhibits: Exhibit[] = products.map(product => ({
-  ...product,
-  ...treatments[product.id],
-  href: product.id === 'documents' ? 'https://getpathflow.com/solutions/documents/' : undefined,
-}));
+export const exhibits: Exhibit[] = products.filter(product => product.gallery).map(product => {
+  const artwork = treatments[product.id as keyof typeof treatments];
+  if (!artwork) throw new Error(`Missing gallery artwork for ${product.id}`);
+  const { id, name, purpose, description, destination } = product;
+  return { id, name, purpose, description, ...artwork, href: destination };
+});

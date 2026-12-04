@@ -1,0 +1,369 @@
+{
+  "origin": "https://getpathflow.com",
+  "observedOn": "2026-12-04",
+  "reservedPrefixes": [
+    "/acquisitions"
+  ],
+  "legacyAssetPrefixes": [
+    "/assets/"
+  ],
+  "homepageFragments": [
+    "care",
+    "connections"
+  ],
+  "legacyDiscovery": [
+    "/feed.xml"
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "action": "preserve"
+    },
+    {
+      "path": "/businesses/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/consultants/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/services/",
+      "action": "migrate"
+    },
+    {
+      "path": "/platform/",
+      "action": "migrate"
+    },
+    {
+      "path": "/products/",
+      "action": "migrate"
+    },
+    {
+      "path": "/solutions/architecture/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/solutions/documents/",
+      "action": "migrate"
+    },
+    {
+      "path": "/platform/mcp/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/platform/handoffs/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/",
+      "action": "migrate"
+    },
+    {
+      "path": "/resources/topics/highlevel/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/gohighlevel/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/ghl/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/github/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/github-actions/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/self-hosted-runners/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/n8n/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/infrastructure/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/automation/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/security/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/mcp/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/devops/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/agents/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/delivery/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/cloud/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/web/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/crm/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/operations/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/ai-usage-limits/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/architecture/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/ci-cd/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/client-delivery/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/crm-automation/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/deployment-infrastructure/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/gohighlevel-project-management/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/incident-analysis/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/lead-intake/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/reliability/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/topics/workflow-automation/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/cve-2026-79748-mcp-registry-remote-shell/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/highlevel-project-management-crm-client-delivery/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/github-self-hosted-runner-brownouts-2026/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/github-outage-retry-storm-workflow-design/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/zapier-vs-n8n-client-automation/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/automation-consultant-handoff-documentation/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/connect-website-lead-forms-to-crm/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/secure-client-vps-before-deployment/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/resources/your-vps-is-running-xmrig-now-what/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/work/",
+      "action": "migrate"
+    },
+    {
+      "path": "/work/farm-financing-ontario/",
+      "action": "migrate"
+    },
+    {
+      "path": "/services/crm-automation/",
+      "action": "migrate"
+    },
+    {
+      "path": "/services/lead-intake-automation/",
+      "action": "migrate"
+    },
+    {
+      "path": "/services/workflow-automation/",
+      "action": "migrate"
+    },
+    {
+      "path": "/services/connected-websites/",
+      "action": "migrate"
+    },
+    {
+      "path": "/services/custom-apps/",
+      "action": "migrate"
+    },
+    {
+      "path": "/services/dashboards-reporting/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/services/managed-automation/",
+      "action": "retain-legacy"
+    },
+    {
+      "path": "/services/n8n-automation/",
+      "action": "retain-legacy"
+    }
+  ],
+  "independent": [
+    "/acquisitions/",
+    "/acquisitions/how-it-works",
+    "/acquisitions/pricing",
+    "/acquisitions/contact",
+    "/acquisitions/sitemap.xml"
+  ],
+  "newRoutes": [
+    "/integrations/",
+    "/integrations/highlevel/",
+    "/solutions/"
+  ],
+  "legacyAssets": [
+    "/assets/index-DtBLtCwF.js",
+    "/assets/index-Rx2e-bOP.css",
+    "/assets/logo-transparent.png",
+    "/assets/logo.png",
+    "/assets/wave-2.svg",
+    "/farmfinancingontario.png",
+    "/resources/ghl-pm.png",
+    "/resources/github-outage-retry-storm-workflow-design.png",
+    "/resources/github-self-hosted-runner-brownouts-2026.png",
+    "/resources/mcp_cve.png",
+    "/resources/mcp_cve.png?v=20260902",
+    "/resources/security/xmrig/terminal-xmrig.png",
+    "/work/farm-financing-ontario/cf-worker.png",
+    "/work/farm-financing-ontario/deployment.png",
+    "/work/farm-financing-ontario/pf_maintenance.png",
+    "/work/farm-financing-ontario/website.png"
+  ],
+  "redirects": [
+    {
+      "from": "/index.html",
+      "to": "/",
+      "status": 308
+    },
+    {
+      "from": "/blog/cve-2026-79748-mcp-registry-remote-shell",
+      "to": "/resources/cve-2026-79748-mcp-registry-remote-shell/",
+      "status": 301
+    },
+    {
+      "from": "/solutions/mcp",
+      "to": "/platform/mcp/",
+      "status": 301
+    },
+    {
+      "from": "/handoffs",
+      "to": "/platform/handoffs/",
+      "status": 301
+    },
+    {
+      "from": "/services/crm-systems",
+      "to": "/services/crm-automation/",
+      "status": 301
+    },
+    {
+      "from": "/services/lead-intake",
+      "to": "/services/lead-intake-automation/",
+      "status": 301
+    },
+    {
+      "from": "/services/app-integrations",
+      "to": "/services/workflow-automation/",
+      "status": 301
+    },
+    {
+      "from": "/services/dashboards",
+      "to": "/services/dashboards-reporting/",
+      "status": 301
+    },
+    {
+      "from": "/services/managed-hosting",
+      "to": "/services/managed-automation/",
+      "status": 301
+    },
+    {
+      "from": "/products/architecture",
+      "to": "/solutions/architecture/",
+      "status": 301
+    },
+    {
+      "from": "/products/documents",
+      "to": "/solutions/documents/",
+      "status": 301
+    },
+    {
+      "from": "/products/mcp",
+      "to": "/platform/mcp/",
+      "status": 301
+    },
+    {
+      "from": "/products/handoffs",
+      "to": "/platform/handoffs/",
+      "status": 301
+    },
+    {
+      "from": "/platform/architecture",
+      "to": "/solutions/architecture/",
+      "status": 301
+    },
+    {
+      "from": "/solutions/handoffs",
+      "to": "/platform/handoffs/",
+      "status": 301
+    }
+  ],
+  "pendingConsolidations": [
+    {
+      "paths": ["/resources/topics/gohighlevel/", "/resources/topics/ghl/"],
+      "candidate": "/resources/topics/highlevel/",
+      "review": "Compare archive membership and existing search and referral evidence before merging. Preserve all three until review."
+    }
+  ]
+}

@@ -1,0 +1,3894 @@
+{
+  "observedOn": "2026-12-04",
+  "edge": {
+    "source": "Authenticated read-only Cloudflare zone, Workers routes, Bot Management and AI Audit APIs",
+    "workerRoutes": [{ "pattern": "getpathflow.com/acquisitions*", "script": "pathflow-acquisitions-router" }],
+    "managedRobots": true,
+    "aiTraining": "disallow",
+    "aiSearch": "disabled",
+    "aiBotsProtection": "disabled",
+    "crawlerProtection": "disabled",
+    "zoneCustomRequestFirewallEntrypoint": "absent"
+  },
+  "sources": {
+    "flagshipRepository": "https://github.com/PathflowSystems/PathFlow-website",
+    "legacyRevision": "bbcdb10",
+    "sitemap": "https://getpathflow.com/sitemap.xml",
+    "rss": "https://getpathflow.com/feed.xml",
+    "robots": "https://getpathflow.com/robots.txt",
+    "acquisitionsSitemap": "https://getpathflow.com/acquisitions/sitemap.xml",
+    "acquisitionsRepository": "https://github.com/vbnovikov/pathflow-acquisitions-website"
+  },
+  "sitemaps": {
+    "flagship": [
+      "https://getpathflow.com",
+      "https://getpathflow.com/businesses/",
+      "https://getpathflow.com/consultants/",
+      "https://getpathflow.com/services/",
+      "https://getpathflow.com/platform/",
+      "https://getpathflow.com/products/",
+      "https://getpathflow.com/solutions/architecture/",
+      "https://getpathflow.com/solutions/documents/",
+      "https://getpathflow.com/platform/mcp/",
+      "https://getpathflow.com/platform/handoffs/",
+      "https://getpathflow.com/resources/",
+      "https://getpathflow.com/resources/topics/highlevel/",
+      "https://getpathflow.com/resources/topics/gohighlevel/",
+      "https://getpathflow.com/resources/topics/ghl/",
+      "https://getpathflow.com/resources/topics/github/",
+      "https://getpathflow.com/resources/topics/github-actions/",
+      "https://getpathflow.com/resources/topics/self-hosted-runners/",
+      "https://getpathflow.com/resources/topics/n8n/",
+      "https://getpathflow.com/resources/topics/infrastructure/",
+      "https://getpathflow.com/resources/topics/automation/",
+      "https://getpathflow.com/resources/topics/security/",
+      "https://getpathflow.com/resources/topics/mcp/",
+      "https://getpathflow.com/resources/topics/devops/",
+      "https://getpathflow.com/resources/topics/agents/",
+      "https://getpathflow.com/resources/topics/delivery/",
+      "https://getpathflow.com/resources/topics/cloud/",
+      "https://getpathflow.com/resources/topics/web/",
+      "https://getpathflow.com/resources/topics/crm/",
+      "https://getpathflow.com/resources/topics/operations/",
+      "https://getpathflow.com/resources/topics/ai-usage-limits/",
+      "https://getpathflow.com/resources/topics/architecture/",
+      "https://getpathflow.com/resources/topics/ci-cd/",
+      "https://getpathflow.com/resources/topics/client-delivery/",
+      "https://getpathflow.com/resources/topics/crm-automation/",
+      "https://getpathflow.com/resources/topics/deployment-infrastructure/",
+      "https://getpathflow.com/resources/topics/gohighlevel-project-management/",
+      "https://getpathflow.com/resources/topics/incident-analysis/",
+      "https://getpathflow.com/resources/topics/lead-intake/",
+      "https://getpathflow.com/resources/topics/reliability/",
+      "https://getpathflow.com/resources/topics/workflow-automation/",
+      "https://getpathflow.com/resources/cve-2026-79748-mcp-registry-remote-shell/",
+      "https://getpathflow.com/resources/highlevel-project-management-crm-client-delivery/",
+      "https://getpathflow.com/resources/github-self-hosted-runner-brownouts-2026/",
+      "https://getpathflow.com/resources/github-outage-retry-storm-workflow-design/",
+      "https://getpathflow.com/resources/zapier-vs-n8n-client-automation/",
+      "https://getpathflow.com/resources/automation-consultant-handoff-documentation/",
+      "https://getpathflow.com/resources/connect-website-lead-forms-to-crm/",
+      "https://getpathflow.com/resources/secure-client-vps-before-deployment/",
+      "https://getpathflow.com/resources/your-vps-is-running-xmrig-now-what/",
+      "https://getpathflow.com/work/",
+      "https://getpathflow.com/work/farm-financing-ontario/",
+      "https://getpathflow.com/services/crm-automation/",
+      "https://getpathflow.com/services/lead-intake-automation/",
+      "https://getpathflow.com/services/workflow-automation/",
+      "https://getpathflow.com/services/connected-websites/",
+      "https://getpathflow.com/services/custom-apps/",
+      "https://getpathflow.com/services/dashboards-reporting/",
+      "https://getpathflow.com/services/managed-automation/",
+      "https://getpathflow.com/services/n8n-automation/"
+    ],
+    "acquisitions": [
+      "https://getpathflow.com/acquisitions/",
+      "https://getpathflow.com/acquisitions/how-it-works",
+      "https://getpathflow.com/acquisitions/pricing",
+      "https://getpathflow.com/acquisitions/contact"
+    ]
+  },
+  "rss": [
+    "https://getpathflow.com/resources/cve-2026-79748-mcp-registry-remote-shell/",
+    "https://getpathflow.com/resources/highlevel-project-management-crm-client-delivery/",
+    "https://getpathflow.com/resources/github-outage-retry-storm-workflow-design/",
+    "https://getpathflow.com/resources/github-self-hosted-runner-brownouts-2026/",
+    "https://getpathflow.com/resources/your-vps-is-running-xmrig-now-what/",
+    "https://getpathflow.com/resources/secure-client-vps-before-deployment/",
+    "https://getpathflow.com/resources/connect-website-lead-forms-to-crm/",
+    "https://getpathflow.com/resources/automation-consultant-handoff-documentation/",
+    "https://getpathflow.com/resources/zapier-vs-n8n-client-automation/"
+  ],
+  "pages": {
+    "/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com",
+      "title": "Pathflow | Business Systems, Automation & Client Infrastructure",
+      "h1": [
+        "Pathflow"
+      ],
+      "description": "Pathflow builds, connects, documents, and manages the systems behind business operations and client delivery.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "Organization",
+        "WebSite"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/highlevel-project-management-crm-client-delivery/",
+        "/resources/automation-consultant-handoff-documentation/",
+        "/work/farm-financing-ontario/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/acquisitions": {
+      "status": 308,
+      "finalStatus": 200,
+      "redirects": [
+        {
+          "status": 308,
+          "location": "/acquisitions/"
+        }
+      ],
+      "canonical": "https://getpathflow.com/acquisitions/",
+      "title": "AI Lead Follow-Up & Appointment Booking | Pathflow Acquisitions",
+      "h1": [
+        "Interest   becomes   opportunity."
+      ],
+      "description": "Convert inbound leads into booked appointments. Pathflow Acquisitions responds by SMS and voice, qualifies prospects, and automates follow-up.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/acquisitions/images/acquisitions.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "SoftwareApplication"
+      ],
+      "internalLinks": [
+        "/acquisitions",
+        "/acquisitions#platform",
+        "/acquisitions/how-it-works",
+        "/acquisitions#customers",
+        "/acquisitions/pricing",
+        "/acquisitions/contact",
+        "/acquisitions/#start",
+        "/solutions/documents/"
+      ],
+      "assets": [
+        "/acquisitions/images/pf_transparent.png",
+        "/acquisitions/images/landing-hero-tall.png",
+        "/acquisitions/images/landing-banner.png",
+        "/acquisitions/images/acquisitions.png",
+        "/acquisitions/images/conversations.png",
+        "/acquisitions/images/documents.png",
+        "/acquisitions/images/evanvart-tersimonial.png",
+        "/acquisitions/images/adi-g-testimonial.png",
+        "/acquisitions/images/bottom-banner.png",
+        "/acquisitions/assets/index-Cv8jpqES.js",
+        "/acquisitions/assets/index-i4bBghdc.css"
+      ]
+    },
+    "/acquisitions/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/acquisitions/",
+      "title": "AI Lead Follow-Up & Appointment Booking | Pathflow Acquisitions",
+      "h1": [
+        "Interest   becomes   opportunity."
+      ],
+      "description": "Convert inbound leads into booked appointments. Pathflow Acquisitions responds by SMS and voice, qualifies prospects, and automates follow-up.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/acquisitions/images/acquisitions.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "SoftwareApplication"
+      ],
+      "internalLinks": [
+        "/acquisitions",
+        "/acquisitions#platform",
+        "/acquisitions/how-it-works",
+        "/acquisitions#customers",
+        "/acquisitions/pricing",
+        "/acquisitions/contact",
+        "/acquisitions/#start",
+        "/solutions/documents/"
+      ],
+      "assets": [
+        "/acquisitions/images/pf_transparent.png",
+        "/acquisitions/images/landing-hero-tall.png",
+        "/acquisitions/images/landing-banner.png",
+        "/acquisitions/images/acquisitions.png",
+        "/acquisitions/images/conversations.png",
+        "/acquisitions/images/documents.png",
+        "/acquisitions/images/evanvart-tersimonial.png",
+        "/acquisitions/images/adi-g-testimonial.png",
+        "/acquisitions/images/bottom-banner.png",
+        "/acquisitions/assets/index-Cv8jpqES.js",
+        "/acquisitions/assets/index-i4bBghdc.css"
+      ]
+    },
+    "/acquisitions/contact": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/acquisitions/contact",
+      "title": "Contact & Book a Demo | Pathflow Acquisitions",
+      "h1": [
+        "Let's talk."
+      ],
+      "description": "Talk with Pathflow about automating lead follow-up, qualification, and booking for your business. Discuss integrations, setup, and tailored deployments.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/acquisitions/images/acquisitions.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage"
+      ],
+      "internalLinks": [
+        "/acquisitions",
+        "/acquisitions#platform",
+        "/acquisitions/how-it-works",
+        "/acquisitions#customers",
+        "/acquisitions/pricing",
+        "/acquisitions/contact"
+      ],
+      "assets": [
+        "/acquisitions/images/pf_transparent.png",
+        "/acquisitions/images/contact/nodes.png",
+        "/acquisitions/assets/index-Cv8jpqES.js",
+        "/acquisitions/assets/index-i4bBghdc.css",
+        "/acquisitions/images/acquisitions.png"
+      ]
+    },
+    "/acquisitions/contact/": {
+      "status": 308,
+      "finalStatus": 200,
+      "redirects": [
+        {
+          "status": 308,
+          "location": "/acquisitions/contact"
+        }
+      ],
+      "canonical": "https://getpathflow.com/acquisitions/contact",
+      "title": "Contact & Book a Demo | Pathflow Acquisitions",
+      "h1": [
+        "Let's talk."
+      ],
+      "description": "Talk with Pathflow about automating lead follow-up, qualification, and booking for your business. Discuss integrations, setup, and tailored deployments.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/acquisitions/images/acquisitions.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage"
+      ],
+      "internalLinks": [
+        "/acquisitions",
+        "/acquisitions#platform",
+        "/acquisitions/how-it-works",
+        "/acquisitions#customers",
+        "/acquisitions/pricing",
+        "/acquisitions/contact"
+      ],
+      "assets": [
+        "/acquisitions/images/pf_transparent.png",
+        "/acquisitions/images/contact/nodes.png",
+        "/acquisitions/assets/index-Cv8jpqES.js",
+        "/acquisitions/assets/index-i4bBghdc.css",
+        "/acquisitions/images/acquisitions.png"
+      ]
+    },
+    "/acquisitions/how-it-works": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/acquisitions/how-it-works",
+      "title": "AI Lead Follow-Up: How It Works | Pathflow",
+      "h1": [
+        "Your leads keep moving.  Even when you don't."
+      ],
+      "description": "See how Pathflow Acquisitions automatically responds to leads, follows up by SMS and voice, qualifies prospects, and books appointments in your CRM.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/acquisitions/images/acquisitions.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage"
+      ],
+      "internalLinks": [
+        "/acquisitions",
+        "/acquisitions#platform",
+        "/acquisitions/how-it-works",
+        "/acquisitions#customers",
+        "/acquisitions/pricing",
+        "/acquisitions/contact",
+        "/acquisitions/how-it-works#how-flow"
+      ],
+      "assets": [
+        "/acquisitions/images/pf_transparent.png",
+        "/acquisitions/images/how_it_works/hero.png",
+        "/acquisitions/images/how_it_works/middle_banner.png",
+        "/acquisitions/images/how_it_works/product_photo.png",
+        "/acquisitions/images/evanvart-tersimonial.png",
+        "/acquisitions/images/adi-g-testimonial.png",
+        "/acquisitions/images/how_it_works/bottom_banner.png",
+        "/acquisitions/assets/index-Cv8jpqES.js",
+        "/acquisitions/assets/index-i4bBghdc.css",
+        "/acquisitions/images/acquisitions.png"
+      ]
+    },
+    "/acquisitions/how-it-works/": {
+      "status": 308,
+      "finalStatus": 200,
+      "redirects": [
+        {
+          "status": 308,
+          "location": "/acquisitions/how-it-works"
+        }
+      ],
+      "canonical": "https://getpathflow.com/acquisitions/how-it-works",
+      "title": "AI Lead Follow-Up: How It Works | Pathflow",
+      "h1": [
+        "Your leads keep moving.  Even when you don't."
+      ],
+      "description": "See how Pathflow Acquisitions automatically responds to leads, follows up by SMS and voice, qualifies prospects, and books appointments in your CRM.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/acquisitions/images/acquisitions.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage"
+      ],
+      "internalLinks": [
+        "/acquisitions",
+        "/acquisitions#platform",
+        "/acquisitions/how-it-works",
+        "/acquisitions#customers",
+        "/acquisitions/pricing",
+        "/acquisitions/contact",
+        "/acquisitions/how-it-works#how-flow"
+      ],
+      "assets": [
+        "/acquisitions/images/pf_transparent.png",
+        "/acquisitions/images/how_it_works/hero.png",
+        "/acquisitions/images/how_it_works/middle_banner.png",
+        "/acquisitions/images/how_it_works/product_photo.png",
+        "/acquisitions/images/evanvart-tersimonial.png",
+        "/acquisitions/images/adi-g-testimonial.png",
+        "/acquisitions/images/how_it_works/bottom_banner.png",
+        "/acquisitions/assets/index-Cv8jpqES.js",
+        "/acquisitions/assets/index-i4bBghdc.css",
+        "/acquisitions/images/acquisitions.png"
+      ]
+    },
+    "/acquisitions/pricing": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/acquisitions/pricing",
+      "title": "AI Lead Follow-Up & Booking Pricing | Pathflow",
+      "h1": [
+        "Simple pricing  for work that moves."
+      ],
+      "description": "Explore Pathflow Acquisitions pricing for AI lead response, qualification, persistent follow-up, and appointment booking. Usage is billed separately.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/acquisitions/images/acquisitions.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage"
+      ],
+      "internalLinks": [
+        "/acquisitions",
+        "/acquisitions#platform",
+        "/acquisitions/how-it-works",
+        "/acquisitions#customers",
+        "/acquisitions/pricing",
+        "/acquisitions/contact"
+      ],
+      "assets": [
+        "/acquisitions/images/pf_transparent.png",
+        "/acquisitions/images/pricing/pricing-hero.png",
+        "/acquisitions/images/pricing/enterprise-pricing.png",
+        "/acquisitions/images/pricing/bottom-banner.png",
+        "/acquisitions/assets/index-Cv8jpqES.js",
+        "/acquisitions/assets/index-i4bBghdc.css",
+        "/acquisitions/images/acquisitions.png"
+      ]
+    },
+    "/acquisitions/pricing/": {
+      "status": 308,
+      "finalStatus": 200,
+      "redirects": [
+        {
+          "status": 308,
+          "location": "/acquisitions/pricing"
+        }
+      ],
+      "canonical": "https://getpathflow.com/acquisitions/pricing",
+      "title": "AI Lead Follow-Up & Booking Pricing | Pathflow",
+      "h1": [
+        "Simple pricing  for work that moves."
+      ],
+      "description": "Explore Pathflow Acquisitions pricing for AI lead response, qualification, persistent follow-up, and appointment booking. Usage is billed separately.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/acquisitions/images/acquisitions.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage"
+      ],
+      "internalLinks": [
+        "/acquisitions",
+        "/acquisitions#platform",
+        "/acquisitions/how-it-works",
+        "/acquisitions#customers",
+        "/acquisitions/pricing",
+        "/acquisitions/contact"
+      ],
+      "assets": [
+        "/acquisitions/images/pf_transparent.png",
+        "/acquisitions/images/pricing/pricing-hero.png",
+        "/acquisitions/images/pricing/enterprise-pricing.png",
+        "/acquisitions/images/pricing/bottom-banner.png",
+        "/acquisitions/assets/index-Cv8jpqES.js",
+        "/acquisitions/assets/index-i4bBghdc.css",
+        "/acquisitions/images/acquisitions.png"
+      ]
+    },
+    "/acquisitions/robots.txt": {
+      "status": 404,
+      "finalStatus": 404,
+      "redirects": [],
+      "social": {},
+      "assets": []
+    },
+    "/acquisitions/sitemap.xml": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "social": {},
+      "assets": []
+    },
+    "/businesses/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/businesses/",
+      "title": "Business Automation & CRM Systems | Pathflow",
+      "h1": [
+        "Business automation and CRM systems"
+      ],
+      "description": "Connected systems for service businesses: lead intake, CRM, workflow automation, documents, reporting, websites, and ongoing care.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/services/lead-intake-automation/",
+        "/services/crm-automation/",
+        "/services/connected-websites/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/consultants/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/consultants/",
+      "title": "Client System Management & Handoff for Consultants | Pathflow",
+      "h1": [
+        "Client system management for consultants"
+      ],
+      "description": "Pathflow helps consultants map architecture, document resources, manage client systems, and hand off work without losing context.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/feed.xml": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "social": {},
+      "assets": []
+    },
+    "/pathflow-flagship-migration-check-404/": {
+      "status": 404,
+      "finalStatus": 404,
+      "redirects": [],
+      "canonical": "https://getpathflow.com",
+      "title": "Page Not Found | Pathflow",
+      "h1": [],
+      "description": "The requested Pathflow page could not be found.",
+      "robots": "noindex,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [],
+      "internalLinks": [],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/platform/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/platform/",
+      "title": "Pathflow Platform | Architecture, Resources & Handoff",
+      "h1": [
+        "Pathflow Platform"
+      ],
+      "description": "Pathflow platform keeps architecture, resources, project handoff, and client requests connected to the systems being built and managed.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/platform/handoffs/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/platform/handoffs/",
+      "title": "Pathflow Handoffs | Deliver Client Projects With Context",
+      "h1": [
+        "Pathflow Handoffs"
+      ],
+      "description": "Turn completed consulting work into client handoffs that keep architecture, resources, instructions, access context, project history and future requests connected.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/",
+        "/work/farm-financing-ontario/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/platform/mcp/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/platform/mcp/",
+      "title": "Pathflow MCP | Project Context for AI Agents",
+      "h1": [
+        "Pathflow MCP"
+      ],
+      "description": "Give AI agents structured access to Pathflow projects, requests, tasks, resources, architecture, deployment state and client handoffs.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/cve-2026-79748-mcp-registry-remote-shell/",
+        "/work/farm-financing-ontario/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/products/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/products/",
+      "title": "Pathflow Products | Architecture, Documents, MCP and Handoffs",
+      "h1": [
+        "Pathflow products"
+      ],
+      "description": "Explore Pathflow products for client-system architecture, document intake automation, AI-agent project context, and structured project handoff.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources": {
+      "status": 301,
+      "finalStatus": 200,
+      "redirects": [
+        {
+          "status": 301,
+          "location": "/resources/"
+        }
+      ],
+      "canonical": "https://getpathflow.com/resources/",
+      "title": "Pathflow Resources | Guides for Client Systems, Automation and Infrastructure",
+      "h1": [
+        "Pathflow Resources"
+      ],
+      "description": "Practical guides, architecture patterns and field notes for building, delivering and operating client systems across automation, infrastructure, security and DevOps.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/cve-2026-79748-mcp-registry-remote-shell/",
+        "/resources/highlevel-project-management-crm-client-delivery/",
+        "/resources/github-outage-retry-storm-workflow-design/",
+        "/resources/github-self-hosted-runner-brownouts-2026/",
+        "/resources/your-vps-is-running-xmrig-now-what/",
+        "/resources/secure-client-vps-before-deployment/",
+        "/resources/connect-website-lead-forms-to-crm/",
+        "/resources/automation-consultant-handoff-documentation/",
+        "/resources/zapier-vs-n8n-client-automation/",
+        "/resources/topics/highlevel/",
+        "/resources/topics/gohighlevel/",
+        "/resources/topics/ghl/",
+        "/resources/topics/github/",
+        "/resources/topics/github-actions/",
+        "/resources/topics/self-hosted-runners/",
+        "/resources/topics/n8n/",
+        "/resources/topics/infrastructure/",
+        "/resources/topics/automation/",
+        "/resources/topics/security/",
+        "/resources/topics/mcp/",
+        "/resources/topics/devops/",
+        "/resources/topics/agents/",
+        "/resources/topics/delivery/",
+        "/resources/topics/cloud/",
+        "/resources/topics/web/",
+        "/resources/topics/crm/",
+        "/resources/topics/operations/",
+        "/resources/topics/ai-usage-limits/",
+        "/resources/topics/architecture/",
+        "/resources/topics/ci-cd/",
+        "/resources/topics/client-delivery/",
+        "/resources/topics/crm-automation/",
+        "/resources/topics/deployment-infrastructure/",
+        "/resources/topics/gohighlevel-project-management/",
+        "/resources/topics/incident-analysis/",
+        "/resources/topics/lead-intake/",
+        "/resources/topics/reliability/",
+        "/resources/topics/workflow-automation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/",
+      "title": "Pathflow Resources | Guides for Client Systems, Automation and Infrastructure",
+      "h1": [
+        "Pathflow Resources"
+      ],
+      "description": "Practical guides, architecture patterns and field notes for building, delivering and operating client systems across automation, infrastructure, security and DevOps.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/cve-2026-79748-mcp-registry-remote-shell/",
+        "/resources/highlevel-project-management-crm-client-delivery/",
+        "/resources/github-outage-retry-storm-workflow-design/",
+        "/resources/github-self-hosted-runner-brownouts-2026/",
+        "/resources/your-vps-is-running-xmrig-now-what/",
+        "/resources/secure-client-vps-before-deployment/",
+        "/resources/connect-website-lead-forms-to-crm/",
+        "/resources/automation-consultant-handoff-documentation/",
+        "/resources/zapier-vs-n8n-client-automation/",
+        "/resources/topics/highlevel/",
+        "/resources/topics/gohighlevel/",
+        "/resources/topics/ghl/",
+        "/resources/topics/github/",
+        "/resources/topics/github-actions/",
+        "/resources/topics/self-hosted-runners/",
+        "/resources/topics/n8n/",
+        "/resources/topics/infrastructure/",
+        "/resources/topics/automation/",
+        "/resources/topics/security/",
+        "/resources/topics/mcp/",
+        "/resources/topics/devops/",
+        "/resources/topics/agents/",
+        "/resources/topics/delivery/",
+        "/resources/topics/cloud/",
+        "/resources/topics/web/",
+        "/resources/topics/crm/",
+        "/resources/topics/operations/",
+        "/resources/topics/ai-usage-limits/",
+        "/resources/topics/architecture/",
+        "/resources/topics/ci-cd/",
+        "/resources/topics/client-delivery/",
+        "/resources/topics/crm-automation/",
+        "/resources/topics/deployment-infrastructure/",
+        "/resources/topics/gohighlevel-project-management/",
+        "/resources/topics/incident-analysis/",
+        "/resources/topics/lead-intake/",
+        "/resources/topics/reliability/",
+        "/resources/topics/workflow-automation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/automation-consultant-handoff-documentation/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/automation-consultant-handoff-documentation/",
+      "title": "What to Document Before an Automation Consultant Leaves | Pathflow",
+      "h1": [
+        "What to Document Before an Automation Consultant Leaves"
+      ],
+      "description": "A practical handoff checklist for documenting client automation systems, including ownership, credentials, hosting, deployments, data flow, monitoring, failure recovery and ongoing maintenance.",
+      "robots": "index,follow",
+      "social": {
+        "type": "article",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/zapier-vs-n8n-client-automation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/connect-website-lead-forms-to-crm/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/connect-website-lead-forms-to-crm/",
+      "title": "How to Connect Website Lead Forms Directly to a CRM | Pathflow",
+      "h1": [
+        "How to Connect Website Lead Forms Directly to a CRM"
+      ],
+      "description": "Learn how to connect public website lead forms securely to a CRM using server-side validation, bot protection, least-privilege credentials, deduplication, routing and reliable handoff patterns.",
+      "robots": "index,follow",
+      "social": {
+        "type": "article",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/zapier-vs-n8n-client-automation/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/cve-2026-79748-mcp-registry-remote-shell/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/cve-2026-79748-mcp-registry-remote-shell/",
+      "title": "CVE-2026-79748: MCP Registry Remote Shell Risk | Pathflow",
+      "h1": [
+        "CVE-2026-79748: Your MCP Registry Might Be a Remote Shell"
+      ],
+      "description": "CVE-2026-79748 turned MCPHub server configuration into remote command execution. Here is what consultants should check before deploying shared MCP infrastructure.",
+      "robots": "index,follow",
+      "social": {
+        "type": "article",
+        "image": "https://getpathflow.com/resources/mcp_cve.png?v=20260902",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/resources/mcp_cve.png?v=20260902"
+      ]
+    },
+    "/resources/github-outage-retry-storm-workflow-design/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/github-outage-retry-storm-workflow-design/",
+      "title": "GitHub's 8-Hour Outage Is a Workflow Design Lesson",
+      "h1": [
+        "GitHub's 8-Hour Outage Is a Workflow Design Lesson: Retries Can Make Failures Worse"
+      ],
+      "description": "GitHub's August 17 outage showed how retries can amplify failures. Learn how to design safer n8n and automation workflows with backoff, jitter, retry budgets, idempotency, and queue limits.",
+      "robots": "index,follow",
+      "social": {
+        "type": "article",
+        "image": "https://getpathflow.com/resources/github-outage-retry-storm-workflow-design.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/github-self-hosted-runner-brownouts-2026/",
+        "/resources/zapier-vs-n8n-client-automation/",
+        "/resources/automation-consultant-handoff-documentation/",
+        "/resources/your-vps-is-running-xmrig-now-what/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/resources/github-outage-retry-storm-workflow-design.png"
+      ]
+    },
+    "/resources/github-self-hosted-runner-brownouts-2026/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/github-self-hosted-runner-brownouts-2026/",
+      "title": "GitHub Self-Hosted Runner Brownouts Start August 24, 2026",
+      "h1": [
+        "GitHub Self-Hosted Runner Brownouts Start August 24: Check Your Deployment Infrastructure"
+      ],
+      "description": "GitHub begins brownouts for outdated self-hosted Actions runners on August 24, 2026. Learn how to inventory runners, verify updates, test deployments, and avoid surprise CI/CD failures.",
+      "robots": "index,follow",
+      "social": {
+        "type": "article",
+        "image": "https://getpathflow.com/resources/github-self-hosted-runner-brownouts-2026.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/secure-client-vps-before-deployment/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/resources/github-self-hosted-runner-brownouts-2026.png"
+      ]
+    },
+    "/resources/highlevel-project-management-crm-client-delivery/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/highlevel-project-management-crm-client-delivery/",
+      "title": "HighLevel Project Management and CRM-Linked Delivery | Pathflow",
+      "h1": [
+        "HighLevel Now Has Project Management. Should Your CRM Also Run Client Delivery?"
+      ],
+      "description": "HighLevel Project Management adds CRM-linked delivery work, task structure, Kanban views, and AI Usage Limits. Learn what belongs inside the CRM and where broader system context still needs to live.",
+      "robots": "index,follow",
+      "social": {
+        "type": "article",
+        "image": "https://getpathflow.com/resources/ghl-pm.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/",
+        "/resources/connect-website-lead-forms-to-crm/",
+        "/resources/github-self-hosted-runner-brownouts-2026/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/resources/ghl-pm.png"
+      ]
+    },
+    "/resources/secure-client-vps-before-deployment/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/secure-client-vps-before-deployment/",
+      "title": "How to Secure a Client VPS Before You Deploy Anything | Pathflow",
+      "h1": [
+        "How to Secure a Client VPS Before You Deploy Anything"
+      ],
+      "description": "A practical VPS security baseline for client workloads covering SSH, firewalls, patching, Docker, secrets, backups, monitoring, AWS EC2, Hostinger and on-prem deployments.",
+      "robots": "index,follow",
+      "social": {
+        "type": "article",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/",
+        "/resources/connect-website-lead-forms-to-crm/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/agents/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/agents/",
+      "title": "Agents Resources | Pathflow",
+      "h1": [
+        "Agents"
+      ],
+      "description": "Pathflow resources about agents, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/cve-2026-79748-mcp-registry-remote-shell/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/ai-usage-limits/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/ai-usage-limits/",
+      "title": "AI usage limits Resources | Pathflow",
+      "h1": [
+        "AI usage limits"
+      ],
+      "description": "Pathflow resources about ai usage limits, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/highlevel-project-management-crm-client-delivery/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/architecture/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/architecture/",
+      "title": "Architecture Resources | Pathflow",
+      "h1": [
+        "Architecture"
+      ],
+      "description": "Pathflow resources about architecture, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/github-outage-retry-storm-workflow-design/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/automation/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/automation/",
+      "title": "Automation Resources | Pathflow",
+      "h1": [
+        "Automation"
+      ],
+      "description": "Pathflow resources about automation, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/highlevel-project-management-crm-client-delivery/",
+        "/resources/github-outage-retry-storm-workflow-design/",
+        "/resources/connect-website-lead-forms-to-crm/",
+        "/resources/automation-consultant-handoff-documentation/",
+        "/resources/zapier-vs-n8n-client-automation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/ci-cd/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/ci-cd/",
+      "title": "CI/CD Resources | Pathflow",
+      "h1": [
+        "CI/CD"
+      ],
+      "description": "Pathflow resources about ci/cd, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/github-self-hosted-runner-brownouts-2026/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/client-delivery/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/client-delivery/",
+      "title": "Client delivery Resources | Pathflow",
+      "h1": [
+        "Client delivery"
+      ],
+      "description": "Pathflow resources about client delivery, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/highlevel-project-management-crm-client-delivery/",
+        "/resources/zapier-vs-n8n-client-automation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/cloud/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/cloud/",
+      "title": "Cloud Resources | Pathflow",
+      "h1": [
+        "Cloud"
+      ],
+      "description": "Pathflow resources about cloud, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/your-vps-is-running-xmrig-now-what/",
+        "/resources/secure-client-vps-before-deployment/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/crm-automation/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/crm-automation/",
+      "title": "CRM automation Resources | Pathflow",
+      "h1": [
+        "CRM automation"
+      ],
+      "description": "Pathflow resources about crm automation, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/highlevel-project-management-crm-client-delivery/",
+        "/resources/connect-website-lead-forms-to-crm/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/crm/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/crm/",
+      "title": "CRM Resources | Pathflow",
+      "h1": [
+        "CRM"
+      ],
+      "description": "Pathflow resources about crm, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/highlevel-project-management-crm-client-delivery/",
+        "/resources/connect-website-lead-forms-to-crm/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/delivery/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/delivery/",
+      "title": "Delivery Resources | Pathflow",
+      "h1": [
+        "Delivery"
+      ],
+      "description": "Pathflow resources about delivery, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/highlevel-project-management-crm-client-delivery/",
+        "/resources/automation-consultant-handoff-documentation/",
+        "/resources/zapier-vs-n8n-client-automation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/deployment-infrastructure/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/deployment-infrastructure/",
+      "title": "Deployment infrastructure Resources | Pathflow",
+      "h1": [
+        "Deployment infrastructure"
+      ],
+      "description": "Pathflow resources about deployment infrastructure, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/github-self-hosted-runner-brownouts-2026/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/devops/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/devops/",
+      "title": "DevOps Resources | Pathflow",
+      "h1": [
+        "DevOps"
+      ],
+      "description": "Pathflow resources about devops, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/github-self-hosted-runner-brownouts-2026/",
+        "/resources/secure-client-vps-before-deployment/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/ghl/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/ghl/",
+      "title": "GHL Resources | Pathflow",
+      "h1": [
+        "GHL"
+      ],
+      "description": "Guides and field notes for GHL and HighLevel CRM workflows, delivery operations, and system handoff decisions.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/highlevel-project-management-crm-client-delivery/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/github-actions/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/github-actions/",
+      "title": "GitHub Actions Resources | Pathflow",
+      "h1": [
+        "GitHub Actions"
+      ],
+      "description": "Guides and field notes for GitHub Actions workflows, self-hosted runners, deployment reliability, and automation failure modes.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/github-self-hosted-runner-brownouts-2026/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/github/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/github/",
+      "title": "GitHub Resources | Pathflow",
+      "h1": [
+        "GitHub"
+      ],
+      "description": "Guides and field notes for GitHub Actions, deployment infrastructure, outages, runners, retries, and operational reliability.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/github-outage-retry-storm-workflow-design/",
+        "/resources/github-self-hosted-runner-brownouts-2026/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/gohighlevel-project-management/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/gohighlevel-project-management/",
+      "title": "GoHighLevel project management Resources | Pathflow",
+      "h1": [
+        "GoHighLevel project management"
+      ],
+      "description": "Pathflow resources about gohighlevel project management, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/highlevel-project-management-crm-client-delivery/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/gohighlevel/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/gohighlevel/",
+      "title": "GoHighLevel Resources | Pathflow",
+      "h1": [
+        "GoHighLevel"
+      ],
+      "description": "Guides and field notes for GoHighLevel, HighLevel, CRM project management, client delivery, and automation context.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/highlevel-project-management-crm-client-delivery/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/highlevel/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/highlevel/",
+      "title": "HighLevel Resources | Pathflow",
+      "h1": [
+        "HighLevel"
+      ],
+      "description": "Guides and field notes for HighLevel, GoHighLevel, CRM-linked delivery work, automation boundaries, and operational handoff.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/highlevel-project-management-crm-client-delivery/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/incident-analysis/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/incident-analysis/",
+      "title": "Incident Analysis Resources | Pathflow",
+      "h1": [
+        "Incident Analysis"
+      ],
+      "description": "Pathflow resources about incident analysis, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/github-outage-retry-storm-workflow-design/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/infrastructure/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/infrastructure/",
+      "title": "Infrastructure Resources | Pathflow",
+      "h1": [
+        "Infrastructure"
+      ],
+      "description": "Pathflow resources about infrastructure, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/cve-2026-79748-mcp-registry-remote-shell/",
+        "/resources/github-self-hosted-runner-brownouts-2026/",
+        "/resources/your-vps-is-running-xmrig-now-what/",
+        "/resources/secure-client-vps-before-deployment/",
+        "/resources/zapier-vs-n8n-client-automation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/lead-intake/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/lead-intake/",
+      "title": "Lead intake Resources | Pathflow",
+      "h1": [
+        "Lead intake"
+      ],
+      "description": "Pathflow resources about lead intake, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/connect-website-lead-forms-to-crm/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/mcp/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/mcp/",
+      "title": "MCP Resources | Pathflow",
+      "h1": [
+        "MCP"
+      ],
+      "description": "Guides and field notes for MCP managers, registries, agent context, credentials, security boundaries, and client-system integration.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/cve-2026-79748-mcp-registry-remote-shell/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/n8n/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/n8n/",
+      "title": "n8n Resources | Pathflow",
+      "h1": [
+        "n8n"
+      ],
+      "description": "Guides and field notes for n8n workflow design, Zapier migration, retry behavior, APIs, webhooks, and managed automation.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/github-outage-retry-storm-workflow-design/",
+        "/resources/zapier-vs-n8n-client-automation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/operations/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/operations/",
+      "title": "Operations Resources | Pathflow",
+      "h1": [
+        "Operations"
+      ],
+      "description": "Pathflow resources about operations, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/highlevel-project-management-crm-client-delivery/",
+        "/resources/github-self-hosted-runner-brownouts-2026/",
+        "/resources/your-vps-is-running-xmrig-now-what/",
+        "/resources/secure-client-vps-before-deployment/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/reliability/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/reliability/",
+      "title": "Reliability Resources | Pathflow",
+      "h1": [
+        "Reliability"
+      ],
+      "description": "Pathflow resources about reliability, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/github-outage-retry-storm-workflow-design/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/security/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/security/",
+      "title": "Security Resources | Pathflow",
+      "h1": [
+        "Security"
+      ],
+      "description": "Pathflow resources about security, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/cve-2026-79748-mcp-registry-remote-shell/",
+        "/resources/your-vps-is-running-xmrig-now-what/",
+        "/resources/secure-client-vps-before-deployment/",
+        "/resources/connect-website-lead-forms-to-crm/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/self-hosted-runners/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/self-hosted-runners/",
+      "title": "Self-hosted runners Resources | Pathflow",
+      "h1": [
+        "Self-hosted runners"
+      ],
+      "description": "Guides and field notes for self-hosted runner maintenance, CI/CD continuity, deployment brownouts, and infrastructure ownership.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/github-self-hosted-runner-brownouts-2026/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/web/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/web/",
+      "title": "Web Resources | Pathflow",
+      "h1": [
+        "Web"
+      ],
+      "description": "Pathflow resources about web, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/connect-website-lead-forms-to-crm/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/topics/workflow-automation/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/topics/workflow-automation/",
+      "title": "Workflow automation Resources | Pathflow",
+      "h1": [
+        "Workflow automation"
+      ],
+      "description": "Pathflow resources about workflow automation, connected systems, automation, infrastructure, and client delivery operations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/github-outage-retry-storm-workflow-design/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/your-vps-is-running-xmrig-now-what/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/your-vps-is-running-xmrig-now-what/",
+      "title": "Your VPS is running XMRig. Now what? | Pathflow",
+      "h1": [
+        "Your VPS is running XMRig. Now what?"
+      ],
+      "description": "A practical incident response guide for unauthorized XMRig or cryptomining activity on a client VPS, covering containment, evidence, credentials, root cause, rebuilds and monitoring.",
+      "robots": "index,follow",
+      "social": {
+        "type": "article",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/secure-client-vps-before-deployment/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/resources/zapier-vs-n8n-client-automation/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/resources/zapier-vs-n8n-client-automation/",
+      "title": "Zapier vs n8n for Client Automation | Pathflow",
+      "h1": [
+        "Zapier vs n8n for Client Automation: Which Should You Actually Deliver?"
+      ],
+      "description": "Compare Zapier and n8n for client automation, including ownership, self-hosting, maintenance, workflow complexity and handoff.",
+      "robots": "index,follow",
+      "social": {
+        "type": "article",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/robots.txt": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "social": {},
+      "assets": []
+    },
+    "/services": {
+      "status": 301,
+      "finalStatus": 200,
+      "redirects": [
+        {
+          "status": 301,
+          "location": "/services/"
+        }
+      ],
+      "canonical": "https://getpathflow.com/services/",
+      "title": "Connected Business System Services | Pathflow",
+      "h1": [
+        "Pathflow services"
+      ],
+      "description": "Explore Pathflow services for CRM automation, lead intake, workflow automation, connected websites, dashboards, and managed infrastructure.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/services/crm-automation/",
+        "/services/lead-intake-automation/",
+        "/services/workflow-automation/",
+        "/services/connected-websites/",
+        "/services/custom-apps/",
+        "/services/dashboards-reporting/",
+        "/services/managed-automation/",
+        "/services/n8n-automation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/services/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/services/",
+      "title": "Connected Business System Services | Pathflow",
+      "h1": [
+        "Pathflow services"
+      ],
+      "description": "Explore Pathflow services for CRM automation, lead intake, workflow automation, connected websites, dashboards, and managed infrastructure.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "CollectionPage"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/services/crm-automation/",
+        "/services/lead-intake-automation/",
+        "/services/workflow-automation/",
+        "/services/connected-websites/",
+        "/services/custom-apps/",
+        "/services/dashboards-reporting/",
+        "/services/managed-automation/",
+        "/services/n8n-automation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/services/connected-websites/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/services/connected-websites/",
+      "title": "Connected Websites | Pathflow",
+      "h1": [
+        "Connected websites"
+      ],
+      "description": "Business websites and campaign pages connected to CRM, analytics, intake forms, automation, hosting, and reporting.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/services/crm-automation/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/services/crm-automation/",
+      "title": "CRM & Pipeline Automation | Pathflow",
+      "h1": [
+        "CRM and pipeline automation"
+      ],
+      "description": "CRM setup, cleanup, lead routing, pipeline automation, follow-up workflows, and reporting foundations for service businesses.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/services/custom-apps/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/services/custom-apps/",
+      "title": "Custom Internal Apps & Portals | Pathflow",
+      "h1": [
+        "Custom internal apps and portals"
+      ],
+      "description": "Focused internal tools, client portals, admin panels, dashboards, forms, and database-backed apps connected to your business systems.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/services/dashboards-reporting/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/services/dashboards-reporting/",
+      "title": "Dashboards & Reporting | Pathflow",
+      "h1": [
+        "Dashboards and reporting"
+      ],
+      "description": "Operational dashboards for lead sources, CRM pipelines, intake status, workflow health, stuck leads, and system visibility.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/services/lead-intake-automation/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/services/lead-intake-automation/",
+      "title": "Lead Intake Automation | Pathflow",
+      "h1": [
+        "Lead intake automation"
+      ],
+      "description": "Lead intake systems that connect website forms, validation, routing, CRM records, document requests, reminders, and reporting.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/services/managed-automation/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/services/managed-automation/",
+      "title": "Managed Automation Infrastructure | Pathflow",
+      "h1": [
+        "Managed automation infrastructure"
+      ],
+      "description": "Managed n8n hosting, monitoring, backups, workflow maintenance, secure deployment, and infrastructure care.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/services/n8n-automation": {
+      "status": 301,
+      "finalStatus": 200,
+      "redirects": [
+        {
+          "status": 301,
+          "location": "/services/n8n-automation/"
+        }
+      ],
+      "canonical": "https://getpathflow.com/services/n8n-automation/",
+      "title": "n8n Automation & Managed Hosting | Pathflow",
+      "h1": [
+        "n8n automation and managed hosting"
+      ],
+      "description": "n8n workflow development, API and webhook automation, Zapier migration, managed hosting, monitoring, backups, and maintenance.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/services/n8n-automation/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/services/n8n-automation/",
+      "title": "n8n Automation & Managed Hosting | Pathflow",
+      "h1": [
+        "n8n automation and managed hosting"
+      ],
+      "description": "n8n workflow development, API and webhook automation, Zapier migration, managed hosting, monitoring, backups, and maintenance.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/services/workflow-automation/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/services/workflow-automation/",
+      "title": "Workflow Automation & App Integrations | Pathflow",
+      "h1": [
+        "Workflow automation and app integrations"
+      ],
+      "description": "Workflow automation with APIs, webhooks, n8n, Zapier migration, scheduled jobs, monitoring, and business app integrations.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/sitemap-index.xml": {
+      "status": 404,
+      "finalStatus": 404,
+      "redirects": [],
+      "canonical": "https://getpathflow.com",
+      "title": "Page Not Found | Pathflow",
+      "h1": [],
+      "description": "The requested Pathflow page could not be found.",
+      "robots": "noindex,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [],
+      "internalLinks": [],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/sitemap.xml": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "social": {},
+      "assets": []
+    },
+    "/solutions/architecture/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/solutions/architecture/",
+      "title": "Pathflow Architecture | Map Client Systems Clearly",
+      "h1": [
+        "Pathflow Architecture"
+      ],
+      "description": "Map the applications, infrastructure, services and dependencies behind client projects with living architecture diagrams connected to Pathflow.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/resources/automation-consultant-handoff-documentation/",
+        "/resources/github-self-hosted-runner-brownouts-2026/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/solutions/documents/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/solutions/documents/",
+      "title": "Pathflow Documents | Client Document Automation",
+      "h1": [
+        "Pathflow Documents"
+      ],
+      "description": "Automate client document intake, classification, organization, and routing. Connect Gmail, Google Drive, CRM workflows, or use the Pathflow Documents API from n8n and custom applications.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "SoftwareApplication",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/services/lead-intake-automation/",
+        "/services/workflow-automation/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/work/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/work/",
+      "title": "Work & Case Studies | Pathflow",
+      "h1": [
+        "Work & Case Studies"
+      ],
+      "description": "Selected systems, websites, and client operations delivered through Pathflow.",
+      "robots": "index,follow",
+      "social": {
+        "type": "website",
+        "image": "https://getpathflow.com/assets/logo.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "WebPage"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/work/farm-financing-ontario/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/assets/logo.png"
+      ]
+    },
+    "/work/farm-financing-ontario/": {
+      "status": 200,
+      "finalStatus": 200,
+      "redirects": [],
+      "canonical": "https://getpathflow.com/work/farm-financing-ontario/",
+      "title": "Farm Financing Ontario Case Study | Pathflow",
+      "h1": [
+        "A farm financing website built as a complete operating path"
+      ],
+      "description": "See how Pathflow delivered the Farm Financing Ontario website, secured lead intake, CRM integration, deployment, SEO foundations, and ongoing maintenance workflow.",
+      "robots": "index,follow",
+      "social": {
+        "type": "article",
+        "image": "https://getpathflow.com/farmfinancingontario.png",
+        "card": "summary_large_image"
+      },
+      "structuredData": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "internalLinks": [
+        "/",
+        "/businesses/",
+        "/consultants/",
+        "/services/",
+        "/products/",
+        "/platform/",
+        "/solutions/architecture/",
+        "/solutions/documents/",
+        "/platform/mcp/",
+        "/platform/handoffs/",
+        "/resources/",
+        "/work/",
+        "/services/connected-websites/"
+      ],
+      "assets": [
+        "/assets/index-DtBLtCwF.js",
+        "/assets/logo-transparent.png",
+        "/assets/index-Rx2e-bOP.css",
+        "/farmfinancingontario.png"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "path": "/acquisitions/assets/index-Cv8jpqES.js",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/assets/index-i4bBghdc.css",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/acquisitions.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/adi-g-testimonial.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/bottom-banner.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/contact/nodes.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/conversations.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/documents.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/evanvart-tersimonial.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/how_it_works/bottom_banner.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/how_it_works/hero.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/how_it_works/middle_banner.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/how_it_works/product_photo.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/landing-banner.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/landing-hero-tall.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/pf_transparent.png",
+      "owner": "acquisitions",
+      "status": 200
+    },
+    {
+      "path": "/acquisitions/images/pricing/bottom-banner.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/pricing/enterprise-pricing.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/acquisitions/images/pricing/pricing-hero.png",
+      "owner": "acquisitions"
+    },
+    {
+      "path": "/assets/index-DtBLtCwF.js",
+      "owner": "legacy"
+    },
+    {
+      "path": "/assets/index-Rx2e-bOP.css",
+      "owner": "legacy"
+    },
+    {
+      "path": "/assets/logo-transparent.png",
+      "owner": "legacy",
+      "status": 200
+    },
+    {
+      "path": "/assets/logo.png",
+      "owner": "legacy",
+      "status": 200
+    },
+    {
+      "path": "/assets/wave-2.svg",
+      "owner": "legacy",
+      "status": 200
+    },
+    {
+      "path": "/farmfinancingontario.png",
+      "owner": "legacy",
+      "status": 200
+    },
+    {
+      "path": "/resources/ghl-pm.png",
+      "owner": "legacy",
+      "status": 200
+    },
+    {
+      "path": "/resources/github-outage-retry-storm-workflow-design.png",
+      "owner": "legacy",
+      "status": 200
+    },
+    {
+      "path": "/resources/github-self-hosted-runner-brownouts-2026.png",
+      "owner": "legacy",
+      "status": 200
+    },
+    {
+      "path": "/resources/mcp_cve.png",
+      "owner": "legacy",
+      "status": 200
+    },
+    {
+      "path": "/resources/mcp_cve.png?v=20260902",
+      "owner": "legacy"
+    },
+    {
+      "path": "/resources/security/xmrig/terminal-xmrig.png",
+      "owner": "legacy",
+      "status": 200
+    },
+    {
+      "path": "/work/farm-financing-ontario/cf-worker.png",
+      "owner": "legacy",
+      "status": 200
+    },
+    {
+      "path": "/work/farm-financing-ontario/deployment.png",
+      "owner": "legacy",
+      "status": 200
+    },
+    {
+      "path": "/work/farm-financing-ontario/pf_maintenance.png",
+      "owner": "legacy",
+      "status": 200
+    },
+    {
+      "path": "/work/farm-financing-ontario/website.png",
+      "owner": "legacy",
+      "status": 200
+    }
+  ],
+  "upstreamAliases": [
+    {
+      "from": "/blog/cve-2026-79748-mcp-registry-remote-shell",
+      "to": "/resources/cve-2026-79748-mcp-registry-remote-shell/",
+      "observed": [
+        {
+          "path": "/blog/cve-2026-79748-mcp-registry-remote-shell",
+          "status": 301,
+          "location": "/blog/cve-2026-79748-mcp-registry-remote-shell/"
+        },
+        {
+          "path": "/blog/cve-2026-79748-mcp-registry-remote-shell/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/blog/cve-2026-79748-mcp-registry-remote-shell/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/solutions/mcp",
+      "to": "/platform/mcp/",
+      "observed": [
+        {
+          "path": "/solutions/mcp",
+          "status": 301,
+          "location": "/solutions/mcp/"
+        },
+        {
+          "path": "/solutions/mcp/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/solutions/mcp/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/handoffs",
+      "to": "/platform/handoffs/",
+      "observed": [
+        {
+          "path": "/handoffs",
+          "status": 301,
+          "location": "/handoffs/"
+        },
+        {
+          "path": "/handoffs/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/handoffs/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/services/crm-systems",
+      "to": "/services/crm-automation/",
+      "observed": [
+        {
+          "path": "/services/crm-systems",
+          "status": 301,
+          "location": "/services/crm-systems/"
+        },
+        {
+          "path": "/services/crm-systems/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/services/crm-systems/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/services/lead-intake",
+      "to": "/services/lead-intake-automation/",
+      "observed": [
+        {
+          "path": "/services/lead-intake",
+          "status": 301,
+          "location": "/services/lead-intake/"
+        },
+        {
+          "path": "/services/lead-intake/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/services/lead-intake/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/services/app-integrations",
+      "to": "/services/workflow-automation/",
+      "observed": [
+        {
+          "path": "/services/app-integrations",
+          "status": 301,
+          "location": "/services/app-integrations/"
+        },
+        {
+          "path": "/services/app-integrations/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/services/app-integrations/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/services/dashboards",
+      "to": "/services/dashboards-reporting/",
+      "observed": [
+        {
+          "path": "/services/dashboards",
+          "status": 301,
+          "location": "/services/dashboards/"
+        },
+        {
+          "path": "/services/dashboards/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/services/dashboards/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/services/managed-hosting",
+      "to": "/services/managed-automation/",
+      "observed": [
+        {
+          "path": "/services/managed-hosting",
+          "status": 301,
+          "location": "/services/managed-hosting/"
+        },
+        {
+          "path": "/services/managed-hosting/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/services/managed-hosting/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/products/architecture",
+      "to": "/solutions/architecture/",
+      "observed": [
+        {
+          "path": "/products/architecture",
+          "status": 301,
+          "location": "/products/architecture/"
+        },
+        {
+          "path": "/products/architecture/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/products/architecture/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/products/documents",
+      "to": "/solutions/documents/",
+      "observed": [
+        {
+          "path": "/products/documents",
+          "status": 301,
+          "location": "/products/documents/"
+        },
+        {
+          "path": "/products/documents/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/products/documents/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/products/mcp",
+      "to": "/platform/mcp/",
+      "observed": [
+        {
+          "path": "/products/mcp",
+          "status": 301,
+          "location": "/products/mcp/"
+        },
+        {
+          "path": "/products/mcp/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/products/mcp/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/products/handoffs",
+      "to": "/platform/handoffs/",
+      "observed": [
+        {
+          "path": "/products/handoffs",
+          "status": 301,
+          "location": "/products/handoffs/"
+        },
+        {
+          "path": "/products/handoffs/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/products/handoffs/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/platform/architecture",
+      "to": "/solutions/architecture/",
+      "observed": [
+        {
+          "path": "/platform/architecture",
+          "status": 301,
+          "location": "/platform/architecture/"
+        },
+        {
+          "path": "/platform/architecture/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/platform/architecture/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "from": "/solutions/handoffs",
+      "to": "/platform/handoffs/",
+      "observed": [
+        {
+          "path": "/solutions/handoffs",
+          "status": 301,
+          "location": "/solutions/handoffs/"
+        },
+        {
+          "path": "/solutions/handoffs/",
+          "status": 200
+        }
+      ],
+      "observedSlash": [
+        {
+          "path": "/solutions/handoffs/",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "otherProbes": {
+    "/acquisitions/images/pf_transparent.png": [
+      {
+        "path": "/acquisitions/images/pf_transparent.png",
+        "status": 200
+      }
+    ],
+    "/404.html": [
+      {
+        "path": "/404.html",
+        "status": 200
+      }
+    ],
+    "/index.html": [
+      {
+        "path": "/index.html",
+        "status": 200
+      }
+    ]
+  },
+  "originRedirects": [
+    {
+      "url": "http://getpathflow.com/",
+      "hops": [
+        {
+          "url": "http://getpathflow.com/",
+          "status": 301,
+          "location": "https://getpathflow.com/"
+        },
+        {
+          "url": "https://getpathflow.com/",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "url": "https://www.getpathflow.com/",
+      "hops": [
+        {
+          "url": "https://www.getpathflow.com/",
+          "status": 301,
+          "location": "https://getpathflow.com/"
+        },
+        {
+          "url": "https://getpathflow.com/",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "robotsDirectives": [
+    "User-agent: *",
+    "Content-Signal: search=yes,ai-train=no,use=reference",
+    "Allow: /",
+    "User-agent: Amazonbot",
+    "Disallow: /",
+    "User-agent: Applebot-Extended",
+    "Disallow: /",
+    "User-agent: Bytespider",
+    "Disallow: /",
+    "User-agent: CCBot",
+    "Disallow: /",
+    "User-agent: ClaudeBot",
+    "Disallow: /",
+    "User-agent: Diffbot",
+    "Disallow: /",
+    "User-agent: Google-Extended",
+    "Disallow: /",
+    "User-agent: GPTBot",
+    "Disallow: /",
+    "User-agent: omgili",
+    "Disallow: /",
+    "User-agent: anthropic-ai",
+    "Disallow: /",
+    "User-agent: Claude-Web",
+    "Disallow: /",
+    "User-agent: cohere-ai",
+    "Disallow: /",
+    "User-agent: MistralAI-Training",
+    "Disallow: /",
+    "User-agent: meta-externalagent",
+    "Disallow: /",
+    "User-agent: GoogleOther",
+    "Disallow: /",
+    "User-agent: Baiduspider",
+    "Disallow: /",
+    "User-agent: PetalBot",
+    "Disallow: /",
+    "User-agent: AwarioSmartBot",
+    "User-agent: AwarioRssBot",
+    "Disallow: /",
+    "User-agent: Google-CloudVertexBot",
+    "Disallow: /",
+    "User-agent: QualifiedBot",
+    "Disallow: /",
+    "User-agent: Cotoyogi",
+    "Disallow: /",
+    "User-agent: ICC-Crawler",
+    "Disallow: /",
+    "User-agent: atlassian-bot",
+    "Disallow: /",
+    "User-agent: FishBot",
+    "Disallow: /",
+    "User-agent: BorderxBot",
+    "Disallow: /",
+    "User-agent: NavuBot",
+    "Disallow: /",
+    "User-agent: SemrushBot-SWA",
+    "Disallow: /",
+    "User-agent: WARDBot",
+    "Disallow: /",
+    "User-agent: magpie-crawler",
+    "Disallow: /",
+    "User-agent: KimiBot",
+    "Disallow: /",
+    "User-agent: CitibotSiteCrawler",
+    "Disallow: /",
+    "User-agent: *",
+    "Allow: /",
+    "Sitemap: https://getpathflow.com/sitemap.xml"
+  ],
+  "userAgentSamples": {
+    "PerplexityBot": {
+      "status": 403
+    },
+    "ClaudeBot": {
+      "status": 403
+    },
+    "Bingbot": {
+      "status": 200
+    },
+    "OAI-SearchBot": {
+      "status": 200
+    },
+    "Claude-SearchBot": {
+      "status": 200
+    },
+    "GPTBot": {
+      "status": 200
+    },
+    "Googlebot": {
+      "status": 200
+    }
+  },
+  "productHostSamples": [
+    {
+      "url": "https://app.getpathflow.com/",
+      "status": 200,
+      "finalStatus": 200,
+      "title": "Pathflow Platform"
+    },
+    {
+      "url": "https://campaigns.getpathflow.com/",
+      "status": 307,
+      "finalStatus": 200,
+      "title": "Pathflow Platform"
+    },
+    {
+      "url": "https://conversations.getpathflow.com/",
+      "status": 307,
+      "finalStatus": 200,
+      "title": "Pathflow Platform"
+    },
+    {
+      "url": "https://dataloader.getpathflow.com/",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://documents.getpathflow.com/",
+      "status": 200,
+      "finalStatus": 200,
+      "title": "Pathflow Documents"
+    },
+    {
+      "url": "https://forms.getpathflow.com/",
+      "status": 200,
+      "finalStatus": 200,
+      "title": "Forms | Pathflow"
+    },
+    {
+      "url": "https://pathfinder.getpathflow.com/",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://platform.getpathflow.com/",
+      "error": "fetch failed"
+    }
+  ]
+}

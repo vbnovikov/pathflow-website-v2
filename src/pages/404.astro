@@ -1,0 +1,10 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+Astro.response.status = 404;
+---
+
+<EditorialLayout heading="Page not found" title="Page not found | Pathflow" description="This address does not lead to a Pathflow page." index={false}>
+  <div class="editorial-section">
+    <a class="text-link" href="/">Return to the homepage <span aria-hidden="true">↗</span></a>
+  </div>
+</EditorialLayout>

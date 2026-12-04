@@ -1,0 +1,114 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import EditorialImage from '../components/EditorialImage.astro';
+import EditorialLinks from '../components/EditorialLinks.astro';
+import PrecisionCTA from '../components/PrecisionCTA.astro';
+import { bookingUrl } from '../content/homepage';
+import { alpineSources } from '../scene/assets';
+import { absolute, editorialHref, getEditorial, portfolio, productHref, sections, type EditorialCollection, type EditorialEntry } from '../content/editorial';
+import migration from '../../migration/manifest.json';
+
+type Document = { kind: 'directory'; collection: EditorialCollection } | { kind: 'entry'; entry: EditorialEntry } | { kind: 'products' };
+
+export const getStaticPaths = (async () => {
+  const { published } = await getEditorial();
+  const route = (path: string, props: Document) => ({ params: { page: path.slice(1, -1) }, props });
+  return [
+    route(portfolio.path, { kind: 'products' }),
+    ...Object.entries(sections).filter(([collection]) => published.some(entry => entry.collection === collection))
+      .map(([collection, section]) => route(section.path, { kind: 'directory', collection: collection as EditorialCollection })),
+    ...published.filter(entry => entry.data.delivery === 'flagship')
+      .map(entry => route(entry.data.canonical, { kind: 'entry', entry })),
+  ];
+}) satisfies GetStaticPaths;
+
+const page = Astro.props as Document;
+const { published, products, related } = await getEditorial();
+const entry = page.kind === 'entry' ? page.entry : undefined;
+const { Content } = entry ? await render(entry) : { Content: undefined };
+const section = page.kind === 'directory' ? sections[page.collection] : entry ? sections[entry.collection] : portfolio;
+const title = entry?.data.title ?? section.title;
+const description = entry?.data.description ?? section.description;
+const canonical = entry?.data.canonical ?? section.path;
+const breadcrumbs = [{ name: 'Home', path: '/' }, { name: section.title, path: section.path }, ...(entry ? [{ name: title, path: canonical }] : [])];
+const heroImage = entry?.data.image ?? (page.kind === 'products' ? {
+  src: '/images/alpine-wide.webp', alt: 'Alpine ridges beneath layered storm clouds', width: 1536, height: 1024,
+} : undefined);
+const productItems = products.flatMap(({ data }) => data.destination ? [{
+  name: data.name, href: productHref(data.destination), description: data.description,
+  detail: data.availability === 'account-required' ? 'Account required' : 'Product website',
+}] : []);
+const entity = entry?.collection === 'services' ? { '@type': 'Service', name: title, serviceType: title }
+  : (entry?.collection === 'caseStudies' || entry?.collection === 'resources') && entry.data.date ? { '@type': 'Article', name: title }
+  : page.kind === 'products' ? {
+    '@type': 'ItemList',
+    itemListElement: productItems.map(({ name, href }, i) => ({ '@type': 'ListItem', position: i + 1, name, url: absolute(href) })),
+  } : undefined;
+
+const formatDate = (date: string) => new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date));
+const describe = (record: EditorialEntry) => ({ name: record.data.title, href: editorialHref(record), description: record.data.description, detail: record.data.date && formatDate(record.data.date) });
+const directory = page.kind === 'directory' ? published.filter(record => record.collection === page.collection)
+  .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || a.data.title.localeCompare(b.data.title)).map(describe) : [];
+const relatedLinks = entry ? related(entry).flatMap(record => {
+  if (record.collection !== 'products') return [describe(record)];
+  return record.data.destination && record.data.destination !== absolute(canonical)
+    ? [{ name: `Pathflow ${record.data.name}`, description: record.data.purpose, href: productHref(record.data.destination) }] : [];
+}) : [];
+const platformLinks = products.find(record => record.id === 'platform');
+const platformCapabilities = platformLinks ? related(platformLinks).flatMap(record =>
+  record.collection === 'solutions' && record.id !== 'platform' ? [describe(record)] : []) : [];
+const topics = migration.routes.filter(({ path, action }) => action === 'retain-legacy' && path.startsWith('/resources/topics/'))
+  .map(({ path }) => ({ path: absolute(path), name: path.split('/')[3]!.replaceAll('-', ' ') }));
+---
+
+<EditorialLayout heading={title} title={`${title} | Pathflow`} description={description} canonical={canonical}
+  breadcrumbs={breadcrumbs} type={entry ? 'WebPage' : 'CollectionPage'} date={entry?.data.date} image={heroImage} entity={entity}>
+  {heroImage && <EditorialImage slot="lead-media" image={heroImage} srcset={page.kind === 'products' ? alpineSources : undefined} />}
+  {entry && Content && (
+    <article class="editorial-section editorial-copy" aria-label={title}>
+      {entry.data.date && <time datetime={entry.data.date}>{formatDate(entry.data.date)}</time>}
+      <Content />
+    </article>
+  )}
+  {entry && entry.data.links.length > 0 && (
+    <section class="editorial-section" aria-labelledby="entry-links">
+      <h2 id="entry-links">{entry.collection === 'caseStudies' ? 'Project references' : 'Access'}</h2>
+      <EditorialLinks items={entry.data.links.map(({ label, url }) => ({ name: label, href: url }))} />
+    </section>
+  )}
+  {relatedLinks.length > 0 && (
+    <section class="editorial-section" aria-labelledby="related-title">
+      <h2 id="related-title">Related work and resources</h2>
+      <EditorialLinks items={relatedLinks} />
+    </section>
+  )}
+  {page.kind === 'directory' && (
+    <section class="editorial-section" aria-labelledby="directory-title">
+      <h2 id="directory-title">{sections[page.collection].listing}</h2>
+      <EditorialLinks items={directory} />
+    </section>
+  )}
+  {page.kind === 'directory' && page.collection === 'resources' && (
+    <section class="editorial-section" aria-labelledby="topics-title">
+      <h2 id="topics-title">Topic archives</h2>
+      <ul class="editorial-topic-list">{topics.map(({ path, name }) => <li><a href={path}>{name}</a></li>)}</ul>
+    </section>
+  )}
+  {page.kind === 'products' && (
+    <>
+      <section class="editorial-section" aria-labelledby="available-products">
+        <h2 id="available-products">Available products</h2>
+        <EditorialLinks items={productItems} />
+      </section>
+      <section class="editorial-section" aria-labelledby="platform-capabilities">
+        <h2 id="platform-capabilities">Explore Platform capabilities</h2>
+        <EditorialLinks items={platformCapabilities} />
+      </section>
+    </>
+  )}
+  <div class="editorial-section">
+    <PrecisionCTA href={bookingUrl} variant="satin" arrow="diagonal">Book a consultation</PrecisionCTA>
+  </div>
+</EditorialLayout>

@@ -1,0 +1,8 @@
+---
+interface Props { image: { src: string; alt: string; width: number; height: number }; srcset?: string }
+const { image, srcset } = Astro.props;
+---
+
+<img class="editorial-image" src={image.src} alt={image.alt}
+  width={image.width} height={image.height} decoding="async" fetchpriority="high"
+  srcset={srcset} sizes={srcset ? '(min-width: 960px) 42vw, 90vw' : undefined} />

@@ -1,0 +1,33 @@
+---
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/manrope';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import type { ComponentProps } from 'astro/types';
+import SEO from '../components/SEO.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+
+type Props = ComponentProps<typeof SEO> & { home?: boolean };
+const { home = false, ...seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-site-shell>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080f1a" />
+    <link rel="icon" href="/pf_black_transparent.png" type="image/png" />
+    <link rel="icon" href="/pf_transparent.png" type="image/png" media="(prefers-color-scheme: dark)" />
+    <link rel="alternate" type="application/rss+xml" title="Pathflow Resources" href="https://getpathflow.com/feed.xml" />
+    <SEO {...seo} />
+  </head>
+  <body class={home ? 'ambient-layered' : 'editorial-body'}>
+    <slot name="environment" />
+    <SiteHeader home={home} />
+    <main id="main"><slot /></main>
+    <SiteFooter />
+  </body>
+</html>

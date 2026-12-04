@@ -1,0 +1,87 @@
+[
+  {
+    "id": "acquisitions",
+    "name": "Acquisitions",
+    "purpose": "Lead acquisition and follow-up",
+    "description": "Respond to inbound leads, qualify inquiries and book appointments through SMS and voice follow-up.",
+    "maturity": "published",
+    "availability": "public",
+    "destination": "https://getpathflow.com/acquisitions/",
+    "application": "https://acquisitions.getpathflow.com/",
+    "pricing": "https://getpathflow.com/acquisitions/pricing",
+    "source": "https://getpathflow.com/acquisitions/",
+    "relationships": { "services": ["lead-intake-automation"] },
+    "gallery": true
+  },
+  {
+    "id": "dataloader",
+    "name": "Dataloader",
+    "purpose": "CRM data migration",
+    "description": "A product exhibit about mapping and moving CRM records. A public release has yet to be verified.",
+    "maturity": "draft",
+    "availability": "unverified",
+    "gallery": true
+  },
+  {
+    "id": "documents",
+    "name": "Documents",
+    "purpose": "Business documents and records",
+    "description": "Automate client document intake, matching, classification and filing. Connect intake to Gmail, Google Drive or a CRM workflow.",
+    "maturity": "published",
+    "availability": "account-required",
+    "destination": "https://getpathflow.com/solutions/documents/",
+    "application": "https://documents.getpathflow.com/",
+    "source": "https://getpathflow.com/solutions/documents/",
+    "relationships": { "services": ["lead-intake-automation"], "solutions": ["documents"] },
+    "gallery": true
+  },
+  {
+    "id": "conversations",
+    "name": "Conversations",
+    "purpose": "Messages and customer context",
+    "description": "A product exhibit about keeping customer conversations and their context together. The application directs visitors to a Pathflow account sign-in.",
+    "maturity": "draft",
+    "availability": "account-required",
+    "gallery": true
+  },
+  {
+    "id": "campaigns",
+    "name": "Campaigns",
+    "purpose": "Campaign planning and performance",
+    "description": "A product exhibit about campaign planning and performance. The application directs visitors to a Pathflow account sign-in.",
+    "maturity": "draft",
+    "availability": "account-required",
+    "gallery": true
+  },
+  {
+    "id": "forms",
+    "name": "Forms",
+    "purpose": "Intake forms and request routing",
+    "description": "A product exhibit about structured intake. A public release and its access requirements have yet to be verified.",
+    "maturity": "draft",
+    "availability": "unverified",
+    "gallery": true
+  },
+  {
+    "id": "pathfinder",
+    "name": "Pathfinder",
+    "purpose": "Product listing under review",
+    "description": "Public product details and availability are awaiting verification.",
+    "maturity": "draft",
+    "availability": "unverified",
+    "gallery": false
+  },
+  {
+    "id": "platform",
+    "name": "Platform",
+    "purpose": "Consultant operations and client workspaces",
+    "description": "A workspace for consultants to manage client projects, document systems and hand off work with its operating context.",
+    "maturity": "published",
+    "availability": "account-required",
+    "destination": "https://getpathflow.com/platform/",
+    "application": "https://app.getpathflow.com/",
+    "source": "https://getpathflow.com/platform/",
+    "relationships": { "solutions": ["platform", "architecture", "mcp", "handoffs"] },
+    "gallery": false
+  }
+]
