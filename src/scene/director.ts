@@ -159,7 +159,10 @@ export function mountDirector(root: HTMLElement, manual = false) {
       }
       paintStudy(element, pose);
     }
-    const opening = 1 - smooth(clamp((progress - 0.035) / 0.145));
+    const returnMotion = to.id === 'return' ? motion : 0;
+    const opening = to.id === 'return'
+      ? smooth(clamp((t - 0.45) / 0.55))
+      : 1 - smooth(clamp((progress - 0.035) / 0.145));
     if (openingProducts) {
       openingProducts.style.setProperty('--copy-opacity', opening.toFixed(3));
       toggleLinks(openingProducts, opening > 0.42);
@@ -177,7 +180,7 @@ export function mountDirector(root: HTMLElement, manual = false) {
       graphics?.style.setProperty(`--${key}`, frame.field[key].toFixed(3));
     }
     graphics?.toggleAttribute('data-relief', frame.field.analysis > 0.14);
-    frame.time = progress * 12 * settings.speed;
+    frame.time = progress * (1 - returnMotion) * 12 * settings.speed;
     const displayedProgress = progress.toFixed(4);
     if (root.dataset.progress !== displayedProgress) {
       root.dataset.progress = displayedProgress;

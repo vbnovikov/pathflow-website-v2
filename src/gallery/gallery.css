@@ -151,6 +151,13 @@
   cursor: pointer;
 }
 .gallery-controls button { width: 2.75rem; height: 2.75rem; padding: 0; font-size: 1.38rem; }
+.gallery-controls [data-gallery-autoplay] {
+  width: 4rem;
+  color: var(--haze);
+  font: 0.67rem / 1.5 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 .gallery-controls button:hover, .gallery-index :is(button, a):hover { color: #b9d8f4; }
 .gallery-index { display: none; }
 .gallery[data-controls] .gallery-index { display: block; border-top: 1px solid var(--rule); }

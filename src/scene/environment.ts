@@ -1,3 +1,5 @@
+import { defaultSequence } from './sequence';
+
 export type Environment = {
   density: number;
   displacement: number;
@@ -29,9 +31,13 @@ export type EnvironmentPreview = { states: Environments; position: number };
 export const environmentPreviews = new WeakMap<HTMLElement, EnvironmentPreview>();
 export const environmentNames = Object.keys(environmentLabels) as EnvironmentName[];
 export const editorialNames = ['work', 'solutions', 'products', 'resources', 'company'] as const;
-export const cinematicEnvironments = [
-  [0, 'opening'], [0.30, 'design'], [0.53, 'systems'], [0.75, 'flow'], [0.9, 'orbit'], [1, 'resolution'],
-] as const satisfies ReadonlyArray<readonly [number, EnvironmentName]>;
+const sceneEnvironments: Partial<Record<string, EnvironmentName>> = {
+  opening: 'opening', design: 'design', relief: 'systems', swell: 'flow', orbit: 'orbit', handoff: 'resolution', return: 'opening',
+};
+export const cinematicEnvironments = defaultSequence.frames.flatMap(({ id, at }): EnvironmentStop[] => {
+  const name = sceneEnvironments[id];
+  return name ? [[at, name]] : [];
+});
 
 export const defaultEnvironments: Environments = {
   opening:    environment(18, 0.45, 0.075, 0.27, 0.23, 0.37, -0.26, 0.00),

@@ -115,6 +115,7 @@ test('keeps the full catalogue available without JavaScript and under reduced mo
   await page.goto(galleryPath);
   const gallery = page.locator('[data-gallery]');
   await expect(gallery).toHaveAttribute('data-view', 'static');
+  await expect(gallery.locator('[data-gallery-autoplay]')).toBeHidden();
   await page.getByRole('button', { name: 'Previous product' }).click();
   await expect(gallery).toHaveAttribute('data-selected', 'forms');
   await expect(page.getByRole('link', { name: 'View Forms on the flagship' })).toHaveAttribute('href', '/#forms');
@@ -122,4 +123,19 @@ test('keeps the full catalogue available without JavaScript and under reduced mo
   await page.route(acquisitionsURL, route => route.fulfill({ body: 'Pathflow Acquisitions' }));
   await index.getByRole('link', { name: 'Acquisitions', exact: true }).click();
   await expect(page).toHaveURL(acquisitionsURL);
+});
+
+test('the wall browses automatically and can be paused', async ({ page }, info) => {
+  await page.goto(galleryPath);
+  const gallery = page.locator('[data-gallery]');
+  await expect(gallery).toHaveAttribute('data-view', info.project.name === 'mobile' ? 'static' : '3d');
+  await expect(gallery).toHaveAttribute('data-selected', 'dataloader', { timeout: 16_000 });
+
+  const playback = gallery.locator('[data-gallery-autoplay]');
+  await playback.click();
+  await expect(playback).toHaveAccessibleName('Start automatic browsing');
+  const selection = await gallery.getAttribute('data-selected');
+  await page.clock.install();
+  await page.clock.fastForward(8000);
+  await expect(gallery).toHaveAttribute('data-selected', selection!);
 });

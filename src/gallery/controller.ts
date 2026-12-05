@@ -3,6 +3,10 @@ import type { createRoom } from './room';
 import { createRotation, wrapIndex } from './rotation';
 import { galleryDefaults } from './settings';
 
+const driftPerMillisecond = 0.00012;
+const mobileAdvanceDelay = 7000;
+const resumeDelay = 3000;
+
 type Gesture = {
   id: number;
   startX: number;
@@ -19,6 +23,7 @@ export function mountGallery(root: HTMLElement) {
   const catalog = root.querySelector<HTMLElement>('[data-gallery-catalog]');
   const status = root.querySelector<HTMLElement>('[data-gallery-status]');
   const counter = root.querySelector<HTMLElement>('[data-gallery-counter]');
+  const playback = root.querySelector<HTMLButtonElement>('[data-gallery-autoplay]');
   const cards = [...root.querySelectorAll<HTMLElement>('[data-exhibit]')];
   const indexLinks = [...root.querySelectorAll<HTMLElement>('[data-gallery-index]')];
   if (!stage || !canvas || !catalog || !cards.length) return;
@@ -32,12 +37,19 @@ export function mountGallery(root: HTMLElement) {
   let room: ReturnType<typeof createRoom> | undefined;
   let inView = false;
   let stageVisible = false;
+  let trackVisible = false;
   let loading = false;
   let failed = false;
   let contextLost = false;
   let disposed = false;
   let raf = 0;
   let mobileFrame = 0;
+  let mobileTimer = 0;
+  let resumeTimer = 0;
+  let lastDriftFrame = 0;
+  let mobileDirection = 1;
+  let hover = false;
+  let autoplay = true;
   let active = 0;
   let arrival = 1;
   let scrollDestination: number | undefined;
@@ -45,23 +57,36 @@ export function mountGallery(root: HTMLElement) {
   let gesture: Gesture | undefined;
   let detailTween: gsap.core.Tween | undefined;
 
+  function canAutoplay() {
+    const focused = document.activeElement;
+    return autoplay && !disposed && !contextLost && !document.hidden && !reduced.matches &&
+      !hover && !resumeTimer && !gesture && (focused === playback || !root.contains(focused));
+  }
+
   function invalidate() {
     if (!room || !stageVisible || document.hidden || contextLost || raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
+    raf = requestAnimationFrame(now => {
+      const drifting = root.dataset.view === '3d' && canAutoplay();
+      if (drifting && lastDriftFrame) {
+        const selected = rotation.advance(Math.min(64, now - lastDriftFrame) * driftPerMillisecond);
+        if (selected !== undefined && selected !== active) announce(selected, true, true);
+      }
+      lastDriftFrame = drifting ? now : 0;
       room?.draw(rotation.position, settings, arrival);
+      raf = 0;
+      if (drifting) invalidate();
     });
   }
 
   const rotation = createRotation(cards.length, settings, invalidate, index => announce(index, true));
 
-  function announce(index: number, transition = false) {
+  function announce(index: number, transition = false, automatic = false) {
     const changed = active !== index;
     active = index;
     const immersive = root.dataset.view === '3d';
     root.dataset.selected = cards[index]!.dataset.exhibit;
     if (counter) counter.textContent = String(index + 1).padStart(2, '0');
-    if (status && changed) status.textContent = `${cards[index]!.dataset.name}, ${index + 1} of ${cards.length}`;
+    if (status && changed && !automatic) status.textContent = `${cards[index]!.dataset.name}, ${index + 1} of ${cards.length}`;
     cards.forEach((card, i) => { card.hidden = immersive && i !== index; });
     indexLinks.forEach((button, i) => {
       if (i === index) button.setAttribute('aria-current', 'true');
@@ -76,17 +101,54 @@ export function mountGallery(root: HTMLElement) {
     }
   }
 
+  function moveStatic(index: number, automatic = false) {
+    scrollDestination = index;
+    track.scrollTo({ left: cards[index]!.offsetLeft, behavior: reduced.matches ? 'instant' : 'smooth' });
+    announce(index, false, automatic);
+  }
+
+  function syncAutoplay() {
+    window.clearTimeout(mobileTimer);
+    if (!canAutoplay()) {
+      lastDriftFrame = 0;
+      return;
+    }
+    if (root.dataset.view === '3d') invalidate();
+    else if (trackVisible && cards.length > 1) {
+      mobileTimer = window.setTimeout(() => {
+        if (active + mobileDirection < 0 || active + mobileDirection >= cards.length) mobileDirection *= -1;
+        moveStatic(active + mobileDirection, true);
+        syncAutoplay();
+      }, mobileAdvanceDelay);
+    }
+  }
+
+  function holdAutoplay() {
+    window.clearTimeout(resumeTimer);
+    resumeTimer = window.setTimeout(() => {
+      resumeTimer = 0;
+      syncAutoplay();
+    }, resumeDelay);
+    syncAutoplay();
+  }
+
+  function updatePlayback() {
+    if (!playback) return;
+    playback.hidden = reduced.matches;
+    playback.textContent = autoplay ? 'Pause' : 'Play';
+    playback.setAttribute('aria-label', autoplay ? 'Pause automatic browsing' : 'Start automatic browsing');
+    syncAutoplay();
+  }
+
   function select(index: number, direction = 0) {
+    holdAutoplay();
     const wrapped = wrapIndex(index, cards.length);
     if (root.dataset.view === '3d') {
       if (direction) rotation.step(direction);
       else rotation.select(wrapped);
       return;
     }
-    const card = cards[wrapped]!;
-    scrollDestination = wrapped;
-    track.scrollTo({ left: card.offsetLeft, behavior: reduced.matches ? 'instant' : 'smooth' });
-    announce(wrapped);
+    moveStatic(wrapped);
   }
 
   function selectFragment(moveFocus: boolean) {
@@ -97,6 +159,7 @@ export function mountGallery(root: HTMLElement) {
       return;
     }
     const card = cards[index]!;
+    holdAutoplay();
     const immersive = root.dataset.view === '3d';
     pendingFragment = immersive ? '' : hash;
     if (immersive) {
@@ -143,6 +206,7 @@ export function mountGallery(root: HTMLElement) {
     announce(active);
     track.scrollLeft = cards[active]!.offsetLeft;
     if (focusWasInStage) indexLinks[active]?.focus({ preventScroll: true });
+    syncAutoplay();
   }
 
   function showRoom() {
@@ -151,6 +215,7 @@ export function mountGallery(root: HTMLElement) {
     track.tabIndex = -1;
     rotation.select(active, true);
     announce(active);
+    holdAutoplay();
     resize();
     if (inView && pendingFragment === window.location.hash && pendingFragment === `#${cards[active]!.id}`) {
       surface.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -195,20 +260,25 @@ export function mountGallery(root: HTMLElement) {
       cancelAnimationFrame(raf);
       raf = 0;
     } else invalidate();
+    syncAutoplay();
   }
 
   const galleryObserver = new IntersectionObserver(([entry]) => {
     inView = entry?.isIntersecting ?? false;
     void syncRoom();
   });
-  const stageObserver = new IntersectionObserver(([entry]) => {
-    stageVisible = entry?.isIntersecting ?? false;
+  const stageObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === surface) stageVisible = entry.isIntersecting;
+      else trackVisible = entry.isIntersecting;
+    }
     if (stageVisible) updateArrival();
     pause();
   });
   const sizeObserver = new ResizeObserver(resize);
   galleryObserver.observe(root);
   stageObserver.observe(surface);
+  stageObserver.observe(track);
   sizeObserver.observe(surface);
   window.addEventListener('scroll', () => {
     if (stageVisible) updateArrival();
@@ -216,6 +286,7 @@ export function mountGallery(root: HTMLElement) {
 
   root.dataset.view = 'static';
   root.dataset.controls = 'on';
+  updatePlayback();
   announce(0);
   const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
   selectFragment(navigation?.type !== 'back_forward');
@@ -244,10 +315,32 @@ export function mountGallery(root: HTMLElement) {
     });
   }
   track.addEventListener('scroll', scrollIndex, { passive: true, signal });
-  const resumeNativeScroll = () => { scrollDestination = undefined; };
+  const resumeNativeScroll = () => {
+    scrollDestination = undefined;
+    holdAutoplay();
+  };
   track.addEventListener('pointerdown', resumeNativeScroll, { passive: true, signal });
   track.addEventListener('wheel', resumeNativeScroll, { passive: true, signal });
   track.addEventListener('focusin', resumeNativeScroll, { signal });
+  for (const area of [surface, track]) {
+    area.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      hover = true;
+      syncAutoplay();
+    }, { signal });
+    area.addEventListener('pointerleave', () => {
+      hover = false;
+      syncAutoplay();
+    }, { signal });
+  }
+  root.addEventListener('focusin', syncAutoplay, { signal });
+  root.addEventListener('focusout', () => queueMicrotask(syncAutoplay), { signal });
+  playback?.addEventListener('click', () => {
+    autoplay = !autoplay;
+    window.clearTimeout(resumeTimer);
+    resumeTimer = 0;
+    updatePlayback();
+  }, { signal });
 
   root.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;
@@ -277,6 +370,7 @@ export function mountGallery(root: HTMLElement) {
       id: event.pointerId, startX: event.clientX, startY: event.clientY,
       lastX: event.clientX, lastTime: event.timeStamp, velocity: 0, dragging: false,
     };
+    holdAutoplay();
   }, { signal });
 
   surface.addEventListener('pointermove', event => {
@@ -284,7 +378,7 @@ export function mountGallery(root: HTMLElement) {
     if (!gesture.dragging) {
       const dx = Math.abs(event.clientX - gesture.startX);
       const dy = Math.abs(event.clientY - gesture.startY);
-      if (dy > 8 && dy > dx) { gesture = undefined; rotation.release(0); return; }
+      if (dy > 8 && dy > dx) { gesture = undefined; rotation.release(0); holdAutoplay(); return; }
       if (dx < 8 || dx < dy * 1.15) return;
       gesture.dragging = true;
       surface.setPointerCapture(event.pointerId);
@@ -304,6 +398,7 @@ export function mountGallery(root: HTMLElement) {
     if (!gesture || event.pointerId !== gesture.id) return;
     const { dragging, velocity, lastTime } = gesture;
     gesture = undefined;
+    holdAutoplay();
     delete surface.dataset.dragging;
     if (surface.hasPointerCapture(event.pointerId)) surface.releasePointerCapture(event.pointerId);
     if (cancelled || dragging) {
@@ -341,6 +436,7 @@ export function mountGallery(root: HTMLElement) {
   }, { signal });
   document.addEventListener('visibilitychange', pause, { signal });
   media.addEventListener('change', syncRoom, { signal });
+  reduced.addEventListener('change', updatePlayback, { signal });
 
   return {
     settings,
@@ -355,6 +451,8 @@ export function mountGallery(root: HTMLElement) {
       detailTween?.kill();
       cancelAnimationFrame(raf);
       cancelAnimationFrame(mobileFrame);
+      window.clearTimeout(mobileTimer);
+      window.clearTimeout(resumeTimer);
       room?.dispose();
       surface.style.removeProperty('--gallery-light');
     },

@@ -1,4 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { defaultSequence } from '../src/scene/sequence';
+
+const frameAt = (id: string) => defaultSequence.frames.find(frame => frame.id === id)!.at;
 
 function startsBelowNavigation(element: Element) {
   const header = document.querySelector('.site-header')!.getBoundingClientRect();
@@ -12,7 +15,7 @@ test('renders the homepage and navigates to content', async ({ page }) => {
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(navigation).toBeVisible();
   await expect(page.locator('[data-product]')).toHaveCount(6);
-  await page.getByRole('link', { name: 'Explore Pathflow' }).click();
+  await page.getByRole('link', { name: 'Explore Pathflow', exact: true }).click();
   await expect(page).toHaveURL(/#work$/);
   await expect(page.getByRole('heading', { name: 'Farm Financing Ontario' })).toBeVisible();
   await navigation.getByRole('link', { name: 'Products' }).click();
@@ -109,8 +112,8 @@ test('falls back when WebGL 2 is unavailable', async ({ page }) => {
 test('the development inspector exports parameters', async ({ page }) => {
   await page.goto('/lab/ecosystem');
   await expect(page.getByRole('heading', { name: 'Ecosystem lab' })).toBeVisible();
-  await page.locator('#progress').fill('0.53');
-  await expect(page.locator('[data-cinema]')).toHaveAttribute('data-progress', '0.5300');
+  await page.locator('#progress').fill(String(frameAt('relief')));
+  await expect(page.locator('[data-cinema]')).toHaveAttribute('data-progress', frameAt('relief').toFixed(4));
   await expect(page.locator('#current-chapter')).toHaveText('Computation');
   await page.locator('#frame').selectOption({ label: 'Photograph and tonal contours' });
   await page.getByText('Editorial placement', { exact: true }).click();
@@ -142,20 +145,34 @@ test('the cinematic stage reverses its shared photographic transform', async ({ 
     }, progress)).toBe(true);
   }
   await expect(scene.locator('[data-opening-products] [data-product]')).toHaveCount(6);
-  await scrub(0.30);
+  const opening = await scene.locator('[data-photo]').evaluateAll(planes => planes.map(plane => {
+    const style = (plane as HTMLElement).style;
+    return [style.transform, style.getPropertyValue('--photo-crop'), style.opacity, style.zIndex];
+  }));
+  await scrub(frameAt('design'));
   const recomposed = await mountain.evaluate(node => node.style.transform);
   await expect(scene).toHaveAttribute('data-chapter', 'Design');
   await expect(scene.locator('[data-study="project"]')).toHaveCSS('opacity', '1');
-  await scrub(0.53);
+  await scrub(frameAt('relief'));
   await expect(scene).toHaveAttribute('data-chapter', 'Computation');
   await expect(scene.locator('[data-scene]')).toHaveAttribute('data-relief', '');
   expect(await mountain.evaluate(node => node.style.transform)).not.toBe(recomposed);
-  await scrub(0.75);
+  await scrub(frameAt('swell'));
   await expect(scene).toHaveAttribute('data-chapter', 'Flow');
   await expect(scene.locator('[data-study="intake"]')).toHaveCSS('opacity', '1');
-  await scrub(0.90);
+  await scrub(frameAt('orbit'));
   await expect(scene).toHaveAttribute('data-chapter', 'Orbit');
-  await scrub(0.30);
+  await scrub(frameAt('handoff'));
+  await expect(scene).toHaveAttribute('data-chapter', 'Resolution');
+  await scrub(1);
+  await expect(scene).toHaveAttribute('data-chapter', 'Introduction');
+  await expect(scene.locator('[data-copy="intro"]')).toHaveCSS('opacity', '1');
+  await expect(scene.locator('[data-opening-products]')).toHaveCSS('opacity', '1');
+  expect(await scene.locator('[data-photo]').evaluateAll(planes => planes.map(plane => {
+    const style = (plane as HTMLElement).style;
+    return [style.transform, style.getPropertyValue('--photo-crop'), style.opacity, style.zIndex];
+  }))).toEqual(opening);
+  await scrub(frameAt('design'));
   expect(await mountain.evaluate(node => node.style.transform)).toBe(recomposed);
   expect(await mountain.locator('img').evaluate(node => (node as HTMLImageElement).currentSrc)).toBe(image);
   await scene.getByRole('link', { name: 'Skip introduction' }).click();

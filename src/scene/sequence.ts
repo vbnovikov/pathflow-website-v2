@@ -72,8 +72,26 @@ function text(active: typeof copyNames[number], x?: number, y?: number): Composi
   return positions;
 }
 
+const opening: Composition = {
+  id: 'opening', label: 'Opening collage', chapter: 'Introduction', at: 0,
+  camera: camera(),
+  field: field(0.36, 0.04, 0, 0.28),
+  planes: layout({
+    mountains: [50.7, 2.5, 42.8, 53.5, 1, 12, 0.49, 0.4],
+    architecture: [41, 10.3, 16, 36.2, 0.8, 0, 0.72],
+    road: [43, 47, 21.4, 27, 0.92, 8, 0.44],
+    ocean: [59.2, 66, 16.8, 15, 0.82, 0, 0.62],
+    clouds: [72, 25, 25.5, 27, 0.49],
+    terrain: [55, 56, 18, 26, 0.43],
+    earth: [74, 54.5, 23.6, 26, 0.62, 0, 0.61, 0.83, 0, 1.14],
+    topography: [47, 54, 41, 26, 0.32],
+  }),
+  copy: text('intro', 0, 0),
+  studies: studies(),
+};
+
 export const defaultSequence: SequenceSettings = {
-  travel: 145,
+  travel: 172,
   scrub: 0.55,
   pointer: 0.68,
   pointerRadius: 0.24,
@@ -81,25 +99,9 @@ export const defaultSequence: SequenceSettings = {
   warp: 0.17,
   speed: 0.65,
   frames: [
+    opening,
     {
-      id: 'opening', label: 'Opening collage', chapter: 'Introduction', at: 0,
-      camera: camera(),
-      field: field(0.36, 0.04, 0, 0.28),
-      planes: layout({
-        mountains: [50.7, 2.5, 42.8, 53.5, 1, 12, 0.49, 0.4],
-        architecture: [41, 10.3, 16, 36.2, 0.8, 0, 0.72],
-        road: [43, 47, 21.4, 27, 0.92, 8, 0.44],
-        ocean: [59.2, 66, 16.8, 15, 0.82, 0, 0.62],
-        clouds: [72, 25, 25.5, 27, 0.49],
-        terrain: [55, 56, 18, 26, 0.43],
-        earth: [74, 54.5, 23.6, 26, 0.62, 0, 0.61, 0.83, 0, 1.14],
-        topography: [47, 54, 41, 26, 0.32],
-      }),
-      copy: text('intro', 0, 0),
-      studies: studies(),
-    },
-    {
-      id: 'separation', label: 'Separate the fragments', chapter: 'Introduction', at: 0.11,
+      id: 'separation', label: 'Separate the fragments', chapter: 'Introduction', at: 0.09,
       camera: camera(0.05, -0.04, 7.9, 38, -0.009),
       field: field(0.19, 0.04, 0.06, 0.16, 0.25),
       planes: layout({
@@ -116,7 +118,7 @@ export const defaultSequence: SequenceSettings = {
       studies: studies(study(26, 49, 29)),
     },
     {
-      id: 'design', label: 'Architectural spread', chapter: 'Design', at: 0.30,
+      id: 'design', label: 'Architectural spread', chapter: 'Design', at: 0.26,
       camera: camera(0.14, 0.06, 7.95, 38, -0.013, 0.006),
       field: field(0.13, 0.04, 0.1, 0.2, 0.92, 0, 0.09),
       planes: layout({
@@ -133,7 +135,7 @@ export const defaultSequence: SequenceSettings = {
       studies: studies(study(19, 41, 35, 1)),
     },
     {
-      id: 'relief', label: 'Photograph and tonal contours', chapter: 'Computation', at: 0.53,
+      id: 'relief', label: 'Photograph and tonal contours', chapter: 'Computation', at: 0.45,
       camera: camera(0.05, 0.08, 8.1, 39, 0.01),
       field: field(1.05, 1, 0.12, 0.45, 0.1, 0, 0.17),
       planes: layout({
@@ -151,7 +153,7 @@ export const defaultSequence: SequenceSettings = {
       studies: studies(study(36, 52, 27), study(61, 58, 28, 1)),
     },
     {
-      id: 'swell', label: 'Currents and operational handoffs', chapter: 'Flow', at: 0.75,
+      id: 'swell', label: 'Currents and operational handoffs', chapter: 'Flow', at: 0.63,
       camera: camera(-0.06, -0.03, 8.18, 38, 0.008, -0.012),
       field: field(0.13, 0.1, 0.09, 0.24, 0.07, 0.93, 0.88),
       planes: layout({
@@ -169,7 +171,7 @@ export const defaultSequence: SequenceSettings = {
       studies: studies(study(55, 36, 26), study(74, 54, 20), study(29, 68, 60, 1)),
     },
     {
-      id: 'reframe', label: 'Fold the wave beneath the orbital plate', chapter: 'Orbit', at: 0.83,
+      id: 'reframe', label: 'Fold the wave beneath the orbital plate', chapter: 'Orbit', at: 0.70,
       camera: camera(-0.09, 0.025, 8.2, 38.5),
       field: field(0.12, 0.08, 0.12, 0.31, 0.03, 0.4, 0.35, 0.48),
       planes: layout({
@@ -187,7 +189,7 @@ export const defaultSequence: SequenceSettings = {
       studies: studies(study(56, 36, 25), study(71, 55, 24), study(34, 72, 51)),
     },
     {
-      id: 'orbit', label: 'Spatial relationships', chapter: 'Orbit', at: 0.9,
+      id: 'orbit', label: 'Spatial relationships', chapter: 'Orbit', at: 0.77,
       camera: camera(-0.1, 0.07, 8.27, 39, -0.009),
       field: field(0.15, 0.07, 0.14, 0.45, 0, 0.16, 0.23, 0.85),
       planes: layout({
@@ -205,7 +207,7 @@ export const defaultSequence: SequenceSettings = {
       studies: studies(study(61, 38, 25), study(64, 58, 26), study(37, 72, 46)),
     },
     {
-      id: 'handoff', label: 'Editorial handoff', chapter: 'Resolution', at: 1,
+      id: 'handoff', label: 'Editorial handoff', chapter: 'Resolution', at: 0.88,
       camera: camera(),
       field: field(0.09, 0.11, 0.35, 0.23, 0, 0.06, 0.09, 0.37),
       planes: layout({
@@ -222,6 +224,7 @@ export const defaultSequence: SequenceSettings = {
       copy: text('resolve', 6, 32),
       studies: studies(),
     },
+    { ...opening, id: 'return', label: 'Return to the opening collage', at: 0.97 },
   ],
 };
 

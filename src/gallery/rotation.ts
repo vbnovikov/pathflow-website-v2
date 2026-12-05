@@ -49,6 +49,12 @@ export function createRotation(
     get position() { return state.position; },
     halt,
     set,
+    advance(distance: number) {
+      if (spin) return;
+      set(wrapIndex(state.position + distance, count));
+      destination = Math.round(state.position);
+      return wrapIndex(destination, count);
+    },
     step(direction: number) { snap(destination + direction); },
     select(index: number, instant = false) {
       const current = Math.round(state.position);

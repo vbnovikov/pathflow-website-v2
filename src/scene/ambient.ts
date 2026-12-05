@@ -68,7 +68,7 @@ export function mountAmbient(root: HTMLElement, canvas: HTMLCanvasElement) {
     pinEnd = pinned && cinema && stage
       ? Math.max(0, cinema.getBoundingClientRect().top + y + cinema.offsetHeight - stage.offsetHeight - Number.parseFloat(getComputedStyle(stage).top))
       : 0;
-    stops = [[pinEnd, pinned ? 'resolution' : 'opening']];
+    stops = [[pinEnd, 'opening']];
     for (const { name, section } of pinned ? editorial : [...chapters, ...editorial]) {
       const rect = section.getBoundingClientRect();
       const reach = Math.min(rect.height * 0.32, height * 0.24);
