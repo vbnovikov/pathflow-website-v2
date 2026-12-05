@@ -94,13 +94,11 @@ test('preserves editorial content and controls without JavaScript', async ({ bro
   for (const chapter of ['design-title', 'flow-title', 'systems-title', 'orbit-title', 'resolution-title']) {
     await expect(page.locator(`#${chapter}`)).toBeVisible();
   }
-  const monitor = page.locator('[data-study="monitor"]');
-  await expect(monitor.getByRole('heading', { name: 'Transaction Monitor' })).toBeVisible();
-  await expect(monitor.getByRole('table', { name: /Execution Register/ }).locator('tbody tr')).toHaveCount(4);
-  await expect(monitor).toContainText('Source CRM');
-  await expect(monitor).toContainText('Destination CRM');
-  await expect(monitor).toContainText('Illustrative migration run');
-  await expect(monitor).not.toContainText(/LeadSquared|GoHighLevel|PF-DL-/i);
+  const editor = page.locator('[data-study="editor"]');
+  await expect(editor.locator('[data-editor-transcript]')).toContainText('return { updates, conflicts, unchanged };');
+  await expect(editor.getByText('Illustrative code session')).toBeVisible();
+  await expect(editor.locator('[data-editor-pause]')).toBeHidden();
+  await expect(page.locator('[data-study="monitor"], [data-study="relief"]')).toHaveCount(0);
   await page.locator('label[for="view-flow"]').click();
   await expect(page.getByText('From inquiry to CRM')).toBeVisible();
   await expect(page.getByText('Accepted inquiries reach Cashly CRM', { exact: false })).toBeVisible();
@@ -126,9 +124,9 @@ test('the development inspector exports parameters', async ({ page }) => {
   await expect(page.locator('#current-chapter')).toHaveText('Computation');
   await page.locator('#frame').selectOption({ label: 'Photograph and tonal contours' });
   await page.getByText('Editorial placement', { exact: true }).click();
-  await page.locator('#placement').selectOption('studies.relief');
+  await page.locator('#placement').selectOption('studies.editor');
   await page.locator('#placement-width').fill('30');
-  await expect(page.locator('[data-study="relief"]')).toHaveAttribute('style', /--study-width: 30\.00%/);
+  await expect(page.locator('[data-study="editor"]')).toHaveAttribute('style', /--study-width: 30\.00%/);
   await page.getByText('Scroll and shader settings', { exact: true }).click();
   await page.locator('#speed').fill('1.5');
   await page.getByRole('button', { name: 'Export JSON' }).click();
@@ -188,26 +186,29 @@ test('the cinematic stage reverses its shared photographic transform', async ({ 
   await expect(scene).toHaveAttribute('data-chapter', 'Computation');
   await expect(scene.locator('[data-scene]')).toHaveAttribute('data-relief', '');
   expect(await mountain.evaluate(node => node.style.transform)).not.toBe(recomposed);
-  const monitor = scene.locator('[data-study="monitor"]');
-  await expect(monitor).toBeHidden();
-  await scrub(frameAt('monitor'));
+  const editor = scene.locator('[data-study="editor"]');
+  await expect(editor).toHaveCSS('opacity', '0.36');
+  await expect(editor).not.toHaveAttribute('data-editor-playing', '');
+  await scrub(frameAt('editor'));
   await expect(scene).toHaveAttribute('data-chapter', 'Computation');
-  await expect(monitor).toHaveCSS('opacity', '1');
-  await expect(monitor).toBeInViewport({ ratio: 1 });
+  await expect(editor).toHaveCSS('opacity', '1');
+  await expect(editor).toBeInViewport({ ratio: 1 });
+  await expect(editor).toHaveAttribute('data-editor-playing', '');
   await expect(scene.locator('[data-scene]')).toHaveAttribute('data-relief', '');
-  const monitorPose = await monitor.getAttribute('style');
-  const monitorPhoto = await mountain.evaluate(node => node.style.transform);
+  const editorPose = await editor.getAttribute('style');
+  const editorPhoto = await mountain.evaluate(node => node.style.transform);
   await wheel([120, 120]);
   await expect(scene.locator('[data-copy="systems"]')).toHaveCSS('opacity', '1');
-  await expect(monitor).toHaveAttribute('style', monitorPose!);
-  expect(await mountain.evaluate(node => node.style.transform)).toBe(monitorPhoto);
+  await expect(editor).toHaveAttribute('style', editorPose!);
+  expect(await mountain.evaluate(node => node.style.transform)).toBe(editorPhoto);
   await wheel([-120]);
-  await expect(monitor).toHaveAttribute('style', monitorPose!);
-  await scrub(frameAt('monitor-hold'));
-  await expect(monitor).toHaveCSS('opacity', '1');
+  await expect(editor).toHaveAttribute('style', editorPose!);
+  await scrub(frameAt('editor-hold'));
+  await expect(editor).toHaveCSS('opacity', '1');
   await scrub(frameAt('swell'));
   await expect(scene).toHaveAttribute('data-chapter', 'Flow');
-  await expect(monitor).toBeHidden();
+  await expect(editor).toBeHidden();
+  await expect(editor).not.toHaveAttribute('data-editor-playing', '');
   await expect(scene.locator('[data-study="intake"]')).toHaveCSS('opacity', '1');
   await scrub(frameAt('orbit'));
   await expect(scene).toHaveAttribute('data-chapter', 'Orbit');
@@ -238,8 +239,9 @@ test('reduced motion uses the composed editorial sections in reading order', asy
   await expect(page.locator('[data-cinematic="on"]')).toHaveCount(0);
   const headings = await page.locator('.cinema-chapter h2').evaluateAll(elements => elements.map(element => element.id));
   expect(headings).toEqual(['design-title', 'systems-title', 'flow-title', 'orbit-title', 'resolution-title']);
-  await expect(page.getByText('Contours derived from the photograph')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Transaction Monitor' })).toBeVisible();
+  await expect(page.locator('[data-editor-transcript]')).toContainText('export function reconcileRecords');
+  await expect(page.locator('[data-editor-live]')).toBeHidden();
+  await expect(page.locator('[data-editor-pause]')).toBeHidden();
 });
 
 test('a mouse-wheel step eases the artwork while the browser scrolls normally', async ({ page }, testInfo) => {

@@ -124,6 +124,7 @@ export function mountDirector(root: HTMLElement, manual = false) {
     element.style.setProperty('--study-width', `${pose.width.toFixed(2)}%`);
     element.style.setProperty('--study-opacity', pose.opacity.toFixed(3));
     element.style.visibility = pose.opacity < 0.004 ? 'hidden' : '';
+    if (element.hasAttribute('data-source-editor')) element.toggleAttribute('data-editor-revealed', pose.opacity >= 0.55);
   }
 
   function toggleLinks(element: HTMLElement | null, visible: boolean) {
@@ -302,6 +303,7 @@ export function mountDirector(root: HTMLElement, manual = false) {
       for (const element of [...overlays.map(item => item.element), ...studies.map(item => item.element), openingProducts]) {
         element?.removeAttribute('style');
         element?.removeAttribute('inert');
+        element?.removeAttribute('data-editor-revealed');
         element?.querySelector('[data-copy-actions]')?.removeAttribute('inert');
       }
     },

@@ -32,7 +32,7 @@
   border: 1px solid #9eb8d138;
 }
 .chapter-visual img { display: block; width: 100%; height: auto; }
-.chapter-visual, .project-study, .relief-study {
+.chapter-visual, .project-study {
   box-shadow: 0.3rem 0.45rem 0.75rem #01040980, 0.9rem 1.4rem 2.15rem -0.4rem #010409ba;
 }
 .design-visual { --draft: 0.8; width: 84%; }
@@ -58,28 +58,13 @@
   border: 1px solid #637b91;
 }
 .project-study figcaption { padding: 0.55rem 0.33rem; }
-.relief-study {
-  grid-column: 2;
-  width: 69%;
-  margin: -21% 0 0 auto;
-  background: #0b1726;
-  border: 1px solid #607a91;
-}
-.relief-study img {
-  aspect-ratio: 3 / 1;
-  object-fit: cover;
-  object-position: 52% 44%;
-  background: linear-gradient(90deg, #98b7d516 1px, transparent 1px) 0 0 / 12.5% 100%,
-    linear-gradient(#98b7d516 1px, transparent 1px) 0 0 / 100% 25%, #102030;
-}
-.relief-study figcaption { padding: 0.55rem 0.8rem; border-top: 1px solid #607a91; }
-.monitor-study {
+.editor-study {
   grid-column: 2;
   width: min(100%, 48rem);
-  margin: -8% 0 0;
+  margin: -13% 0 0;
 }
 @media (min-width: 791px) {
-  .cinema:not([data-cinematic='on']) .cinema-systems .chapter-copy { grid-row: 1 / span 3; }
+  .cinema:not([data-cinematic='on']) .cinema-systems .chapter-copy { grid-row: 1 / span 2; }
 }
 .intake-study {
   grid-column: 2;
@@ -171,11 +156,7 @@
   opacity: var(--study-opacity, 0);
   pointer-events: none;
 }
-.cinema[data-cinematic='on'] .monitor-study { max-width: 48rem; }
-@media (min-width: 900px) and (max-height: 760px) {
-  .cinema[data-cinematic='on'] .monitor-study { top: calc(var(--study-y) * 0.78); }
-  .cinema[data-cinematic='on'] .relief-study { top: calc(var(--study-y) * 0.9); }
-}
+.cinema[data-cinematic='on'] .editor-study { max-width: 48rem; }
 .cinema[data-cinematic='on'] .project-study img {
   aspect-ratio: 1.78;
   object-fit: cover;
@@ -278,8 +259,7 @@
   .chapter-copy h2 { text-wrap: initial; font-size: clamp(3rem, 9vw, 5.75rem); }
   .study { grid-column: 1; }
   .project-study { width: 84%; margin-top: -19%; }
-  .relief-study { width: 75%; margin-top: -17%; }
-  .monitor-study { margin-top: -1.125rem; }
+  .editor-study { margin-top: -18%; }
   .intake-study { width: 90%; margin: -13% 0 0 auto; }
   .intake-study li::before { display: block; }
   .cinema[data-manual][data-cinematic='on'] .panel-acquisitions { right: 5%; top: 42%; }

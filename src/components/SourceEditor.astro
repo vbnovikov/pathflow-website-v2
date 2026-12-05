@@ -1,0 +1,161 @@
+---
+import { highlight, sourceFiles } from '../scene/editor/corpus';
+
+const file = sourceFiles[0];
+const excerpt = highlight(file.source);
+---
+
+<figure class="study editor-study" data-study="editor" data-source-editor>
+  <div class="editor-frame">
+    <header class="editor-header">
+      <span class="editor-filename" data-editor-file aria-hidden="true">{file.name}</span>
+      <button type="button" data-editor-pause aria-label="Pause code writing" hidden>Pause</button>
+    </header>
+    <div class="editor-window">
+      <pre class="editor-transcript" data-editor-transcript tabindex="0" aria-label={`Illustrative TypeScript example from ${file.name}`}><code>{excerpt.map(({ indent, tokens }, index) => (
+        <><span class="editor-line"><span class="editor-number" aria-hidden="true">{index + 1}</span><span class="editor-source">{indent && <span class="editor-indent">{indent}</span>}{tokens.map(token => <span class={`editor-${token.syntax}`}>{token.text}</span>)}</span></span>{'\n'}</>
+      ))}</code></pre>
+      <div class="editor-live" data-editor-live hidden aria-hidden="true">
+        <div class="editor-content" data-editor-content></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>Illustrative code session</figcaption>
+</figure>
+
+<script>
+  import { mountSourceEditor } from '../scene/editor/writer';
+
+  for (const editor of document.querySelectorAll<HTMLElement>('[data-source-editor]')) {
+    mountSourceEditor(editor);
+  }
+</script>
+
+<style is:global>
+  .editor-study {
+    --editor-rule: #86a6c447;
+    --editor-gutter: clamp(2.3rem, 3.5vw, 3.3rem);
+    color: #c1d2e4;
+  }
+  .editor-study .editor-frame {
+    background: linear-gradient(140deg, #152132f7, #101824f5 60%, #0e1722f7);
+    border: 1px solid #819bb680;
+    border-block-start-color: #a6bbd1a0;
+    box-shadow: 0.4rem 1.1rem 2.8rem #02070da8;
+  }
+  .editor-study .editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.5rem;
+    padding-inline-start: 0.9rem;
+    border-block-end: 1px solid var(--editor-rule);
+    background: #182638;
+  }
+  .editor-study .editor-filename {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #dce6f2;
+    font-size: 0.73rem;
+  }
+  .editor-study [data-editor-pause] {
+    align-self: stretch;
+    min-inline-size: 4.25rem;
+    border: 0;
+    border-inline-start: 1px solid var(--editor-rule);
+    background: none;
+    color: #bccde1;
+    font: 0.69rem / 1.4 var(--mono);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .editor-study [data-editor-pause]:hover { color: #fff; background: #c1d2e419; }
+  .editor-study :is([data-editor-pause], .editor-transcript):focus-visible { outline-offset: -3px; }
+  [data-cinematic='on'] .editor-study:not([data-editor-revealed]) [data-editor-pause] { visibility: hidden; }
+
+  .editor-study .editor-window {
+    position: relative;
+    block-size: clamp(13.5rem, 35svh, 23rem);
+    font: clamp(0.69rem, 0.85vw, 0.82rem) / 1.6 var(--mono);
+  }
+  .editor-study :is(.editor-live, .editor-transcript) {
+    block-size: 100%;
+    margin: 0;
+    font: inherit;
+    overflow-anchor: none;
+    background: linear-gradient(to right,
+      #8aaaca0a 0 calc(var(--editor-gutter) - 1px),
+      var(--editor-rule) calc(var(--editor-gutter) - 1px) var(--editor-gutter),
+      transparent var(--editor-gutter));
+  }
+  .editor-study .editor-live { overflow: hidden; }
+  .editor-study .editor-transcript {
+    padding-block: 0.7rem;
+    overflow: auto;
+    white-space: normal;
+    pointer-events: auto;
+  }
+  .editor-study .editor-transcript code { display: block; font: inherit; }
+  .editor-study[data-editor-enhanced] .editor-transcript {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .editor-study .editor-content { padding-block: 0.7rem 1.6rem; }
+  .editor-study .editor-line {
+    display: grid;
+    grid-template-columns: var(--editor-gutter) minmax(0, 1fr);
+    min-block-size: 1.6em;
+  }
+  .editor-study .editor-number {
+    padding-inline-end: 0.6rem;
+    color: #8299b4;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    user-select: none;
+  }
+  .editor-study .editor-source {
+    padding-inline: 0.66rem 0.75rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .editor-study .editor-indent {
+    background: repeating-linear-gradient(90deg, #8daeca32 0 1px, transparent 1px 2ch);
+    user-select: none;
+  }
+  .editor-study .editor-keyword { color: #a6b9e5; }
+  .editor-study .editor-function { color: #dce6f2; }
+  .editor-study .editor-type { color: #85adbd; }
+  .editor-study .editor-constant { color: #b4c9a9; }
+  .editor-study .editor-comment { color: #8ca2ba; }
+  .editor-study .editor-file-break {
+    display: block;
+    margin: 0.65rem 0 0.48rem var(--editor-gutter);
+    padding: 0.38rem 0.68rem;
+    border-block: 1px solid var(--editor-rule);
+    background: #7896bb13;
+    color: #a6b9e5;
+  }
+  .editor-study .editor-caret {
+    display: inline-block;
+    vertical-align: -0.13em;
+    inline-size: 0.47em;
+    block-size: 1.06em;
+    margin-inline-end: -0.47em;
+    background: #a6b9e5;
+    opacity: 0.38;
+  }
+  .editor-study[data-editor-playing] .editor-caret { opacity: 0.72; }
+  .editor-study .editor-completion { color: #829ab6; }
+  .editor-study figcaption {
+    margin-top: 0.42rem;
+    color: #becfdf;
+    font-size: 0.66rem;
+  }
+</style>

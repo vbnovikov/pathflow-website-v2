@@ -2,7 +2,7 @@
 
 export const chapterNames = ['Introduction', 'Design', 'Computation', 'Flow', 'Orbit', 'Resolution'] as const;
 export const copyNames = ['intro', 'design', 'systems', 'flow', 'orbit', 'resolve'] as const;
-export const studyNames = ['project', 'relief', 'intake', 'monitor'] as const;
+export const studyNames = ['project', 'editor', 'intake'] as const;
 
 export type PlanePose = {
   x: number; y: number; width: number; height: number;
@@ -56,8 +56,8 @@ const copy = (opacity: number, x = 0, y = 0): CopyPose => ({ opacity, x, y });
 const field = (light: number, analysis: number, mist: number, grid: number, draft = 0, current = 0, route = 0, map = 0): FieldPose =>
   ({ light, analysis, mist, grid, draft, current, route, map });
 const study = (x: number, y: number, width: number, opacity = 0): StudyPose => ({ x, y, width, opacity });
-const studies = (project = study(18, 46, 35), relief = study(64, 62, 29), intake = study(42, 73, 48)): Composition['studies'] =>
-  ({ project, relief, intake, monitor: study(52, 42, 44) });
+const studies = (project = study(18, 46, 35), editor = study(55, 40, 39), intake = study(42, 73, 48)): Composition['studies'] =>
+  ({ project, editor, intake });
 
 function holdComposition(frame: Composition, until: number): Composition[] {
   return [frame, { ...frame, id: `${frame.id}-hold`, label: `${frame.label} (hold)`, at: until }];
@@ -94,8 +94,8 @@ const opening: Composition = {
   studies: studies(),
 };
 
-const transactionMonitor: Composition = {
-  id: 'monitor', label: 'Transaction monitor', chapter: 'Computation', at: 0.368,
+const sourceEditor: Composition = {
+  id: 'editor', label: 'Engineering code session', chapter: 'Computation', at: 0.368,
   camera: camera(0.045, 0.055, 8.12, 38.5, 0.01),
   field: field(0.8, 0.58, 0.12, 0.5, 0.24, 0, 0.2),
   planes: layout({
@@ -110,7 +110,7 @@ const transactionMonitor: Composition = {
     topography: [38, 51, 41, 34, 0.5, 0, 0.61],
   }),
   copy: text('systems', 6, 30),
-  studies: { ...studies(), relief: study(60, 63, 34, 0.61), monitor: study(47, 27, 47, 1) },
+  studies: { ...studies(), editor: study(47, 27, 47, 1) },
 };
 
 export const defaultSequence: SequenceSettings = {
@@ -173,9 +173,9 @@ export const defaultSequence: SequenceSettings = {
         topography: [39, 57, 39, 32, 0.49, 0, 0.61],
       }),
       copy: text('systems', 6, 30),
-      studies: studies(study(36, 52, 27), study(61, 58, 28, 1)),
+      studies: studies(study(36, 52, 27), study(55.5, 34, 40, 0.36)),
     },
-    ...holdComposition(transactionMonitor, 0.53),
+    ...holdComposition(sourceEditor, 0.53),
     ...holdComposition({
       id: 'swell', label: 'Currents and operational handoffs', chapter: 'Flow', at: 0.59,
       camera: camera(-0.06, -0.03, 8.18, 38, 0.008, -0.012),
