@@ -1,0 +1,153 @@
+---
+import { acquisitionEvents, visibleEventCount } from '../scene/acquisition-events';
+---
+
+<figure class="study acquisition-study" data-study="acquisitions" aria-label="Illustrative Pathflow Acquisitions notifications">
+  <ol class="acquisition-notifications" data-notification-list role="list" aria-label="Example events">
+    {acquisitionEvents.slice(0, visibleEventCount).map(({ title, detail, time, icon, outcome }, index) => (
+      <li class="acquisition-notification" data-slot={index} data-outcome={outcome ? '' : undefined}>
+        <div class="notification-surface">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={icon} />
+          </svg>
+          <div class="notification-copy">
+            <strong>{title}</strong>
+            <time datetime={time}>{time}</time>
+            <span>{detail}</span>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <figcaption>
+    <span>Illustrative activity</span>
+    <button type="button" data-notification-toggle aria-label="Pause notifications" hidden>Pause</button>
+  </figcaption>
+</figure>
+
+<script>
+  import { mountAcquisitionFeed } from '../scene/acquisition-feed';
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const feed of document.querySelectorAll<HTMLElement>('[data-study="acquisitions"]')) {
+    mountAcquisitionFeed(feed, reduced);
+  }
+</script>
+
+<style>
+  .acquisition-notifications {
+    --indent: 0.875rem;
+    --card-height: clamp(4.2rem, min(5.2vw, 11svh), 5.05rem);
+    --card-step: calc(var(--card-height) + 0.68rem);
+    position: relative;
+    height: calc(2 * var(--card-step) + var(--card-height));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .acquisition-notification {
+    --slot: 0;
+    --slot-x: 0px;
+    --from-x: var(--indent);
+    --from-y: var(--card-step);
+    --depth: 1.24;
+    --accent: #a6bad2;
+    position: absolute;
+    inset: 0 var(--indent) auto 0;
+    opacity: var(--slot-opacity, 1);
+    translate: var(--slot-x) calc(var(--slot) * var(--card-step));
+  }
+  .acquisition-notification[data-slot='1'] {
+    --slot: 1;
+    --slot-x: var(--indent);
+    --from-x: calc(var(--indent) / 2);
+    --from-y: calc(2 * var(--card-step));
+    --depth: 0.92;
+  }
+  .acquisition-notification[data-slot='2'] {
+    --slot: 2;
+    --slot-x: calc(var(--indent) / 2);
+    --from-x: var(--slot-x);
+    --from-y: calc(2 * var(--card-step) + 0.9rem);
+    --from-opacity: 0;
+    --depth: 0.66;
+  }
+  .acquisition-notification[data-slot='exit'] {
+    --slot: -1;
+    --from-x: 0px;
+    --from-y: 0px;
+    --slot-opacity: 0;
+  }
+  .acquisition-notification[data-outcome] { --accent: #afc8ae; }
+  .acquisition-notification[data-moving] {
+    animation: shift-notification 820ms cubic-bezier(0.22, 0.61, 0.36, 1) both paused;
+  }
+  .acquisition-study[data-notifications-playing] [data-moving] { animation-play-state: running; }
+  @keyframes shift-notification {
+    from { translate: var(--from-x) var(--from-y); opacity: var(--from-opacity, 1); }
+    to { translate: var(--slot-x) calc(var(--slot) * var(--card-step)); opacity: var(--slot-opacity, 1); }
+  }
+  .notification-surface {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.58rem, 1.12vw, 1rem);
+    height: var(--card-height);
+    padding: 0.5rem clamp(0.65rem, 1.18vw, 1.15rem);
+    border: 1px solid #8da6c26b;
+    border-inline-start-color: color-mix(in srgb, var(--accent) 68%, transparent);
+    border-radius: 2px;
+    background: linear-gradient(115deg, #19283aeb, #0e1927ef 67%, #142233e8);
+    box-shadow: 0 0.35rem 0.85rem #04081040;
+    translate: calc(var(--notification-x, 0px) * var(--depth)) calc(var(--notification-y, 0px) * var(--depth));
+    transition: translate 260ms ease-out;
+  }
+  .notification-surface svg {
+    width: clamp(1rem, 1.6vw, 1.4rem);
+    height: auto;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .notification-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.15rem 0.45rem;
+    font: 400 clamp(0.69rem, 1vw, 0.88rem) / 1.28 'Manrope Variable', sans-serif;
+    color: #bdcde0;
+  }
+  .notification-copy strong {
+    color: #eef3fb;
+    font-size: clamp(0.82rem, 1.22vw, 1.08rem);
+    font-weight: 650;
+  }
+  .notification-copy time {
+    color: #aebfd0;
+    font: 0.65rem / 1 var(--mono);
+  }
+  .notification-copy span { grid-column: 1 / -1; }
+  .acquisition-study figcaption {
+    min-height: 1.95rem;
+    padding-top: 0.55rem;
+    padding-right: 0.875rem;
+    color: #b7c7d8;
+    font-size: 0.67rem;
+  }
+  .acquisition-study button {
+    pointer-events: auto;
+    font: inherit;
+    color: inherit;
+    border: 0;
+    padding: 0.2rem 0.35rem;
+    background: #101b2b;
+    cursor: pointer;
+  }
+  .acquisition-study button:hover { color: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    .acquisition-notification[data-moving] { animation: none; }
+    .notification-surface { translate: none; transition: none; }
+  }
+</style>

@@ -128,6 +128,14 @@ export function mountDirector(root: HTMLElement, manual = false) {
     element.style.setProperty('--study-opacity', pose.opacity.toFixed(3));
     element.style.visibility = pose.opacity < 0.004 ? 'hidden' : '';
     if (element.hasAttribute('data-source-editor')) element.toggleAttribute('data-editor-revealed', pose.opacity >= 0.55);
+    if (element.dataset.study === 'acquisitions') {
+      const revealed = pose.opacity >= 0.55;
+      element.toggleAttribute('data-acquisition-revealed', revealed);
+      if (revealed) {
+        element.style.setProperty('--notification-x', `${(frame.pointer.x * settings.pointer * 3.5).toFixed(2)}px`);
+        element.style.setProperty('--notification-y', `${(-frame.pointer.y * settings.pointer * 2.4).toFixed(2)}px`);
+      }
+    }
   }
 
   function toggleLinks(element: HTMLElement | null, visible: boolean) {
@@ -305,6 +313,7 @@ export function mountDirector(root: HTMLElement, manual = false) {
         element?.removeAttribute('style');
         element?.removeAttribute('inert');
         element?.removeAttribute('data-editor-revealed');
+        element?.removeAttribute('data-acquisition-revealed');
         element?.querySelector('[data-copy-actions]')?.removeAttribute('inert');
       }
     },

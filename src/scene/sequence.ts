@@ -2,7 +2,7 @@
 
 export const chapterNames = ['Introduction', 'Design', 'Computation', 'Flow', 'Orbit', 'Resolution'] as const;
 export const copyNames = ['intro', 'design', 'systems', 'flow', 'orbit', 'resolve'] as const;
-export const studyNames = ['project', 'editor', 'intake'] as const;
+export const studyNames = ['acquisitions', 'editor', 'intake'] as const;
 
 export type PlanePose = {
   x: number; y: number; width: number; height: number;
@@ -56,8 +56,8 @@ const copy = (opacity: number, x = 0, y = 0): CopyPose => ({ opacity, x, y });
 const field = (light: number, analysis: number, mist: number, grid: number, draft = 0, current = 0, route = 0, map = 0): FieldPose =>
   ({ light, analysis, mist, grid, draft, current, route, map });
 const study = (x: number, y: number, width: number, opacity = 0): StudyPose => ({ x, y, width, opacity });
-const studies = (project = study(18, 46, 35), editor = study(55, 40, 39), intake = study(42, 73, 48)): Composition['studies'] =>
-  ({ project, editor, intake });
+const studies = (acquisitions = study(18, 46, 35), editor = study(55, 40, 39), intake = study(42, 73, 48)): Composition['studies'] =>
+  ({ acquisitions, editor, intake });
 
 function holdComposition(frame: Composition, until: number): Composition[] {
   return [frame, { ...frame, id: `${frame.id}-hold`, label: `${frame.label} (hold)`, at: until }];
@@ -141,7 +141,7 @@ export const defaultSequence: SequenceSettings = {
       studies: studies(study(26, 49, 29)),
     },
     ...holdComposition({
-      id: 'design', label: 'Architectural spread', chapter: 'Design', at: 0.175,
+      id: 'design', label: 'Acquisition notifications', chapter: 'Design', at: 0.175,
       camera: camera(0.14, 0.06, 7.95, 38, -0.013, 0.006),
       field: field(0.13, 0.04, 0.1, 0.2, 0.92, 0, 0.09),
       planes: layout({
@@ -155,7 +155,7 @@ export const defaultSequence: SequenceSettings = {
         topography: [59, 71, 21, 14, 0.22],
       }),
       copy: text('design', 61, 36),
-      studies: studies(study(19, 41, 35, 1)),
+      studies: studies(study(19, 35, 35, 1)),
     }, 0.255),
     {
       id: 'relief', label: 'Photograph and tonal contours', chapter: 'Computation', at: 0.314,

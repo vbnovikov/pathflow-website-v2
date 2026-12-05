@@ -2,6 +2,7 @@
 import { alpineSources, expandedSources, photographicAssets, photoPlanes } from '../scene/assets';
 import products from '../content/products.json';
 import { caseStudy } from '../content/homepage';
+import AcquisitionFeed from './AcquisitionFeed.astro';
 import PathflowMark from './PathflowMark.astro';
 import PhotoAnnotation from './PhotoAnnotation.astro';
 import PrecisionCTA from './PrecisionCTA.astro';
@@ -95,10 +96,7 @@ const productLink = (product: typeof openingProducts[number]) => product.directL
         <img src={photographicAssets.architecture} alt="" loading="lazy" width="440" height="293" />
         <PhotoAnnotation photo="architecture" />
       </div>
-      <figure class="study project-study" data-study="project">
-        <img src={caseStudy.image} alt="Farm Financing Ontario homepage" width="1080" height="638" loading="lazy" decoding="async" />
-        <figcaption><span>{caseStudy.name}</span><span>Website · Selected work</span></figcaption>
-      </figure>
+      <AcquisitionFeed />
     </section>
 
     <section class="cinema-chapter cinema-systems" aria-labelledby="systems-title">

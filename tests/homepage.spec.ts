@@ -100,6 +100,10 @@ test('preserves editorial content and controls without JavaScript', async ({ bro
   const acquisitions = design.getByRole('link', { name: 'Explore Pathflow Acquisitions' });
   await expect(acquisitions).toHaveAttribute('href', 'https://getpathflow.com/acquisitions/');
   await expect(acquisitions).toHaveAttribute('target', '_blank');
+  const notifications = design.getByRole('figure', { name: 'Illustrative Pathflow Acquisitions notifications' });
+  await expect(notifications.getByRole('listitem')).toHaveCount(3);
+  await expect(notifications).toContainText('Lead reactivated');
+  await expect(notifications.getByRole('button')).toBeHidden();
   const editor = page.locator('[data-study="editor"]');
   await expect(editor.locator('[data-editor-transcript]')).toContainText('return { updates, conflicts, unchanged };');
   await expect(editor).toHaveAccessibleName('Illustrative TypeScript editor');
@@ -192,8 +196,13 @@ test('the cinematic stage reverses its shared photographic transform', async ({ 
   await expect(scene).toHaveAttribute('data-chapter', 'Design');
   await expect(designActions).not.toHaveAttribute('inert');
   await expect(designActions).toBeInViewport({ ratio: 1 });
-  await expect(scene.locator('[data-study="project"]')).toHaveCSS('opacity', '1');
+  const notifications = scene.locator('[data-study="acquisitions"]');
+  await expect(notifications).toHaveCSS('opacity', '1');
+  await expect(notifications).toBeInViewport({ ratio: 1 });
+  await expect(notifications).toHaveAttribute('data-notifications-playing', '');
+  await expect(notifications.getByText('Appointment booked')).toBeVisible();
   await scrub(frameAt('relief'));
+  await expect(notifications).not.toHaveAttribute('data-notifications-playing', '');
   await expect(scene).toHaveAttribute('data-chapter', 'Computation');
   await expect(designActions).toHaveAttribute('inert', '');
   await expect(scene.locator('[data-scene]')).toHaveAttribute('data-relief', '');
@@ -234,6 +243,8 @@ test('the cinematic stage reverses its shared photographic transform', async ({ 
   await scrub(frameAt('design'));
   expect(await mountain.evaluate(node => node.style.transform)).toBe(recomposed);
   expect(await mountain.locator('img').evaluate(node => (node as HTMLImageElement).currentSrc)).toBe(image);
+  await expect(notifications).toHaveAttribute('data-notifications-playing', '');
+  await expect(notifications.getByText('Appointment booked')).toBeVisible();
   await scene.getByRole('link', { name: 'Skip introduction' }).click();
   await expect(page).toHaveURL(/#work$/);
   await expect.poll(() => page.locator('#work').evaluate(startsBelowNavigation)).toBe(true);
@@ -254,6 +265,10 @@ test('reduced motion uses the composed editorial sections in reading order', asy
   await expect(page.locator('[data-editor-transcript]')).toContainText('export function reconcileRecords');
   await expect(page.locator('[data-editor-live]')).toBeHidden();
   await expect(page.locator('[data-editor-pause]')).toBeHidden();
+  const notifications = page.locator('[data-study="acquisitions"]');
+  await expect(notifications.getByRole('listitem')).toHaveCount(3);
+  await expect(notifications).not.toHaveAttribute('data-notifications-playing', '');
+  await expect(notifications.getByRole('button')).toBeHidden();
 });
 
 test('a mouse-wheel step eases the artwork while the browser scrolls normally', async ({ page }, testInfo) => {
