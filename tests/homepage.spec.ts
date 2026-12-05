@@ -94,8 +94,10 @@ test('preserves editorial content and controls without JavaScript', async ({ bro
   for (const chapter of ['design-title', 'flow-title', 'systems-title', 'orbit-title', 'resolution-title']) {
     await expect(page.locator(`#${chapter}`)).toBeVisible();
   }
-  await expect(page.locator('#design-title')).toHaveText('Reactivate dormant leads, automate follow-up and book more appointments through intelligent customer acquisition and CRM automation.');
-  const acquisitions = page.locator('.cinema-design').getByRole('link', { name: 'Explore Pathflow Acquisitions' });
+  const design = page.locator('.cinema-design');
+  await expect(design.getByRole('heading', { name: 'More from the leads you already have.' })).toBeVisible();
+  await expect(design.locator('.chapter-copy p')).toHaveText('Reactivate dormant leads, automate follow-up and book more appointments through intelligent customer acquisition and CRM automation.');
+  const acquisitions = design.getByRole('link', { name: 'Explore Pathflow Acquisitions' });
   await expect(acquisitions).toHaveAttribute('href', 'https://getpathflow.com/acquisitions/');
   await expect(acquisitions).toHaveAttribute('target', '_blank');
   const editor = page.locator('[data-study="editor"]');

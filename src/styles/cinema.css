@@ -23,15 +23,7 @@
 .chapter-copy p { max-width: 36ch; margin-bottom: 0; color: #d2ddea; font-size: clamp(1rem, 1.4vw, 1.22rem); }
 .chapter-actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1.5rem; margin-top: 1.75rem; }
 .cinema-design h2 em { display: block; }
-.acquisitions-summary {
-  display: block;
-  max-width: 36ch;
-  margin-top: 1rem;
-  color: #d2ddea;
-  font: 400 clamp(1rem, 1.4vw, 1.22rem) / 1.55 'Manrope Variable', sans-serif;
-  letter-spacing: normal;
-  text-wrap: pretty;
-}
+.cinema-design .chapter-copy p { max-width: 42ch; text-wrap: pretty; }
 .cinema-resolution { display: block; background: #0b1422; }
 
 .chapter-visual {
@@ -149,6 +141,7 @@
   font-size: clamp(2.65rem, 5.9vw, 6.3rem);
   text-wrap: initial;
 }
+.cinema[data-cinematic='on'] .cinema-design h2 { font-size: min(4.95vw, 9svh, 6.1rem); }
 .cinema[data-cinematic='on'] .cinema-systems .chapter-copy { width: 40%; }
 .cinema[data-cinematic='on'] .cinema-systems h2 { font-size: clamp(2.7rem, 5.1vw, 5.35rem); }
 .cinema[data-cinematic='on'] .cinema-flow .chapter-copy { width: 30%; }
