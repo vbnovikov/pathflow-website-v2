@@ -59,8 +59,26 @@ const study = (x: number, y: number, width: number, opacity = 0): StudyPose => (
 const studies = (acquisitions = study(18, 46, 35), editor = study(55, 40, 39), intake = study(42, 73, 48)): Composition['studies'] =>
   ({ acquisitions, editor, intake });
 
-function holdComposition(frame: Composition, until: number): Composition[] {
-  return [frame, { ...frame, id: `${frame.id}-hold`, label: `${frame.label} (hold)`, at: until }];
+function lingerComposition(frame: Composition, until: number, direction = 1): Composition[] {
+  const planes = { ...frame.planes };
+  for (const { name } of photoPlanes) {
+    const pose = frame.planes[name];
+    const shift = pose.depth * direction;
+    planes[name] = {
+      ...pose,
+      x: pose.x + shift * 0.88,
+      y: pose.y - pose.depth * 0.72,
+      scale: pose.scale * (1 + pose.depth * 0.012),
+    };
+  }
+  return [frame, {
+    ...frame,
+    id: `${frame.id}-hold`,
+    label: `${frame.label} (drift)`,
+    at: until,
+    planes,
+    camera: { ...frame.camera, x: frame.camera.x + direction * 0.02, y: frame.camera.y + 0.014 },
+  }];
 }
 
 function text(active: typeof copyNames[number], x?: number, y?: number): Composition['copy'] {
@@ -95,7 +113,7 @@ const opening: Composition = {
 };
 
 const sourceEditor: Composition = {
-  id: 'editor', label: 'Engineering code session', chapter: 'Computation', at: 0.368,
+  id: 'editor', label: 'Engineering code session', chapter: 'Computation', at: 0.395,
   camera: camera(0.045, 0.055, 8.12, 38.5, 0.01),
   field: field(0.8, 0.58, 0.12, 0.5, 0.24, 0, 0.2),
   planes: layout({
@@ -114,17 +132,17 @@ const sourceEditor: Composition = {
 };
 
 export const defaultSequence: SequenceSettings = {
-  travel: 278,
-  scrub: 0.84,
+  travel: 370,
+  scrub: 1.12,
   pointer: 0.68,
   pointerRadius: 0.24,
   density: 21,
   warp: 0.17,
   speed: 0.65,
   frames: [
-    ...holdComposition(opening, 0.08),
+    ...lingerComposition(opening, 0.059),
     {
-      id: 'separation', label: 'Separate the fragments', chapter: 'Introduction', at: 0.116,
+      id: 'separation', label: 'Separate the fragments', chapter: 'Introduction', at: 0.111,
       camera: camera(0.05, -0.04, 7.9, 38, -0.009),
       field: field(0.19, 0.04, 0.06, 0.16, 0.25),
       planes: layout({
@@ -140,8 +158,8 @@ export const defaultSequence: SequenceSettings = {
       copy: { ...text('intro', -14, -12), intro: copy(0.7, -14, -12) },
       studies: studies(study(26, 49, 29)),
     },
-    ...holdComposition({
-      id: 'design', label: 'Acquisition notifications', chapter: 'Design', at: 0.175,
+    ...lingerComposition({
+      id: 'design', label: 'Acquisition notifications', chapter: 'Design', at: 0.187,
       camera: camera(0.14, 0.06, 7.95, 38, -0.013, 0.006),
       field: field(0.13, 0.04, 0.1, 0.2, 0.92, 0, 0.09),
       planes: layout({
@@ -156,9 +174,9 @@ export const defaultSequence: SequenceSettings = {
       }),
       copy: text('design', 61, 36),
       studies: studies(study(19, 35, 35, 1)),
-    }, 0.255),
+    }, 0.264, -1),
     {
-      id: 'relief', label: 'Photograph and tonal contours', chapter: 'Computation', at: 0.314,
+      id: 'relief', label: 'Photograph and tonal contours', chapter: 'Computation', at: 0.337,
       camera: camera(0.05, 0.08, 8.1, 39, 0.01),
       field: field(1.05, 1, 0.12, 0.45, 0.1, 0, 0.17),
       planes: layout({
@@ -175,9 +193,9 @@ export const defaultSequence: SequenceSettings = {
       copy: text('systems', 6, 30),
       studies: studies(study(36, 52, 27), study(55.5, 34, 40, 0.36)),
     },
-    ...holdComposition(sourceEditor, 0.53),
-    ...holdComposition({
-      id: 'swell', label: 'Currents and operational handoffs', chapter: 'Flow', at: 0.59,
+    ...lingerComposition(sourceEditor, 0.509, -1),
+    ...lingerComposition({
+      id: 'swell', label: 'Currents and operational handoffs', chapter: 'Flow', at: 0.592,
       camera: camera(-0.06, -0.03, 8.18, 38, 0.008, -0.012),
       field: field(0.13, 0.1, 0.09, 0.24, 0.07, 0.93, 0.88),
       planes: layout({
@@ -193,9 +211,9 @@ export const defaultSequence: SequenceSettings = {
       }),
       copy: text('flow', 6, 27),
       studies: studies(study(55, 36, 26), study(74, 54, 20), study(29, 68, 60, 1)),
-    }, 0.67),
+    }, 0.648),
     {
-      id: 'reframe', label: 'Fold the wave beneath the orbital plate', chapter: 'Orbit', at: 0.703,
+      id: 'reframe', label: 'Fold the wave beneath the orbital plate', chapter: 'Orbit', at: 0.701,
       camera: camera(-0.09, 0.025, 8.2, 38.5),
       field: field(0.12, 0.08, 0.12, 0.31, 0.03, 0.4, 0.35, 0.48),
       planes: layout({
@@ -212,8 +230,8 @@ export const defaultSequence: SequenceSettings = {
       copy: { ...text('orbit', 57, 34), orbit: copy(0, 57, 34) },
       studies: studies(study(56, 36, 25), study(71, 55, 24), study(34, 72, 51)),
     },
-    ...holdComposition({
-      id: 'orbit', label: 'Spatial relationships', chapter: 'Orbit', at: 0.735,
+    ...lingerComposition({
+      id: 'orbit', label: 'Spatial relationships', chapter: 'Orbit', at: 0.751,
       camera: camera(-0.1, 0.07, 8.27, 39, -0.009),
       field: field(0.15, 0.07, 0.14, 0.45, 0, 0.16, 0.23, 0.85),
       planes: layout({
@@ -229,9 +247,9 @@ export const defaultSequence: SequenceSettings = {
       }),
       copy: text('orbit', 57, 36),
       studies: studies(study(61, 38, 25), study(64, 58, 26), study(37, 72, 46)),
-    }, 0.815),
-    ...holdComposition({
-      id: 'handoff', label: 'Editorial handoff', chapter: 'Resolution', at: 0.86,
+    }, 0.797),
+    ...lingerComposition({
+      id: 'handoff', label: 'Editorial handoff', chapter: 'Resolution', at: 0.873,
       camera: camera(),
       field: field(0.09, 0.11, 0.35, 0.23, 0, 0.06, 0.09, 0.37),
       planes: layout({
@@ -247,7 +265,7 @@ export const defaultSequence: SequenceSettings = {
       }),
       copy: text('resolve', 6, 32),
       studies: studies(),
-    }, 0.94),
+    }, 0.925, -1),
     { ...opening, id: 'return', label: 'Return to the opening collage', at: 0.99 },
   ],
 };

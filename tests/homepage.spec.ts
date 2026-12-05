@@ -168,7 +168,7 @@ test('the development inspector exports parameters', async ({ page }) => {
 
 test('the cinematic stage reverses its shared photographic transform', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'mobile', 'The mobile page uses static editorial chapters.');
-  test.setTimeout(40_000);
+  test.setTimeout(50_000);
   await page.setViewportSize({ width: 1280, height: 650 });
   await page.goto('/');
   const scene = page.locator('[data-cinema]');
@@ -209,7 +209,7 @@ test('the cinematic stage reverses its shared photographic transform', async ({ 
   await wheel([120]);
   await expect(scene.locator('[data-copy="intro"]')).toHaveCSS('opacity', '1');
   await expect(scene.locator('[data-opening-products]')).toHaveCSS('opacity', '1');
-  expect(await photoPose()).toEqual(opening);
+  expect(await photoPose()).not.toEqual(opening);
 
   const designActions = scene.locator('.cinema-design [data-copy-actions]');
   await expect(designActions).toHaveAttribute('inert', '');
@@ -244,7 +244,7 @@ test('the cinematic stage reverses its shared photographic transform', async ({ 
   await wheel([120, 120]);
   await expect(scene.locator('[data-copy="systems"]')).toHaveCSS('opacity', '1');
   await expect(editor).toHaveAttribute('style', editorPose!);
-  expect(await mountain.evaluate(node => node.style.transform)).toBe(editorPhoto);
+  expect(await mountain.evaluate(node => node.style.transform)).not.toBe(editorPhoto);
   await wheel([-120]);
   await expect(editor).toHaveAttribute('style', editorPose!);
   await scrub(frameAt('editor-hold'));

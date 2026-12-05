@@ -31,7 +31,8 @@ const heading = `${id}-title`;
 
 <script>
   const pixelsPerSecond = 41;
-  const automatic = matchMedia('(min-width: 800px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const automatic = matchMedia('(prefers-reduced-motion: no-preference)');
+  const wrap = (time: number, duration: number) => ((time % duration) + duration) % duration;
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-client-reel]')) {
     const viewport = root.querySelector<HTMLElement>('[data-reel-window]')!;
@@ -44,10 +45,11 @@ const heading = `${id}-title`;
     let distance = 0;
     let duration = 0;
     let visible = false;
+    let touch: { id: number; x: number; y: number; time?: number } | undefined;
 
     function syncPlayback() {
       if (!movement) return;
-      if (!visible || document.hidden) movement.pause();
+      if (!visible || document.hidden || touch?.time !== undefined) movement.pause();
       else if (movement.playState !== 'running') movement.play();
     }
 
@@ -65,9 +67,10 @@ const heading = `${id}-title`;
     }
 
     function configure() {
-      if (!automatic.matches) {
+      if (!automatic.matches || typeof track.animate !== 'function') {
         movement?.cancel();
         movement = undefined;
+        touch = undefined;
         clearCopies();
         delete root.dataset.reelAnimated;
         viewport.tabIndex = 0;
@@ -87,8 +90,9 @@ const heading = `${id}-title`;
       }
       if (movement && Math.abs(distance - nextDistance) < 0.01) return;
 
-      const phase = movement ? (Number(movement.currentTime) % duration) / duration : 0;
+      const phase = movement ? wrap(Number(movement.currentTime), duration) / duration : 0;
       movement?.cancel();
+      touch = undefined;
       distance = nextDistance;
       duration = distance * 1000 / pixelsPerSecond;
       movement = track.animate([
@@ -97,6 +101,29 @@ const heading = `${id}-title`;
       ], { duration, iterations: Infinity, easing: 'linear' });
       movement.pause();
       movement.currentTime = phase * duration;
+      syncPlayback();
+    }
+
+    function startTouch(event: PointerEvent) {
+      if (movement && event.pointerType === 'touch' && event.isPrimary) {
+        touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      }
+    }
+
+    function moveTouch(event: PointerEvent) {
+      if (!movement || !touch || event.pointerId !== touch.id) return;
+      const dx = touch.x - event.clientX;
+      if (touch.time === undefined) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(touch.y - event.clientY)) return;
+        touch.time = Number(movement.currentTime);
+        syncPlayback();
+      }
+      movement.currentTime = wrap(touch.time + dx * 1000 / pixelsPerSecond, duration);
+    }
+
+    function endTouch(event: PointerEvent) {
+      if (event.pointerId !== touch?.id) return;
+      touch = undefined;
       syncPlayback();
     }
 
@@ -109,6 +136,10 @@ const heading = `${id}-title`;
     dimensions.observe(viewport);
     dimensions.observe(roster);
 
+    viewport.addEventListener('pointerdown', startTouch, { signal });
+    viewport.addEventListener('pointermove', moveTouch, { signal });
+    viewport.addEventListener('pointerup', endTouch, { signal });
+    viewport.addEventListener('pointercancel', endTouch, { signal });
     automatic.addEventListener('change', configure, { signal });
     document.addEventListener('visibilitychange', syncPlayback, { signal });
     window.addEventListener('pagehide', event => {
@@ -157,8 +188,9 @@ const heading = `${id}-title`;
     opacity: 0.74;
   }
   [data-reel-animated] .reel-window {
-    --edge: clamp(3rem, 7vw, 8rem);
+    --edge: clamp(1.5rem, 7vw, 8rem);
     overflow: clip;
+    touch-action: pan-y pinch-zoom;
     mask-image: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
   }
   [data-reel-animated] .reel-roster { padding-inline-end: var(--reel-gap); }

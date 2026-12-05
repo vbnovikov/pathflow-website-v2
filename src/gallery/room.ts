@@ -2,11 +2,13 @@ import * as THREE from 'three';
 import { createRenderer, fitDrawingBuffer } from '../scene/renderer';
 import type { Exhibit } from './catalog';
 import type { GallerySettings } from './settings';
-import { createFloor } from './floor';
+import { createContactShadowMaterial, createFloor, createReflectionMaterial } from './floor';
 
 const turn = Math.PI * 2;
 type Cover = Pick<Exhibit, 'name' | 'purpose' | 'cover' | 'ink'>;
 const steel = new THREE.Color('#526a83');
+const reflectionSteel = new THREE.Color('#8197b0');
+const reflectedHeight = 0.53;
 const coverWidth = 480;
 const coverHeight = 720;
 const printScale = 2;
@@ -54,6 +56,19 @@ function makeCover(image: HTMLImageElement, exhibit: Cover) {
   return texture;
 }
 
+function makeReflectionArtwork(image: HTMLImageElement) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 192;
+  const context = canvas.getContext('2d');
+  if (!context) return null;
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
 export function createRoom(canvas: HTMLCanvasElement, exhibits: Cover[], setLight: (color: string) => void) {
   const renderer = createRenderer(canvas, true);
   const scene = new THREE.Scene();
@@ -63,10 +78,10 @@ export function createRoom(canvas: HTMLCanvasElement, exhibits: Cover[], setLigh
   const pointer = new THREE.Vector2();
   const faceGeometry = new THREE.PlaneGeometry(1, 1);
   const slabGeometry = new THREE.BoxGeometry(1, 1, 0.04);
+  const shadowMaterial = createContactShadowMaterial();
   const { floor, uniforms } = createFloor();
-  floor.position.y = -0.012;
   scene.add(floor);
-  const floorTint = uniforms.tint!.value as THREE.Color;
+  const floorTint = uniforms.tint.value;
   const swatch = document.createElement('canvas');
   swatch.width = 16;
   swatch.height = 24;
@@ -86,9 +101,20 @@ export function createRoom(canvas: HTMLCanvasElement, exhibits: Cover[], setLigh
     const light = new THREE.Color(exhibit.ink).lerp(steel, 0.76);
     const face = new THREE.Mesh(faceGeometry, new THREE.MeshBasicMaterial({ color: exhibit.ink }));
     const slab = new THREE.Mesh(slabGeometry, new THREE.MeshBasicMaterial({ color: '#303840' }));
+    const reflected = createReflectionMaterial();
+    const reflection = new THREE.Mesh(faceGeometry, reflected.material);
+    const shadow = new THREE.Mesh(faceGeometry, shadowMaterial);
     face.position.z = 0.022;
     face.userData.index = index;
-    group.add(slab, face);
+    // The mirrored artwork shares the face's pose and starts on its exact bottom edge.
+    reflection.position.set(0, -0.5 - reflectedHeight / 2, face.position.z);
+    reflection.scale.y = reflectedHeight;
+    reflection.visible = false;
+    shadow.position.set(0, -0.5, 0.035);
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.scale.set(1.13, 0.52, 1);
+    shadow.renderOrder = 1;
+    group.add(slab, face, reflection, shadow);
     scene.add(group);
 
     const image = new Image();
@@ -101,10 +127,14 @@ export function createRoom(canvas: HTMLCanvasElement, exhibits: Cover[], setLigh
       texture.anisotropy = anisotropy;
       face.material.map = texture;
       face.material.needsUpdate = true;
+      const artwork = makeReflectionArtwork(image);
+      reflected.uniforms.artwork.value = artwork;
+      reflected.uniforms.tint.value.copy(light).lerp(reflectionSteel, 0.76);
+      reflection.visible = !!artwork;
     }).catch(() => {
       // An unavailable cover leaves the color and its matching semantic exhibit intact.
     });
-    return { group, face, slab, light, ready };
+    return { group, face, slab, reflected, light, ready };
   });
   const faces = panels.map(panel => panel.face);
 
@@ -121,7 +151,6 @@ export function createRoom(canvas: HTMLCanvasElement, exhibits: Cover[], setLigh
     const halfTurn = panels.length / 2;
     const delta = THREE.MathUtils.euclideanModulo(position - previousPosition + halfTurn, panels.length) - halfTurn;
     previousDrift += delta * 0.8;
-    const motion = Math.min(1, Math.abs(delta) * 19);
     previousPosition = position;
     const distance = 7.68 + Math.max(0, 1.76 - camera.aspect) * 1.9;
     const spread = THREE.MathUtils.clamp(0.39 + camera.aspect * 0.35, 0.98, 2.5);
@@ -141,14 +170,10 @@ export function createRoom(canvas: HTMLCanvasElement, exhibits: Cover[], setLigh
       setLight(tint);
       lastTint = tint;
     }
-    uniforms.intensity!.value = settings.reflection;
-    uniforms.distortion!.value = settings.distortion;
-    uniforms.atmosphere!.value = settings.atmosphere;
-    uniforms.drift!.value = previousDrift;
-    uniforms.motion!.value = motion;
+    uniforms.atmosphere.value = settings.atmosphere;
 
     for (let i = 0; i < panels.length; i++) {
-      const { group, face, slab } = panels[i]!;
+      const { group, face, slab, reflected } = panels[i]!;
       const arc = THREE.MathUtils.euclideanModulo((i - position) * step + Math.PI, turn) - Math.PI;
       const arcFraction = arc / Math.PI;
       // Close the spacing on the visible arc while the rear of the ring opens up.
@@ -170,6 +195,9 @@ export function createRoom(canvas: HTMLCanvasElement, exhibits: Cover[], setLigh
       face.visible = group.visible;
       face.material.color.setScalar(0.03 + light * visibility * (0.68 + settings.atmosphere * 0.21));
       slab.material.color.setScalar(0.028 + light * 0.047);
+      reflected.uniforms.strength.value = settings.reflection * visibility * (0.32 + 0.68 * light);
+      reflected.uniforms.distortion.value = settings.distortion;
+      reflected.uniforms.drift.value = previousDrift;
     }
     renderer.render(scene, camera);
   }
@@ -188,15 +216,18 @@ export function createRoom(canvas: HTMLCanvasElement, exhibits: Cover[], setLigh
     },
     dispose() {
       disposed = true;
-      for (const { face, slab } of panels) {
+      for (const { face, slab, reflected } of panels) {
         face.material.map?.dispose();
         face.material.dispose();
         slab.material.dispose();
+        reflected.uniforms.artwork.value?.dispose();
+        reflected.material.dispose();
       }
       faceGeometry.dispose();
       slabGeometry.dispose();
       floor.geometry.dispose();
-      floor.dispose();
+      floor.material.dispose();
+      shadowMaterial.dispose();
       renderer.dispose();
     },
   };

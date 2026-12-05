@@ -4,7 +4,7 @@ export const galleryDefaults = {
   width: 2.28,
   height: 3.42,
   perspective: 36,
-  reflection: 0.54,
+  reflection: 0.32,
   distortion: 0.16,
   damping: 5.5,
   sensitivity: 0.83,

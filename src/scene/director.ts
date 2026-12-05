@@ -18,8 +18,8 @@ function blend<T extends Record<string, number>>(target: T, from: T, to: T, amou
 function blendCopy(out: CopyPose, from: CopyPose, to: CopyPose, t: number) {
   blend(out, from, to, smooth(t));
   if (from.opacity === to.opacity) return;
-  // Give the photographs the middle of the transition before exposing the next heading.
-  const visibilityProgress = to.opacity > from.opacity ? clamp((t - 0.56) / 0.28) : clamp((t - 0.16) / 0.33);
+  // Keep the text legible on its own composition while the photographs move underneath.
+  const visibilityProgress = to.opacity > from.opacity ? clamp((t - 0.45) / 0.51) : clamp((t - 0.05) / 0.54);
   out.opacity = mix(from.opacity, to.opacity, smooth(visibilityProgress));
 }
 
@@ -166,7 +166,7 @@ export function mountDirector(root: HTMLElement, manual = false) {
     for (const { name, element, pose } of studies) {
       blend(pose, from.studies[name], to.studies[name], motion);
       if (from.studies[name].opacity !== to.studies[name].opacity) {
-        const reveal = to.studies[name].opacity > from.studies[name].opacity ? clamp((t - 0.35) / 0.5) : clamp(t / 0.68);
+        const reveal = to.studies[name].opacity > from.studies[name].opacity ? clamp((t - 0.24) / 0.69) : clamp((t - 0.04) / 0.76);
         pose.opacity = mix(from.studies[name].opacity, to.studies[name].opacity, smooth(reveal));
       }
       paintStudy(element, pose);
@@ -262,7 +262,7 @@ export function mountDirector(root: HTMLElement, manual = false) {
     // Ease the visual clock only, including wheel inputs immediately after initialization.
     easeTo = gsap.quickTo(clock, 'progress', {
       duration: settings.scrub,
-      ease: 'power2.out',
+      ease: 'sine.out',
       onUpdate: () => setProgress(clock.progress),
     });
     scroll = ScrollTrigger.create({

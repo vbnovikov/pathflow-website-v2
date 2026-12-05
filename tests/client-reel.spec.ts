@@ -31,8 +31,7 @@ test('the approved logo roster is available without JavaScript', async ({ browse
   }
 });
 
-test('the desktop reel moves at a constant rate and suspends without losing its position', async ({ page }, info) => {
-  test.skip(info.project.name === 'mobile', 'Touch screens use the native scrolling roster.');
+test('the reel loops at a constant rate and suspends without losing its position', async ({ page }) => {
   await page.goto('/#clients');
   const reel = page.locator('[data-client-reel]');
   const track = reel.locator('[data-reel-track]');
@@ -90,8 +89,14 @@ test('touch screens can browse the reel horizontally and continue scrolling the 
   await page.goto('/#clients');
   const reel = page.locator('[data-client-reel]');
   const viewport = reel.locator('[data-reel-window]');
+  const track = reel.locator('[data-reel-track]');
   await expect(viewport).toBeInViewport();
-  await expect(reel.locator('[data-reel-copy]')).toHaveCount(0);
+  await expect(reel).toHaveAttribute('data-reel-animated', '');
+  const readTime = () => track.evaluate(element => {
+    const animation = element.getAnimations()[0]!;
+    return { time: Number(animation.currentTime), duration: Number(animation.effect!.getTiming().duration), playing: animation.playState === 'running' };
+  });
+  const before = await readTime();
   const bounds = (await viewport.boundingBox())!;
   const touch = await context.newCDPSession(page);
   const x = bounds.x + bounds.width * 0.8;
@@ -101,7 +106,10 @@ test('touch screens can browse the reel horizontally and continue scrolling the 
     await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - index * 24, y }] });
   }
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await expect.poll(() => viewport.evaluate(element => element.scrollLeft)).toBeGreaterThan(100);
+  await expect.poll(readTime).toMatchObject({ playing: true });
+  const after = await readTime();
+  const timeAdvanced = (after.time - before.time + after.duration) % after.duration;
+  expect(timeAdvanced * 41 / 1000).toBeGreaterThan(120);
 
   const start = await page.evaluate(() => window.scrollY);
   await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
