@@ -4,8 +4,7 @@ const arrivalIntervals = [2400, 2800, 2550, 3150, 2700, 3000, 2350, 3250] as con
 
 export function mountAcquisitionFeed(root: HTMLElement, reduced: MediaQueryList) {
   const list = root.querySelector<HTMLOListElement>('[data-notification-list]');
-  const control = root.querySelector<HTMLButtonElement>('[data-notification-toggle]');
-  if (!list || !control) return;
+  if (!list) return;
 
   const cards = [...list.querySelectorAll<HTMLLIElement>('[data-slot]')];
   if (cards.length !== visibleEventCount) return;
@@ -21,10 +20,9 @@ export function mountAcquisitionFeed(root: HTMLElement, reduced: MediaQueryList)
   let timer: number | undefined;
   let onscreen = false;
   let suspended = false;
-  let paused = false;
 
   const revealed = () => cinema?.getAttribute('data-cinematic') !== 'on' || root.hasAttribute('data-acquisition-revealed');
-  const canPlay = () => onscreen && revealed() && !document.hidden && !reduced.matches && !suspended && !paused;
+  const canPlay = () => onscreen && revealed() && !document.hidden && !reduced.matches && !suspended;
 
   function advance() {
     const event = acquisitionEvents[nextEvent]!;
@@ -79,7 +77,6 @@ export function mountAcquisitionFeed(root: HTMLElement, reduced: MediaQueryList)
   }
 
   function sync() {
-    control!.hidden = reduced.matches || !revealed();
     if (canPlay()) schedule();
     else stop();
     if (reduced.matches) {
@@ -102,12 +99,6 @@ export function mountAcquisitionFeed(root: HTMLElement, reduced: MediaQueryList)
     if (!(target instanceof HTMLLIElement)) return;
     target.removeAttribute('data-moving');
     if (target === spare) target.remove();
-  }, { signal });
-  control.addEventListener('click', () => {
-    paused = !paused;
-    control.textContent = paused ? 'Resume' : 'Pause';
-    control.setAttribute('aria-label', paused ? 'Resume notifications' : 'Pause notifications');
-    sync();
   }, { signal });
   reduced.addEventListener('change', sync, { signal });
   document.addEventListener('visibilitychange', sync, { signal });

@@ -103,7 +103,7 @@ test('preserves editorial content and controls without JavaScript', async ({ bro
   const notifications = design.getByRole('figure', { name: 'Illustrative Pathflow Acquisitions notifications' });
   await expect(notifications.getByRole('listitem')).toHaveCount(3);
   await expect(notifications).toContainText('Lead reactivated');
-  await expect(notifications.getByRole('button')).toBeHidden();
+  await expect(notifications.locator('figcaption, button')).toHaveCount(0);
   const editor = page.locator('[data-study="editor"]');
   await expect(editor.locator('[data-editor-transcript]')).toContainText('return { updates, conflicts, unchanged };');
   await expect(editor).toHaveAccessibleName('Illustrative TypeScript editor');
@@ -198,6 +198,7 @@ test('the cinematic stage reverses its shared photographic transform', async ({ 
   await expect(designActions).toBeInViewport({ ratio: 1 });
   const notifications = scene.locator('[data-study="acquisitions"]');
   await expect(notifications).toHaveCSS('opacity', '1');
+  await expect(notifications.locator('figcaption, button')).toHaveCount(0);
   await expect(notifications).toBeInViewport({ ratio: 1 });
   await expect(notifications).toHaveAttribute('data-notifications-playing', '');
   await expect(notifications.getByText('Appointment booked')).toBeVisible();
@@ -268,7 +269,6 @@ test('reduced motion uses the composed editorial sections in reading order', asy
   const notifications = page.locator('[data-study="acquisitions"]');
   await expect(notifications.getByRole('listitem')).toHaveCount(3);
   await expect(notifications).not.toHaveAttribute('data-notifications-playing', '');
-  await expect(notifications.getByRole('button')).toBeHidden();
 });
 
 test('a mouse-wheel step eases the artwork while the browser scrolls normally', async ({ page }, testInfo) => {

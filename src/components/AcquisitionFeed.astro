@@ -19,10 +19,6 @@ import { acquisitionEvents, visibleEventCount } from '../scene/acquisition-event
       </li>
     ))}
   </ol>
-  <figcaption>
-    <span>Illustrative activity</span>
-    <button type="button" data-notification-toggle aria-label="Pause notifications" hidden>Pause</button>
-  </figcaption>
 </figure>
 
 <script>
@@ -129,23 +125,6 @@ import { acquisitionEvents, visibleEventCount } from '../scene/acquisition-event
     font: 0.65rem / 1 var(--mono);
   }
   .notification-copy span { grid-column: 1 / -1; }
-  .acquisition-study figcaption {
-    min-height: 1.95rem;
-    padding-top: 0.55rem;
-    padding-right: 0.875rem;
-    color: #b7c7d8;
-    font-size: 0.67rem;
-  }
-  .acquisition-study button {
-    pointer-events: auto;
-    font: inherit;
-    color: inherit;
-    border: 0;
-    padding: 0.2rem 0.35rem;
-    background: #101b2b;
-    cursor: pointer;
-  }
-  .acquisition-study button:hover { color: #fff; }
   @media (prefers-reduced-motion: reduce) {
     .acquisition-notification[data-moving] { animation: none; }
     .notification-surface { translate: none; transition: none; }
