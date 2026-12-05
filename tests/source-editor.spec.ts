@@ -19,11 +19,18 @@ test('the source editor continues, changes files and resumes where it paused', a
   expect(await content.textContent()).not.toBe(initial);
   expect(await page.evaluate(() => window.scrollY)).toBe(initialY);
 
-  await editor.getByRole('button', { name: 'Pause code writing' }).click();
+  const pause = editor.getByRole('button', { name: 'Pause code writing' });
+  await expect(pause).toHaveCSS('clip-path', 'inset(50%)');
+  await pause.press('Enter');
+  const resume = editor.getByRole('button', { name: 'Resume code writing' });
+  await expect(resume).toBeFocused();
+  await expect(resume).toHaveCSS('clip-path', 'none');
   const paused = await content.textContent();
   await page.clock.runFor(2500);
   expect(await content.textContent()).toBe(paused);
-  await editor.getByRole('button', { name: 'Resume code writing' }).click();
+  await resume.press('Enter');
+  await pause.evaluate(button => (button as HTMLButtonElement).blur());
+  await expect(pause).toHaveCSS('clip-path', 'inset(50%)');
   await page.clock.runFor(38_000);
   await expect(content.locator('.editor-file-break').first()).toHaveText('workflow.ts');
   await expect(filename).not.toHaveText('reconcile.ts');

@@ -211,8 +211,7 @@ export function mountSourceEditor(root: HTMLElement) {
 
   control.addEventListener('click', () => {
     paused = !paused;
-    control.textContent = paused ? 'Resume' : 'Pause';
-    control.setAttribute('aria-label', paused ? 'Resume code writing' : 'Pause code writing');
+    control.textContent = paused ? 'Resume code writing' : 'Pause code writing';
     sync();
   }, { signal });
   reduced.addEventListener('change', sync, { signal });

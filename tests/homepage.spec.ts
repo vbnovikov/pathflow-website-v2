@@ -96,7 +96,8 @@ test('preserves editorial content and controls without JavaScript', async ({ bro
   }
   const editor = page.locator('[data-study="editor"]');
   await expect(editor.locator('[data-editor-transcript]')).toContainText('return { updates, conflicts, unchanged };');
-  await expect(editor.getByText('Illustrative code session')).toBeVisible();
+  await expect(editor).toHaveAccessibleName('Illustrative TypeScript editor');
+  await expect(editor.locator('figcaption, .editor-frame button')).toHaveCount(0);
   await expect(editor.locator('[data-editor-pause]')).toBeHidden();
   await expect(page.locator('[data-study="monitor"], [data-study="relief"]')).toHaveCount(0);
   await page.locator('label[for="view-flow"]').click();
