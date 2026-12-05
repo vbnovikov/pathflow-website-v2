@@ -161,9 +161,10 @@ export function mountDirector(root: HTMLElement, manual = false) {
       paintStudy(element, pose);
     }
     const returnMotion = to.id === 'return' ? motion : 0;
+    const openingHold = frames.find(frame => frame.id === 'opening-hold')?.at ?? 0.035;
     const opening = to.id === 'return'
       ? smooth(clamp((t - 0.45) / 0.55))
-      : 1 - smooth(clamp((progress - 0.035) / 0.145));
+      : 1 - smooth(clamp((progress - openingHold) / 0.095));
     if (openingProducts) {
       openingProducts.style.setProperty('--copy-opacity', opening.toFixed(3));
       toggleLinks(openingProducts, opening > 0.42);

@@ -137,6 +137,8 @@ test('the development inspector exports parameters', async ({ page }) => {
 
 test('the cinematic stage reverses its shared photographic transform', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'mobile', 'The mobile page uses static editorial chapters.');
+  test.setTimeout(40_000);
+  await page.setViewportSize({ width: 1280, height: 650 });
   await page.goto('/');
   const scene = page.locator('[data-cinema]');
   await expect(scene).toHaveAttribute('data-cinematic', 'on');
@@ -146,18 +148,38 @@ test('the cinematic stage reverses its shared photographic transform', async ({ 
     start: node.getBoundingClientRect().top + window.scrollY - Number.parseFloat(getComputedStyle(node.querySelector<HTMLElement>('[data-stage]')!).top),
     distance: (node as HTMLElement).offsetHeight - node.querySelector<HTMLElement>('[data-stage]')!.offsetHeight,
   }));
-  async function scrub(progress: number) {
-    await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), travel.start + travel.distance * progress);
+  async function settleAt(progress: number) {
     await expect.poll(() => scene.evaluate((node, target) => {
       const { progress: current, targetProgress } = (node as HTMLElement).dataset;
       return Math.abs(Number(targetProgress) - target) < 0.002 && current === targetProgress;
     }, progress)).toBe(true);
   }
+  async function scrub(progress: number) {
+    await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), travel.start + travel.distance * progress);
+    await settleAt(progress);
+  }
+  async function wheel(steps: number[]) {
+    let y = await page.evaluate(() => window.scrollY);
+    for (const step of steps) {
+      y += step;
+      await page.mouse.wheel(0, step);
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(y);
+      await settleAt((y - travel.start) / travel.distance);
+    }
+  }
+
+  await page.mouse.move(12, 20);
   await expect(scene.locator('[data-opening-products] [data-product]')).toHaveCount(6);
-  const opening = await scene.locator('[data-photo]').evaluateAll(planes => planes.map(plane => {
+  const photoPose = () => scene.locator('[data-photo]').evaluateAll(planes => planes.map(plane => {
     const style = (plane as HTMLElement).style;
     return [style.transform, style.getPropertyValue('--photo-crop'), style.opacity, style.zIndex];
   }));
+  const opening = await photoPose();
+  await wheel([120]);
+  await expect(scene.locator('[data-copy="intro"]')).toHaveCSS('opacity', '1');
+  await expect(scene.locator('[data-opening-products]')).toHaveCSS('opacity', '1');
+  expect(await photoPose()).toEqual(opening);
+
   await scrub(frameAt('design'));
   const recomposed = await mountain.evaluate(node => node.style.transform);
   await expect(scene).toHaveAttribute('data-chapter', 'Design');
@@ -173,6 +195,14 @@ test('the cinematic stage reverses its shared photographic transform', async ({ 
   await expect(monitor).toHaveCSS('opacity', '1');
   await expect(monitor).toBeInViewport({ ratio: 1 });
   await expect(scene.locator('[data-scene]')).toHaveAttribute('data-relief', '');
+  const monitorPose = await monitor.getAttribute('style');
+  const monitorPhoto = await mountain.evaluate(node => node.style.transform);
+  await wheel([120, 120]);
+  await expect(scene.locator('[data-copy="systems"]')).toHaveCSS('opacity', '1');
+  await expect(monitor).toHaveAttribute('style', monitorPose!);
+  expect(await mountain.evaluate(node => node.style.transform)).toBe(monitorPhoto);
+  await wheel([-120]);
+  await expect(monitor).toHaveAttribute('style', monitorPose!);
   await scrub(frameAt('monitor-hold'));
   await expect(monitor).toHaveCSS('opacity', '1');
   await scrub(frameAt('swell'));
@@ -187,10 +217,7 @@ test('the cinematic stage reverses its shared photographic transform', async ({ 
   await expect(scene).toHaveAttribute('data-chapter', 'Introduction');
   await expect(scene.locator('[data-copy="intro"]')).toHaveCSS('opacity', '1');
   await expect(scene.locator('[data-opening-products]')).toHaveCSS('opacity', '1');
-  expect(await scene.locator('[data-photo]').evaluateAll(planes => planes.map(plane => {
-    const style = (plane as HTMLElement).style;
-    return [style.transform, style.getPropertyValue('--photo-crop'), style.opacity, style.zIndex];
-  }))).toEqual(opening);
+  expect(await photoPose()).toEqual(opening);
   await scrub(frameAt('design'));
   expect(await mountain.evaluate(node => node.style.transform)).toBe(recomposed);
   expect(await mountain.locator('img').evaluate(node => (node as HTMLImageElement).currentSrc)).toBe(image);
