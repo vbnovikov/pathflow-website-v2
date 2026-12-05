@@ -22,6 +22,16 @@
 .chapter-copy h2 em { font-weight: 400; color: #d7e2f0; }
 .chapter-copy p { max-width: 36ch; margin-bottom: 0; color: #d2ddea; font-size: clamp(1rem, 1.4vw, 1.22rem); }
 .chapter-actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1.5rem; margin-top: 1.75rem; }
+.cinema-design h2 em { display: block; }
+.acquisitions-summary {
+  display: block;
+  max-width: 36ch;
+  margin-top: 1rem;
+  color: #d2ddea;
+  font: 400 clamp(1rem, 1.4vw, 1.22rem) / 1.55 'Manrope Variable', sans-serif;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
 .cinema-resolution { display: block; background: #0b1422; }
 
 .chapter-visual {

@@ -12,6 +12,7 @@ const { manual = false } = Astro.props;
 const openingProducts = products.filter(product => product.gallery);
 const openingPanels = openingProducts.slice(0, 3);
 const openingIndex = openingProducts.slice(3);
+const acquisitionsUrl = products.find(product => product.id === 'acquisitions')?.destination;
 const productLink = (product: typeof openingProducts[number]) => product.directLink && product.destination
   ? { href: product.destination, target: '_blank', rel: 'noopener' }
   : { href: `${manual ? '/' : ''}#${product.id}` };
@@ -82,8 +83,14 @@ const productLink = (product: typeof openingProducts[number]) => product.directL
 
     <section class="cinema-chapter cinema-design" aria-labelledby="design-title">
       <div class="chapter-copy" data-copy="design">
-        <h2 id="design-title">Designed to<br /><em>be remembered.</em></h2>
-        <p>Distinctive websites, digital experiences and visual identities built with precision and purpose.</p>
+        <h2 id="design-title">Reactivate <em>dormant leads,</em>{' '}
+          <span class="acquisitions-summary">automate follow-up and book more appointments through intelligent customer acquisition and CRM automation.</span>
+        </h2>
+        {acquisitionsUrl && (
+          <div class="chapter-actions" data-copy-actions>
+            <a class="text-link" href={acquisitionsUrl} target="_blank" rel="noopener">Explore Pathflow Acquisitions <span aria-hidden="true">↗</span></a>
+          </div>
+        )}
       </div>
       <div class="chapter-visual design-visual" aria-hidden="true">
         <img src={photographicAssets.architecture} alt="" loading="lazy" width="440" height="293" />

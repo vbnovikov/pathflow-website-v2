@@ -27,7 +27,6 @@ export function mountDirector(root: HTMLElement, manual = false) {
   const stage = root.querySelector<HTMLElement>('[data-stage]');
   if (!stage) return;
   const surface = stage;
-  const introLinks = surface.querySelector<HTMLElement>('[data-copy="intro"] [data-copy-actions]');
   let settings = defaultSequence;
   let progress = 0;
   let width = 1;
@@ -38,11 +37,15 @@ export function mountDirector(root: HTMLElement, manual = false) {
   let easeTo: ReturnType<typeof gsap.quickTo> | undefined;
   let lastChapter = '';
 
-  const overlays = copyNames.map(name => ({
-    name,
-    element: stage.querySelector<HTMLElement>(`[data-copy="${name}"]`),
-    pose: { ...settings.frames[0]!.copy[name] },
-  }));
+  const overlays = copyNames.map(name => {
+    const element = stage.querySelector<HTMLElement>(`[data-copy="${name}"]`);
+    return {
+      name,
+      element,
+      actions: element?.querySelector<HTMLElement>('[data-copy-actions]') ?? null,
+      pose: { ...settings.frames[0]!.copy[name] },
+    };
+  });
   const studies = studyNames.map(name => ({
     name,
     element: stage.querySelector<HTMLElement>(`[data-study="${name}"]`),
@@ -147,11 +150,10 @@ export function mountDirector(root: HTMLElement, manual = false) {
       blend(pose, from.planes[name], to.planes[name], motion);
       paintPlane(element, pose, ratio);
     }
-    for (const { name, element, pose } of overlays) {
+    for (const { name, element, actions, pose } of overlays) {
       blendCopy(pose, from.copy[name], to.copy[name], t);
       paintCopy(element, pose);
-      const links = name === 'intro' ? introLinks : name === 'resolve' ? resolutionLinks : null;
-      toggleLinks(links, pose.opacity > 0.42);
+      toggleLinks(actions, pose.opacity > 0.42);
     }
     for (const { name, element, pose } of studies) {
       blend(pose, from.studies[name], to.studies[name], motion);
@@ -233,7 +235,6 @@ export function mountDirector(root: HTMLElement, manual = false) {
     if (!raf) raf = requestAnimationFrame(tickPointer);
   }
   const pointer = trackPointer(surface, schedulePointer);
-  const resolutionLinks = surface.querySelector<HTMLElement>('[data-copy="resolve"] [data-copy-actions]');
   const resetFocus = () => queueMicrotask(() => {
     if (sceneFrames.has(surface)) paint();
   });

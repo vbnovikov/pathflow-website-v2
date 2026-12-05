@@ -94,6 +94,10 @@ test('preserves editorial content and controls without JavaScript', async ({ bro
   for (const chapter of ['design-title', 'flow-title', 'systems-title', 'orbit-title', 'resolution-title']) {
     await expect(page.locator(`#${chapter}`)).toBeVisible();
   }
+  await expect(page.locator('#design-title')).toHaveText('Reactivate dormant leads, automate follow-up and book more appointments through intelligent customer acquisition and CRM automation.');
+  const acquisitions = page.locator('.cinema-design').getByRole('link', { name: 'Explore Pathflow Acquisitions' });
+  await expect(acquisitions).toHaveAttribute('href', 'https://getpathflow.com/acquisitions/');
+  await expect(acquisitions).toHaveAttribute('target', '_blank');
   const editor = page.locator('[data-study="editor"]');
   await expect(editor.locator('[data-editor-transcript]')).toContainText('return { updates, conflicts, unchanged };');
   await expect(editor).toHaveAccessibleName('Illustrative TypeScript editor');
@@ -179,12 +183,17 @@ test('the cinematic stage reverses its shared photographic transform', async ({ 
   await expect(scene.locator('[data-opening-products]')).toHaveCSS('opacity', '1');
   expect(await photoPose()).toEqual(opening);
 
+  const designActions = scene.locator('.cinema-design [data-copy-actions]');
+  await expect(designActions).toHaveAttribute('inert', '');
   await scrub(frameAt('design'));
   const recomposed = await mountain.evaluate(node => node.style.transform);
   await expect(scene).toHaveAttribute('data-chapter', 'Design');
+  await expect(designActions).not.toHaveAttribute('inert');
+  await expect(designActions).toBeInViewport({ ratio: 1 });
   await expect(scene.locator('[data-study="project"]')).toHaveCSS('opacity', '1');
   await scrub(frameAt('relief'));
   await expect(scene).toHaveAttribute('data-chapter', 'Computation');
+  await expect(designActions).toHaveAttribute('inert', '');
   await expect(scene.locator('[data-scene]')).toHaveAttribute('data-relief', '');
   expect(await mountain.evaluate(node => node.style.transform)).not.toBe(recomposed);
   const editor = scene.locator('[data-study="editor"]');
