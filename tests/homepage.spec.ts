@@ -52,6 +52,27 @@ test('the hero fills the opening viewport and navigation stays above the content
   await expect(navigation).toBeInViewport();
 });
 
+test('refreshing from the product wall returns to the opening hero', async ({ page }) => {
+  const homepage = '/?ref=refresh';
+  const hero = page.getByRole('heading', { name: 'Technology designed around your business.' });
+  const products = page.getByRole('heading', { name: 'Pathflow products' });
+  await page.goto(homepage);
+
+  await products.scrollIntoViewIfNeeded();
+  await expect(products).toBeInViewport();
+  await page.reload();
+  await expect(hero).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Products' }).click();
+  await expect(page).toHaveURL(`${homepage}#products`);
+  await expect(products).toBeInViewport();
+  await page.reload();
+  await expect(page).toHaveURL(homepage);
+  await expect(hero).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test('product panels respond to keyboard focus', async ({ page }) => {
   const acquisitionsURL = 'https://getpathflow.com/acquisitions/';
   await page.context().route(acquisitionsURL, route => route.fulfill({ body: 'Pathflow Acquisitions' }));

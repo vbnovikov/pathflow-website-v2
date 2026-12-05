@@ -20,7 +20,20 @@ const { home = false, ...seo } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080f1a" />
     {home && <script is:inline>
-      if (window.location.hash) {
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (navigation?.type === 'reload') {
+        if (window.location.hash) {
+          const url = new URL(window.location.href);
+          url.hash = '';
+          history.replaceState(history.state, '', url);
+        }
+        const resetScroll = () => {
+          if (window.scrollY && !window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+        };
+        // Browsers can restore the saved position as the document finishes loading.
+        document.addEventListener('readystatechange', resetScroll, { once: true });
+        window.addEventListener('pageshow', () => requestAnimationFrame(resetScroll), { once: true });
+      } else if (window.location.hash) {
         const root = document.documentElement;
         root.dataset.initialFragment = '';
         // Let the browser land on the initial section before enabling animated navigation.
