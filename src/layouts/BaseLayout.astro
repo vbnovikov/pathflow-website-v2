@@ -19,6 +19,16 @@ const { home = false, ...seo } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080f1a" />
+    {home && <script is:inline>
+      if (window.location.hash) {
+        const root = document.documentElement;
+        root.dataset.initialFragment = '';
+        // Let the browser land on the initial section before enabling animated navigation.
+        window.addEventListener('load', () => {
+          requestAnimationFrame(() => requestAnimationFrame(() => { delete root.dataset.initialFragment; }));
+        }, { once: true });
+      }
+    </script>}
     <link rel="icon" href="/pf_black_transparent.png" type="image/png" />
     <link rel="icon" href="/pf_transparent.png" type="image/png" media="(prefers-color-scheme: dark)" />
     <link rel="alternate" type="application/rss+xml" title="Pathflow Resources" href="https://getpathflow.com/feed.xml" />
