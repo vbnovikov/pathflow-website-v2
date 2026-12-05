@@ -1,0 +1,168 @@
+---
+import type { ApprovedClient } from '../content/clients';
+
+interface Props { clients: readonly ApprovedClient[]; id: string }
+const { clients, id } = Astro.props;
+const heading = `${id}-title`;
+---
+
+{clients.length > 0 && (
+  <section class="client-reel" {id} aria-labelledby={heading} data-client-reel>
+    <h2 class="visually-hidden" id={heading}>Selected clients &amp; projects</h2>
+    <div class="reel-window" data-reel-window tabindex="0" role="group" aria-label="Client and project logos">
+      <div class="reel-track" data-reel-track>
+        <ul class="reel-roster" data-reel-roster role="list">
+          {clients.map(({ name, logo, opticalWidth, relationship }) => {
+            const min = Math.round(opticalWidth * 0.8);
+            const fluid = (opticalWidth / 14.4).toFixed(3);
+            const max = Math.round(opticalWidth * 1.3);
+            return (
+              <li style={`--mark-width:clamp(${min}px, ${fluid}vw, ${max}px)`} data-relationship={relationship}>
+                <img class="reel-mark" src={logo.src} alt={name} width={logo.width} height={logo.height}
+                  loading="lazy" decoding="async" draggable="false" />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  const pixelsPerSecond = 41;
+  const automatic = matchMedia('(min-width: 800px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-client-reel]')) {
+    const viewport = root.querySelector<HTMLElement>('[data-reel-window]')!;
+    const track = root.querySelector<HTMLElement>('[data-reel-track]')!;
+    const roster = root.querySelector<HTMLElement>('[data-reel-roster]')!;
+    const events = new AbortController();
+    const { signal } = events;
+    let copies: HTMLElement[] = [];
+    let movement: Animation | undefined;
+    let distance = 0;
+    let duration = 0;
+    let visible = false;
+
+    function syncPlayback() {
+      if (!movement) return;
+      if (!visible || document.hidden) movement.pause();
+      else if (movement.playState !== 'running') movement.play();
+    }
+
+    function duplicate() {
+      const copy = roster.cloneNode(true) as HTMLElement;
+      copy.removeAttribute('data-reel-roster');
+      copy.dataset.reelCopy = '';
+      copy.setAttribute('aria-hidden', 'true');
+      return copy;
+    }
+
+    function clearCopies() {
+      for (const copy of copies) copy.remove();
+      copies = [];
+    }
+
+    function configure() {
+      if (!automatic.matches) {
+        movement?.cancel();
+        movement = undefined;
+        clearCopies();
+        delete root.dataset.reelAnimated;
+        viewport.tabIndex = 0;
+        return;
+      }
+
+      root.dataset.reelAnimated = '';
+      viewport.tabIndex = -1;
+      const nextDistance = roster.getBoundingClientRect().width;
+      if (nextDistance <= 0) return;
+      const count = Math.ceil(viewport.clientWidth / nextDistance) + 1;
+      if (copies.length !== count) {
+        clearCopies();
+        copies = Array.from({ length: count }, duplicate);
+        roster.before(copies[0]!);
+        roster.after(...copies.slice(1));
+      }
+      if (movement && Math.abs(distance - nextDistance) < 0.01) return;
+
+      const phase = movement ? (Number(movement.currentTime) % duration) / duration : 0;
+      movement?.cancel();
+      distance = nextDistance;
+      duration = distance * 1000 / pixelsPerSecond;
+      movement = track.animate([
+        { transform: `translateX(${-distance}px)` },
+        { transform: `translateX(${-2 * distance}px)` },
+      ], { duration, iterations: Infinity, easing: 'linear' });
+      movement.pause();
+      movement.currentTime = phase * duration;
+      syncPlayback();
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? false;
+      syncPlayback();
+    });
+    const dimensions = new ResizeObserver(configure);
+    observer.observe(viewport);
+    dimensions.observe(viewport);
+    dimensions.observe(roster);
+
+    automatic.addEventListener('change', configure, { signal });
+    document.addEventListener('visibilitychange', syncPlayback, { signal });
+    window.addEventListener('pagehide', event => {
+      if (event.persisted) return;
+      events.abort();
+      observer.disconnect();
+      dimensions.disconnect();
+      movement?.cancel();
+    }, { signal });
+    configure();
+  }
+</script>
+
+<style>
+  .client-reel {
+    --reel-gap: clamp(2.3rem, 4.4vw, 6.5rem);
+    padding-block: clamp(0.75rem, 1.4vw, 1.65rem) clamp(1rem, 2.4vw, 2.125rem);
+    background: radial-gradient(ellipse at 50% 45%, transparent 25%, #070c1475 76%, #070c14a6 100%);
+    border-block-start: 1px solid #8197b324;
+  }
+  .reel-window {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+  .reel-window::-webkit-scrollbar { display: none; }
+  .reel-window:focus-visible { outline-offset: -2px; }
+  .reel-track {
+    display: flex;
+    inline-size: max-content;
+    padding-inline: var(--gutter);
+  }
+  .reel-roster {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-block-size: clamp(5.25rem, 6.6vw, 7.5rem);
+    gap: var(--reel-gap);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .reel-mark {
+    inline-size: var(--mark-width);
+    block-size: auto;
+    opacity: 0.74;
+  }
+  [data-reel-animated] .reel-window {
+    --edge: clamp(3rem, 7vw, 8rem);
+    overflow: clip;
+    mask-image: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+  }
+  [data-reel-animated] .reel-roster { padding-inline-end: var(--reel-gap); }
+  @media (max-width: 799px), (hover: none), (pointer: coarse) {
+    .client-reel { --reel-gap: clamp(1.65rem, 5.4vw, 2.6rem); }
+  }
+</style>
