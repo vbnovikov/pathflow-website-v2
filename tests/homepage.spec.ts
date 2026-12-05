@@ -18,7 +18,8 @@ test('renders the homepage and navigates to content', async ({ page }) => {
   await expect(page.locator('[data-product]')).toHaveCount(6);
   await page.getByRole('link', { name: 'Explore Pathflow', exact: true }).click();
   await expect(page).toHaveURL(/#work$/);
-  await expect(page.getByRole('heading', { name: 'Farm Financing Ontario' })).toBeVisible();
+  await expect(page.locator('[data-client-reel]')).toBeInViewport();
+  await expect(page.getByRole('heading', { name: 'Farm Financing Ontario' })).toHaveCount(0);
   await navigation.getByRole('link', { name: 'Products' }).click();
   await expect(page).toHaveURL(/#products$/);
   await expect(page.getByRole('heading', { name: 'Pathflow products' })).toBeVisible();
@@ -26,6 +27,9 @@ test('renders the homepage and navigates to content', async ({ page }) => {
   await expect(page).toHaveURL(/#resources$/);
   await expect(page.getByRole('heading', { name: 'Engineering journal' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await navigation.getByRole('link', { name: 'Work' }).click();
+  await expect(page).toHaveURL(/\/work\/$/);
+  await expect(page.locator('main a[href="/work/farm-financing-ontario/"]')).toBeVisible();
 });
 
 test('the hero fills the opening viewport and navigation stays above the content', async ({ page }, info) => {
@@ -110,10 +114,7 @@ test('preserves editorial content and controls without JavaScript', async ({ bro
   await expect(editor.locator('figcaption, .editor-frame button')).toHaveCount(0);
   await expect(editor.locator('[data-editor-pause]')).toBeHidden();
   await expect(page.locator('[data-study="monitor"], [data-study="relief"]')).toHaveCount(0);
-  await page.locator('label[for="view-flow"]').click();
-  await expect(page.getByText('From inquiry to CRM')).toBeVisible();
-  await expect(page.getByText('Accepted inquiries reach Cashly CRM', { exact: false })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Visit the Farm Financing Ontario website' })).toBeHidden();
+  await expect(page.locator('.case-study')).toHaveCount(0);
   await page.getByText('Data engineering & migration', { exact: true }).click();
   await expect(page.getByText('Map, clean and move business data', { exact: false })).toBeVisible();
   await expect(page.getByRole('link', { name: /How to Connect Website Lead Forms/ })).toBeVisible();

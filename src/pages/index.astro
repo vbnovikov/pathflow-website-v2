@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AmbientField from '../components/AmbientField.astro';
 import CinematicIntro from '../components/CinematicIntro.astro';
 import ClientReel from '../components/ClientReel.astro';
-import FeaturedWork from '../components/FeaturedWork.astro';
 import PrecisionCTA from '../components/PrecisionCTA.astro';
 import ProductGallery from '../components/ProductGallery.astro';
 import { approvedClients } from '../content/clients';
@@ -16,8 +15,8 @@ const description = 'Pathflow designs and builds websites, custom software, busi
 <BaseLayout {title} {description} canonical="/" home>
   <AmbientField slot="environment" />
   <CinematicIntro />
+  <span id="work" class="fragment-anchor" aria-hidden="true"></span>
   <ClientReel id="clients" clients={approvedClients} />
-  <FeaturedWork />
 
   <section class="capabilities section-shell" id="solutions" aria-labelledby="solutions-title">
     <div class="section-lead">

@@ -5,7 +5,7 @@ export const bookingUrl =
 
 export const navigation = [
   { label: 'Solutions', anchor: '#solutions', path: '/solutions/' },
-  { label: 'Work', anchor: '#work', path: '/work/' },
+  { label: 'Work', anchor: '/work/', path: '/work/' },
   { label: 'Products', anchor: '#products', path: '/products/' },
   { label: 'Resources', anchor: '#resources', path: '/resources/' },
   { label: 'Company', anchor: '#company', path: '/#company' },

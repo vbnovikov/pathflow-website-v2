@@ -14,7 +14,7 @@ test('the approved logo roster is available without JavaScript', async ({ browse
       const sections = [...section.parentElement!.children].filter(child => child.matches('[data-cinema], section'));
       const index = sections.indexOf(section);
       return [sections[index - 1]?.hasAttribute('data-cinema'), sections[index + 1]?.id];
-    })).toEqual([true, 'work']);
+    })).toEqual([true, 'solutions']);
 
     const logos = await reel.getByRole('img').evaluateAll(images => images.map(node => {
       const image = node as HTMLImageElement;
