@@ -53,13 +53,20 @@ test('rotates through the 3D exhibits by drag, click, controls and keyboard', as
   await page.getByLabel('Reflection intensity').fill('0.25');
   await expect(page.locator('output[for="gallery-reflection"]')).toHaveText('0.25');
 
-  await page.route(acquisitionsURL, route => route.fulfill({ body: 'Pathflow Acquisitions' }));
+  await page.context().route(acquisitionsURL, route => route.fulfill({ body: 'Pathflow Acquisitions' }));
   await page.goto(galleryPath);
   await expect(gallery).toHaveAttribute('data-view', '3d');
   await expect(gallery).toHaveAttribute('data-selected', 'acquisitions');
   const opening = (await stage.boundingBox())!;
-  await stage.click({ position: { x: opening.width / 2, y: opening.height * 0.43 } });
-  await expect(page).toHaveURL(acquisitionsURL);
+  const [product] = await Promise.all([
+    page.waitForEvent('popup'),
+    stage.click({ position: { x: opening.width / 2, y: opening.height * 0.43 } }),
+  ]);
+  await expect(product).toHaveURL(acquisitionsURL);
+  await product.close();
+  const [keyboardProduct] = await Promise.all([page.waitForEvent('popup'), stage.press('Enter')]);
+  await expect(keyboardProduct).toHaveURL(acquisitionsURL);
+  await expect(page).toHaveURL(/\/lab\/product-gallery\/?$/);
 });
 
 test('mobile uses native horizontal touch interaction and keeps vertical scrolling', async ({ page }, info) => {
@@ -78,7 +85,13 @@ test('mobile uses native horizontal touch interaction and keeps vertical scrolli
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await page.getByRole('button', { name: /Documents/ }).click();
   await expect(gallery).toHaveAttribute('data-selected', 'documents');
-  await expect(page.getByRole('link', { name: 'Visit Pathflow Documents' })).toHaveAttribute('href', documentsURL);
+  await page.context().route(documentsURL, route => route.fulfill({ body: 'Pathflow Documents' }));
+  const [product] = await Promise.all([
+    page.waitForEvent('popup'),
+    page.getByRole('link', { name: 'Visit Pathflow Documents' }).click(),
+  ]);
+  await expect(product).toHaveURL(documentsURL);
+  await expect(page).toHaveURL(/\/lab\/product-gallery\/?$/);
   expect(requests.some(url => url.includes('/gallery/room.ts'))).toBe(false);
 });
 
@@ -120,9 +133,13 @@ test('keeps the full catalogue available without JavaScript and under reduced mo
   await expect(gallery).toHaveAttribute('data-selected', 'forms');
   await expect(page.getByRole('link', { name: 'View Forms on the flagship' })).toHaveAttribute('href', '/#forms');
   const index = page.getByRole('navigation', { name: 'Exhibit index' });
-  await page.route(acquisitionsURL, route => route.fulfill({ body: 'Pathflow Acquisitions' }));
-  await index.getByRole('link', { name: 'Acquisitions', exact: true }).click();
-  await expect(page).toHaveURL(acquisitionsURL);
+  await page.context().route(acquisitionsURL, route => route.fulfill({ body: 'Pathflow Acquisitions' }));
+  const [product] = await Promise.all([
+    page.waitForEvent('popup'),
+    index.getByRole('link', { name: 'Acquisitions', exact: true }).click(),
+  ]);
+  await expect(product).toHaveURL(acquisitionsURL);
+  await expect(page).toHaveURL(/\/lab\/product-gallery\/?$/);
 });
 
 test('the wall browses automatically and can be paused', async ({ page }, info) => {

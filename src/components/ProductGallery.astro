@@ -7,6 +7,7 @@ const { lab = false } = Astro.props;
 const total = String(exhibits.length).padStart(2, '0');
 const instructionsId = lab ? 'gallery-lab-instructions' : 'products-gallery-instructions';
 const Heading = lab ? 'h2' : 'h3';
+const newTab = { target: '_blank', rel: 'noopener' };
 ---
 
 <div class="gallery" data-gallery data-gallery-lab={lab ? true : undefined}>
@@ -33,16 +34,16 @@ const Heading = lab ? 'h2' : 'h3';
             <figure class="exhibit-cover">
               <img src={product.cover} alt="" width="540" height="810" decoding="async" loading={lab && index === 0 ? 'eager' : 'lazy'} />
               <span aria-hidden="true" class="print-title">{product.name}</span>
-              {product.directHref && <a class="exhibit-cover-link" href={product.directHref} aria-label={`Explore Pathflow ${product.name}`}></a>}
+              {product.directHref && <a class="exhibit-cover-link" href={product.directHref} {...newTab} aria-label={`Explore Pathflow ${product.name}`}></a>}
             </figure>
             <div class="exhibit-detail">
               <div>
                 <p class="exhibit-purpose">{product.purpose}</p>
-                <Heading>{product.directHref ? <a href={product.directHref}>{product.name}</a> : product.name}</Heading>
+                <Heading>{product.directHref ? <a href={product.directHref} {...newTab}>{product.name}</a> : product.name}</Heading>
               </div>
               <div class="exhibit-copy">
                 <p>{product.description}</p>
-                {product.href ? <a href={product.href}>Visit Pathflow {product.name} <span aria-hidden="true">↗</span></a> : lab && (
+                {product.href ? <a href={product.href} {...newTab}>Visit Pathflow {product.name} <span aria-hidden="true">↗</span></a> : lab && (
                   <a href={`/#${product.id}`}>View {product.name} on the flagship <span aria-hidden="true">↗</span></a>
                 )}
               </div>
@@ -66,7 +67,7 @@ const Heading = lab ? 'h2' : 'h3';
         const Control = product.directHref ? 'a' : 'button';
         return (
           <li>
-            <Control href={product.directHref} type={product.directHref ? undefined : 'button'} data-gallery-index={index}>
+            <Control {...(product.directHref ? { href: product.directHref, ...newTab } : { type: 'button' })} data-gallery-index={index}>
               <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {product.name}
             </Control>
           </li>

@@ -358,7 +358,7 @@ export function mountGallery(root: HTMLElement) {
     if (direction) select(active + direction, direction);
     else if (event.key === 'Home') select(0);
     else if (event.key === 'End') select(cards.length - 1);
-    else if (event.key === 'Enter' && directHref) window.location.assign(directHref);
+    else if (event.key === 'Enter' && directHref) window.open(directHref, '_blank', 'noopener');
     else return;
     event.preventDefault();
   }, { signal });
@@ -411,7 +411,7 @@ export function mountGallery(root: HTMLElement) {
       return;
     }
     const directHref = cards[picked]?.dataset.directHref;
-    if (directHref) window.location.assign(directHref);
+    if (directHref) window.open(directHref, '_blank', 'noopener');
     else rotation.select(picked);
   }
 

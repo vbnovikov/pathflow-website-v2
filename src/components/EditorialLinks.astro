@@ -1,13 +1,13 @@
 ---
-interface Item { name: string; description?: string; href: string; detail?: string }
+interface Item { name: string; description?: string; href: string; detail?: string; newTab?: boolean }
 interface Props { items: Item[] }
 const { items } = Astro.props;
 ---
 
 <ul class="editorial-list">
-  {items.map(({ name, description, href, detail }) => (
+  {items.map(({ name, description, href, detail, newTab }) => (
     <li>
-      <a href={href}>
+      <a href={href} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined}>
         <span class="editorial-item-title">{name}</span>
         {description && <span class="editorial-item-description">{description}</span>}
         <span class="editorial-item-arrow" aria-hidden="true">↗</span>

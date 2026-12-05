@@ -23,7 +23,9 @@ test('editorial pages provide document navigation and readable content without J
 test('the public catalogue and journal link to the right owners', async ({ page, request }) => {
   await page.goto('/products/');
   await expect(page.getByRole('link', { name: /Acquisitions/ })).toHaveAttribute('href', 'https://getpathflow.com/acquisitions/');
+  await expect(page.getByRole('link', { name: /Acquisitions/ })).toHaveAttribute('target', '_blank');
   await expect(page.getByRole('link', { name: /Documents/ })).toHaveAttribute('href', '/solutions/documents/');
+  await expect(page.getByRole('link', { name: /Documents/ })).toHaveAttribute('target', '_blank');
   await expect(page.getByRole('link', { name: /Pathfinder/ })).toHaveCount(0);
   await expect(page.locator('img[srcset]')).toHaveCount(1);
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Resources' }).click();
