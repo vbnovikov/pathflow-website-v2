@@ -1,4 +1,4 @@
-﻿.cinema { --cinema-travel: 238svh; }
+﻿.cinema { --cinema-travel: 278svh; }
 .cinema-stage { position: relative; isolation: isolate; }
 .cinema-field, .cinema-mist, .cinema-skip, .photo-alpineDetail, .photo-surface > .photo-analysis, .contours-fallback { display: none; }
 
@@ -124,7 +124,7 @@
 
 .cinema[data-cinematic='on'] {
   --cinema-height: var(--hero-height);
-  height: calc(var(--cinema-height) + clamp(720px, var(--cinema-travel), 2160px));
+  height: calc(var(--cinema-height) + clamp(720px, var(--cinema-travel), 2520px));
 }
 .cinema[data-cinematic='on'] .cinema-stage {
   position: sticky;

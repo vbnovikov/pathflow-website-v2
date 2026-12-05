@@ -255,7 +255,7 @@ test('a mouse-wheel step eases the artwork while the browser scrolls normally', 
   await expect(scene).toHaveAttribute('data-cinematic', 'on');
   await page.evaluate(() => document.fonts.ready);
   await page.mouse.move(12, 210);
-  const observations = scene.evaluate(node => new Promise<{ y: number; progress: number; target: number }[]>(resolve => {
+  const observations = scene.evaluate((node, settleAfter) => new Promise<{ y: number; progress: number; target: number }[]>(resolve => {
     const samples: { y: number; progress: number; target: number }[] = [];
     const start = performance.now();
     let scrolled = 0;
@@ -263,11 +263,11 @@ test('a mouse-wheel step eases the artwork while the browser scrolls normally', 
       const { progress, targetProgress } = (node as HTMLElement).dataset;
       samples.push({ y: window.scrollY, progress: Number(progress), target: Number(targetProgress) });
       if (!scrolled && window.scrollY > 0) scrolled = now;
-      if (scrolled ? now - scrolled > 850 : now - start > 2500) resolve(samples);
+      if (scrolled ? now - scrolled > settleAfter : now - start > 2500) resolve(samples);
       else requestAnimationFrame(record);
     }
     requestAnimationFrame(record);
-  }));
+  }), defaultSequence.scrub * 1000 + 300);
   await page.mouse.wheel(0, 460);
   const samples = await observations;
   const settled = samples.at(-1)!;

@@ -114,8 +114,8 @@ const transactionMonitor: Composition = {
 };
 
 export const defaultSequence: SequenceSettings = {
-  travel: 238,
-  scrub: 0.55,
+  travel: 278,
+  scrub: 0.84,
   pointer: 0.68,
   pointerRadius: 0.24,
   density: 21,
