@@ -82,6 +82,8 @@
   overflow: hidden;
 }
 .exhibit-cover img { width: 100%; height: 100%; object-fit: cover; }
+.exhibit-cover-link { position: absolute; inset: 0; z-index: 2; }
+.exhibit-cover-link:focus-visible { outline-offset: -5px; }
 .exhibit-cover::after {
   content: '';
   position: absolute;
@@ -102,6 +104,7 @@
 .exhibit-detail { padding: 1rem 0; }
 .exhibit-purpose { margin: 0 0 0.35rem; color: var(--exhibit-ink); }
 .exhibit-detail :is(h2, h3) { font-size: clamp(2.55rem, 5vw, 4rem); }
+.exhibit-detail :is(h2, h3) a:hover { color: var(--exhibit-ink); }
 .gallery:not([data-view='3d']) .exhibit-detail :is(h2, h3) { font-size: clamp(2.55rem, 4vw, 3.3rem); }
 .exhibit-copy { color: var(--haze); font-size: 0.88rem; line-height: 1.6; }
 .exhibit-copy > p { margin: 0 0 0.48rem; }
@@ -141,14 +144,14 @@
 }
 .gallery[data-controls] .gallery-controls { display: flex; }
 .gallery-controls > span { min-width: 4.2rem; text-align: center; color: var(--haze); }
-.gallery-controls button, .gallery-index button {
+.gallery-controls button, .gallery-index :is(button, a) {
   background: none;
   border: 0;
   color: var(--paper);
   cursor: pointer;
 }
 .gallery-controls button { width: 2.75rem; height: 2.75rem; padding: 0; font-size: 1.38rem; }
-.gallery-controls button:hover, .gallery-index button:hover { color: #b9d8f4; }
+.gallery-controls button:hover, .gallery-index :is(button, a):hover { color: #b9d8f4; }
 .gallery-index { display: none; }
 .gallery[data-controls] .gallery-index { display: block; border-top: 1px solid var(--rule); }
 .gallery-index ol {
@@ -159,7 +162,9 @@
   gap: 0.15rem clamp(0.8rem, 3vw, 3rem);
   list-style: none;
 }
-.gallery-index button {
+.gallery-index :is(button, a) {
+  display: inline-flex;
+  align-items: center;
   min-height: 2.25rem;
   padding: 0.32rem 0;
   border-bottom: 1px solid transparent;
@@ -168,8 +173,8 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
-.gallery-index button span { padding-right: 0.24rem; color: #8da4bb; }
-.gallery-index button[aria-current] { border-bottom-color: #abc7df; color: var(--paper); }
+.gallery-index :is(button, a) span { padding-right: 0.38rem; color: #8da4bb; }
+.gallery-index [aria-current] { border-bottom-color: #abc7df; color: var(--paper); }
 
 .gallery-sr {
   margin: 0;
@@ -183,7 +188,7 @@
 
 @media (max-width: 799px) {
   .gallery-controls { justify-content: start; }
-  .gallery-index button { min-height: 2.75rem; }
+  .gallery-index :is(button, a) { min-height: 2.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

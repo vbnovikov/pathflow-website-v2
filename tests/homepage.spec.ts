@@ -45,14 +45,15 @@ test('the hero fills the opening viewport and navigation stays above the content
 });
 
 test('product panels respond to keyboard focus', async ({ page }) => {
+  const acquisitionsURL = 'https://getpathflow.com/acquisitions/';
+  await page.route(acquisitionsURL, route => route.fulfill({ body: 'Pathflow Acquisitions' }));
   await page.goto('/');
   const panel = page.locator('[data-product="acquisitions"]');
   await panel.focus();
   await expect(panel).toBeFocused();
   await expect(page.locator('[data-scene]')).toHaveAttribute('data-active', 'acquisitions');
   await panel.press('Enter');
-  await expect(page).toHaveURL(/#acquisitions$/);
-  await expect(page.locator('#acquisitions')).toBeVisible();
+  await expect(page).toHaveURL(acquisitionsURL);
 });
 
 test('the portfolio showcase opens the exhibit named by a product link', async ({ page }, info) => {

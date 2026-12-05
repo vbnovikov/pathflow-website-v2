@@ -42,6 +42,7 @@ const products = defineCollection({
     maturity: z.enum(['published', 'draft', 'experimental']),
     availability: z.enum(['public', 'account-required', 'unverified']),
     destination: z.url({ protocol: /^https$/ }).optional(),
+    directLink: z.boolean().optional(),
     source: z.url({ protocol: /^https$/ }).optional(),
     application: z.url({ protocol: /^https$/ }).optional(),
     pricing: z.url({ protocol: /^https$/ }).optional(),
@@ -49,7 +50,9 @@ const products = defineCollection({
     gallery: z.boolean(),
   }).refine(product => product.maturity !== 'published' ||
     (product.availability !== 'unverified' && product.destination && product.source),
-  'Published products require a verified public destination and evidence.'),
+  'Published products require a verified public destination and evidence.')
+    .refine(product => !product.directLink || (product.maturity === 'published' && product.destination),
+      'Direct product links require a published destination.'),
 });
 
 export const collections = {

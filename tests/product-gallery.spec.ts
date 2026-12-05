@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { CDPSession } from '@playwright/test';
 
 const galleryPath = '/lab/product-gallery';
+const acquisitionsURL = 'https://getpathflow.com/acquisitions/';
 const documentsURL = 'https://getpathflow.com/solutions/documents/';
 
 async function swipe(client: CDPSession, fromX: number, fromY: number, dx: number, dy: number) {
@@ -51,6 +52,14 @@ test('rotates through the 3D exhibits by drag, click, controls and keyboard', as
   await page.getByText('Scene controls').click();
   await page.getByLabel('Reflection intensity').fill('0.25');
   await expect(page.locator('output[for="gallery-reflection"]')).toHaveText('0.25');
+
+  await page.route(acquisitionsURL, route => route.fulfill({ body: 'Pathflow Acquisitions' }));
+  await page.goto(galleryPath);
+  await expect(gallery).toHaveAttribute('data-view', '3d');
+  await expect(gallery).toHaveAttribute('data-selected', 'acquisitions');
+  const opening = (await stage.boundingBox())!;
+  await stage.click({ position: { x: opening.width / 2, y: opening.height * 0.43 } });
+  await expect(page).toHaveURL(acquisitionsURL);
 });
 
 test('mobile uses native horizontal touch interaction and keeps vertical scrolling', async ({ page }, info) => {
@@ -96,7 +105,9 @@ test('keeps the full catalogue available without JavaScript and under reduced mo
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const staticPage = await context.newPage();
   await staticPage.goto(galleryPath);
-  await expect(staticPage.getByRole('list', { name: 'Pathflow exhibits' }).getByRole('link')).toHaveCount(6);
+  await expect(staticPage.locator('.exhibit-copy').getByRole('link')).toHaveCount(6);
+  await expect(staticPage.getByRole('link', { name: 'Explore Pathflow Acquisitions' })).toHaveAttribute('href', acquisitionsURL);
+  await expect(staticPage.getByRole('heading', { name: 'Acquisitions' }).getByRole('link')).toHaveAttribute('href', acquisitionsURL);
   await expect(staticPage.getByRole('link', { name: 'Visit Pathflow Documents' })).toHaveAttribute('href', documentsURL);
   await context.close();
 
@@ -107,4 +118,8 @@ test('keeps the full catalogue available without JavaScript and under reduced mo
   await page.getByRole('button', { name: 'Previous product' }).click();
   await expect(gallery).toHaveAttribute('data-selected', 'forms');
   await expect(page.getByRole('link', { name: 'View Forms on the flagship' })).toHaveAttribute('href', '/#forms');
+  const index = page.getByRole('navigation', { name: 'Exhibit index' });
+  await page.route(acquisitionsURL, route => route.fulfill({ body: 'Pathflow Acquisitions' }));
+  await index.getByRole('link', { name: 'Acquisitions', exact: true }).click();
+  await expect(page).toHaveURL(acquisitionsURL);
 });

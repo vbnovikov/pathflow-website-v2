@@ -11,6 +11,8 @@ const { manual = false } = Astro.props;
 const openingProducts = products.filter(product => product.gallery);
 const openingPanels = openingProducts.slice(0, 3);
 const openingIndex = openingProducts.slice(3);
+const productLink = (product: typeof openingProducts[number]) =>
+  (product.directLink ? product.destination : undefined) ?? `${manual ? '/' : ''}#${product.id}`;
 ---
 
 <div class="cinema" data-cinema data-manual={manual ? '' : undefined}>
@@ -51,7 +53,7 @@ const openingIndex = openingProducts.slice(3);
         <div class="opening-products" data-opening-products role="group" aria-label="Pathflow product ecosystem">
           {openingPanels.map(product => (
             <div class={`panel-mount panel-${product.id}`}>
-              <a href={`${manual ? '/' : ''}#${product.id}`} class="product-panel" data-product={product.id}>
+              <a href={productLink(product)} class="product-panel" data-product={product.id}>
                 <span class="panel-title">{product.name}</span>
                 <span class="panel-purpose">{product.purpose}</span>
                 <span class="panel-light" aria-hidden="true"></span>
@@ -60,7 +62,7 @@ const openingIndex = openingProducts.slice(3);
           ))}
           <div class="product-index">
             {openingIndex.map(product => (
-              <a href={`${manual ? '/' : ''}#${product.id}`} data-product={product.id} aria-label={`${product.name}: ${product.purpose}`}>
+              <a href={productLink(product)} data-product={product.id} aria-label={`${product.name}: ${product.purpose}`}>
                 {product.name}<span class="panel-light" aria-hidden="true"></span>
               </a>
             ))}

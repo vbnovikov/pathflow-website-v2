@@ -20,7 +20,7 @@ export function mountGallery(root: HTMLElement) {
   const status = root.querySelector<HTMLElement>('[data-gallery-status]');
   const counter = root.querySelector<HTMLElement>('[data-gallery-counter]');
   const cards = [...root.querySelectorAll<HTMLElement>('[data-exhibit]')];
-  const indexLinks = [...root.querySelectorAll<HTMLButtonElement>('[data-gallery-index]')];
+  const indexLinks = [...root.querySelectorAll<HTMLElement>('[data-gallery-index]')];
   if (!stage || !canvas || !catalog || !cards.length) return;
   const surface = stage;
   const track = catalog;
@@ -258,11 +258,14 @@ export function mountGallery(root: HTMLElement) {
   }, { signal });
 
   root.addEventListener('keydown', event => {
-    if (event.target !== surface && !(event.target instanceof HTMLButtonElement)) return;
+    if (event.target !== surface && !(event.target instanceof HTMLButtonElement) &&
+      !(event.target instanceof HTMLAnchorElement && event.target.hasAttribute('data-gallery-index'))) return;
+    const directHref = event.target === surface ? cards[active]?.dataset.directHref : undefined;
     const direction = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
     if (direction) select(active + direction, direction);
     else if (event.key === 'Home') select(0);
     else if (event.key === 'End') select(cards.length - 1);
+    else if (event.key === 'Enter' && directHref) window.location.assign(directHref);
     else return;
     event.preventDefault();
   }, { signal });
@@ -308,7 +311,12 @@ export function mountGallery(root: HTMLElement) {
       return;
     }
     const picked = room?.pick(event.clientX, event.clientY);
-    if (picked === null || picked === undefined) rotation.release(0);
+    if (picked === null || picked === undefined) {
+      rotation.release(0);
+      return;
+    }
+    const directHref = cards[picked]?.dataset.directHref;
+    if (directHref) window.location.assign(directHref);
     else rotation.select(picked);
   }
 

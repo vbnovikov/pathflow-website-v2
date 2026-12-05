@@ -14,6 +14,7 @@ export type Exhibit = {
   cover: string;
   ink: string;
   href?: string;
+  directHref?: string;
 };
 
 const treatments = {
@@ -28,6 +29,6 @@ const treatments = {
 export const exhibits: Exhibit[] = products.filter(product => product.gallery).map(product => {
   const artwork = treatments[product.id as keyof typeof treatments];
   if (!artwork) throw new Error(`Missing gallery artwork for ${product.id}`);
-  const { id, name, purpose, description, destination } = product;
-  return { id, name, purpose, description, ...artwork, href: destination };
+  const { id, name, purpose, description, destination, directLink } = product;
+  return { id, name, purpose, description, ...artwork, href: destination, directHref: directLink ? destination : undefined };
 });
