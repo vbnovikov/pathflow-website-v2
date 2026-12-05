@@ -142,11 +142,20 @@ test('keeps the full catalogue available without JavaScript and under reduced mo
   await expect(page).toHaveURL(/\/lab\/product-gallery\/?$/);
 });
 
-test('the wall browses automatically and can be paused', async ({ page }, info) => {
-  await page.goto(galleryPath);
-  const gallery = page.locator('[data-gallery]');
-  await expect(gallery).toHaveAttribute('data-view', info.project.name === 'mobile' ? 'static' : '3d');
+test('the homepage wall runs while idle, resumes after manual browsing and can be paused', async ({ page }, info) => {
+  test.setTimeout(45_000);
+  await page.goto('/#products');
+  const gallery = page.locator('#products [data-gallery]');
+  const mobile = info.project.name === 'mobile';
+  await expect(gallery).toHaveAttribute('data-view', mobile ? 'static' : '3d');
+  const display = gallery.locator(mobile ? '[data-gallery-catalog]' : '[data-gallery-stage]');
+  await display.scrollIntoViewIfNeeded();
+  if (!mobile) await display.hover();
   await expect(gallery).toHaveAttribute('data-selected', 'dataloader', { timeout: 16_000 });
+
+  await gallery.getByRole('button', { name: 'Next product' }).click();
+  await expect(gallery).toHaveAttribute('data-selected', 'documents');
+  await expect(gallery).toHaveAttribute('data-selected', 'conversations', { timeout: 16_000 });
 
   const playback = gallery.locator('[data-gallery-autoplay]');
   await playback.click();

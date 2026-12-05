@@ -48,7 +48,6 @@ export function mountGallery(root: HTMLElement) {
   let resumeTimer = 0;
   let lastDriftFrame = 0;
   let mobileDirection = 1;
-  let hover = false;
   let autoplay = true;
   let active = 0;
   let arrival = 1;
@@ -59,8 +58,9 @@ export function mountGallery(root: HTMLElement) {
 
   function canAutoplay() {
     const focused = document.activeElement;
+    const keyboardBrowsing = focused !== playback && root.contains(focused) && focused?.matches(':focus-visible');
     return autoplay && !disposed && !contextLost && !document.hidden && !reduced.matches &&
-      !hover && !resumeTimer && !gesture && (focused === playback || !root.contains(focused));
+      !resumeTimer && !gesture && !keyboardBrowsing;
   }
 
   function invalidate() {
@@ -215,7 +215,7 @@ export function mountGallery(root: HTMLElement) {
     track.tabIndex = -1;
     rotation.select(active, true);
     announce(active);
-    holdAutoplay();
+    syncAutoplay();
     resize();
     if (inView && pendingFragment === window.location.hash && pendingFragment === `#${cards[active]!.id}`) {
       surface.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -320,19 +320,10 @@ export function mountGallery(root: HTMLElement) {
     holdAutoplay();
   };
   track.addEventListener('pointerdown', resumeNativeScroll, { passive: true, signal });
-  track.addEventListener('wheel', resumeNativeScroll, { passive: true, signal });
+  track.addEventListener('wheel', event => {
+    if (event.deltaX || (event.shiftKey && event.deltaY)) resumeNativeScroll();
+  }, { passive: true, signal });
   track.addEventListener('focusin', resumeNativeScroll, { signal });
-  for (const area of [surface, track]) {
-    area.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'touch') return;
-      hover = true;
-      syncAutoplay();
-    }, { signal });
-    area.addEventListener('pointerleave', () => {
-      hover = false;
-      syncAutoplay();
-    }, { signal });
-  }
   root.addEventListener('focusin', syncAutoplay, { signal });
   root.addEventListener('focusout', () => queueMicrotask(syncAutoplay), { signal });
   playback?.addEventListener('click', () => {
