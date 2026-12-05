@@ -5,6 +5,7 @@ import { caseStudy } from '../content/homepage';
 import PathflowMark from './PathflowMark.astro';
 import PhotoAnnotation from './PhotoAnnotation.astro';
 import PrecisionCTA from './PrecisionCTA.astro';
+import TransactionMonitor from './TransactionMonitor.astro';
 
 interface Props { manual?: boolean }
 const { manual = false } = Astro.props;
@@ -106,6 +107,7 @@ const productLink = (product: typeof openingProducts[number]) => product.directL
         <img src="/images/alpine-tones.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
         <figcaption><span>Alpine tonal study</span><span>Contours derived from the photograph</span></figcaption>
       </figure>
+      <TransactionMonitor />
     </section>
 
     <section class="cinema-chapter cinema-flow" aria-labelledby="flow-title">

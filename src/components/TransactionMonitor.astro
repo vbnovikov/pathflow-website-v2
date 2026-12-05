@@ -1,0 +1,192 @@
+---
+const summary = [
+  { label: 'Records scanned', value: '2,048' },
+  { label: 'Reconciled', value: '2,044' },
+  { label: 'Needs review', value: '04' },
+] as const;
+
+const trace = [
+  { time: '14:03:11', state: 'MATCH', action: 'Match record keys', count: '2,044' },
+  { time: '14:03:23', state: 'VERIFY', action: 'Verify field mapping', count: '2,044' },
+  { time: '14:03:41', state: 'WARN', action: 'Queue merge review', count: '04' },
+  { time: '14:03:58', state: 'COMPLETE', action: 'Commit verified records', count: '2,044' },
+] as const;
+
+const views = ['Operator', 'Transactions', 'Diagnostic', 'Performance Profile', 'Reviews', 'Execution Register'];
+---
+
+<figure class="study monitor-study" data-study="monitor">
+  <div class="monitor-panel">
+    <header class="monitor-header">
+      <div>
+        <p class="monitor-context">Dataloader <span aria-hidden="true">/</span> Migration Project</p>
+        <h3>Transaction Monitor</h3>
+      </div>
+      <p class="monitor-run"><span>Run 01</span><span>00:47 elapsed</span></p>
+    </header>
+
+    <dl class="monitor-route">
+      <div><dt>Source system</dt><dd>Source CRM</dd></div>
+      <div><dt>Destination system</dt><dd>Destination CRM</dd></div>
+    </dl>
+
+    <dl class="monitor-summary">
+      {summary.map(({ label, value }) => (
+        <div><dt>{label}</dt><dd>{value}</dd></div>
+      ))}
+    </dl>
+
+    <table class="monitor-trace">
+      <caption><span>Execution Register</span><span>UTC</span></caption>
+      <thead>
+        <tr><th scope="col">Time</th><th scope="col">State</th><th scope="col">Operation</th><th scope="col">Records</th></tr>
+      </thead>
+      <tbody>
+        {trace.map(({ time, state, action, count }) => (
+          <tr>
+            <td><time datetime={time}>{time}</time></td>
+            <td class="monitor-state" data-state={state}>{state}</td>
+            <td>{action}</td>
+            <td>{count}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <ul class="monitor-views" aria-label="Console views" role="list">
+      {views.map(view => <li aria-current={view === 'Execution Register' ? 'true' : undefined}>{view}</li>)}
+    </ul>
+  </div>
+  <figcaption>Illustrative migration run</figcaption>
+</figure>
+
+<style>
+  .monitor-study {
+    --monitor-rule: #8ea9c335;
+    --monitor-inset: clamp(0.65rem, 1.05vw, 1.1rem);
+    --monitor-muted: #b3c2d3;
+    font-variant-numeric: tabular-nums;
+  }
+  .monitor-panel {
+    color: #d8e4f0;
+    border: 1px solid #8199b374;
+    border-block-start-color: #a2b8cf9c;
+    background: linear-gradient(132deg, #172638, #0d1825 55%, #0a1520);
+    box-shadow: 0.4rem 1.1rem 2.8rem #02070ddd;
+  }
+  .monitor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.78rem var(--monitor-inset) 0.7rem;
+  }
+  .monitor-context, .monitor-run, .monitor-route dt, .monitor-summary dt,
+  .monitor-trace :is(th, caption), .monitor-views, figcaption {
+    font-size: 0.66rem;
+    line-height: 1.35;
+    letter-spacing: 0.055em;
+  }
+  .monitor-context {
+    margin: 0 0 0.29rem;
+    color: #acc5e0;
+    text-transform: uppercase;
+  }
+  .monitor-context span { padding-inline: 0.22rem; color: #748eaa; }
+  h3 {
+    margin: 0;
+    color: #f1f5fa;
+    font: 630 clamp(1.22rem, 1.7vw, 1.65rem) / 1.1 'Manrope Variable', sans-serif;
+    letter-spacing: -0.035em;
+  }
+  .monitor-run {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0;
+    flex: none;
+    text-align: end;
+    color: var(--monitor-muted);
+  }
+  .monitor-run span:first-child { color: #d5e4f4; }
+  .monitor-route, .monitor-summary {
+    display: grid;
+    margin: 0;
+    border-block-start: 1px solid var(--monitor-rule);
+  }
+  .monitor-route {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.46rem var(--monitor-inset);
+    background: #0b152179;
+  }
+  .monitor-route > div:last-child { justify-self: end; text-align: end; }
+  dt { color: var(--monitor-muted); }
+  dd { margin: 0; }
+  .monitor-route dd { margin-top: 0.1rem; color: #e4edf5; }
+  .monitor-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .monitor-summary > div { padding: 0.49rem var(--monitor-inset) 0.53rem; }
+  .monitor-summary > div + div { border-inline-start: 1px solid var(--monitor-rule); }
+  .monitor-summary dd {
+    margin-top: 0.12rem;
+    font-size: clamp(1.12rem, 1.6vw, 1.55rem);
+    line-height: 1.15;
+    color: #edf4fc;
+  }
+  .monitor-summary > div:last-child dd { color: #e9c891; }
+  .monitor-trace { width: 100%; border-collapse: collapse; text-align: start; }
+  .monitor-trace caption {
+    padding: 0.52rem var(--monitor-inset);
+    text-align: start;
+    border-block: 1px solid var(--monitor-rule);
+    color: #dae7f6;
+    background: #22344b66;
+    text-transform: uppercase;
+  }
+  .monitor-trace caption span:last-child { float: inline-end; color: var(--monitor-muted); }
+  .monitor-trace :is(th, td) {
+    padding: 0.38rem 0.35rem;
+    border-block-end: 1px solid var(--monitor-rule);
+    vertical-align: baseline;
+  }
+  .monitor-trace th { color: var(--monitor-muted); font-weight: 400; text-align: start; text-transform: uppercase; }
+  .monitor-trace :is(th, td):first-child { padding-inline-start: var(--monitor-inset); }
+  .monitor-trace :is(th, td):last-child { padding-inline-end: var(--monitor-inset); text-align: end; }
+  .monitor-trace tbody tr:nth-child(even) { background: #263b531f; }
+  .monitor-trace time { color: #b7c9dc; white-space: nowrap; }
+  .monitor-state { color: #b5d6ef; white-space: nowrap; }
+  .monitor-state[data-state='WARN'] { color: #e9c891; }
+  .monitor-state[data-state='COMPLETE'] { color: #b7dacd; }
+  .monitor-views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.78rem;
+    margin: 0;
+    padding: 0.16rem var(--monitor-inset) 0;
+    list-style: none;
+    color: var(--monitor-muted);
+    background: #08121d93;
+  }
+  .monitor-views li { padding-block: 0.37rem 0.45rem; }
+  .monitor-views [aria-current] { color: #e5f0fc; box-shadow: inset 0 -1px #9db7d2; }
+  figcaption { margin-top: 0.42rem; color: #becfdf; }
+
+  @media (min-width: 900px) and (max-height: 760px) {
+    .monitor-header { padding-block: 0.5rem; }
+    .monitor-route, .monitor-summary > div, .monitor-trace caption { padding-block: 0.33rem; }
+    .monitor-trace :is(th, td) { padding-block: 0.25rem; }
+    .monitor-views li { padding-block: 0.29rem; }
+  }
+  @media (max-width: 520px) {
+    .monitor-trace { table-layout: fixed; }
+    .monitor-trace :is(th, td):first-child { width: 4.55rem; }
+    .monitor-trace :is(th, td):nth-child(2) { width: 4.35rem; }
+    .monitor-trace :is(th, td):last-child { width: 3.75rem; }
+    .monitor-views li { padding-block: 0.27rem 0.35rem; }
+  }
+  @media (max-width: 360px) {
+    .monitor-header { display: grid; gap: 0.45rem; }
+    .monitor-run { display: flex; gap: 0.85rem; text-align: start; }
+    .monitor-trace :is(th, td):last-child { display: none; }
+  }
+</style>

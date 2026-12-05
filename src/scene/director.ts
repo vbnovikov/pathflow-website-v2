@@ -123,6 +123,7 @@ export function mountDirector(root: HTMLElement, manual = false) {
     element.style.setProperty('--study-y', `${pose.y.toFixed(2)}%`);
     element.style.setProperty('--study-width', `${pose.width.toFixed(2)}%`);
     element.style.setProperty('--study-opacity', pose.opacity.toFixed(3));
+    element.style.visibility = pose.opacity < 0.004 ? 'hidden' : '';
   }
 
   function toggleLinks(element: HTMLElement | null, visible: boolean) {

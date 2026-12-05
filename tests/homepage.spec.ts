@@ -94,6 +94,13 @@ test('preserves editorial content and controls without JavaScript', async ({ bro
   for (const chapter of ['design-title', 'flow-title', 'systems-title', 'orbit-title', 'resolution-title']) {
     await expect(page.locator(`#${chapter}`)).toBeVisible();
   }
+  const monitor = page.locator('[data-study="monitor"]');
+  await expect(monitor.getByRole('heading', { name: 'Transaction Monitor' })).toBeVisible();
+  await expect(monitor.getByRole('table', { name: /Execution Register/ }).locator('tbody tr')).toHaveCount(4);
+  await expect(monitor).toContainText('Source CRM');
+  await expect(monitor).toContainText('Destination CRM');
+  await expect(monitor).toContainText('Illustrative migration run');
+  await expect(monitor).not.toContainText(/LeadSquared|GoHighLevel|PF-DL-/i);
   await page.locator('label[for="view-flow"]').click();
   await expect(page.getByText('From inquiry to CRM')).toBeVisible();
   await expect(page.getByText('Accepted inquiries reach Cashly CRM', { exact: false })).toBeVisible();
@@ -159,8 +166,18 @@ test('the cinematic stage reverses its shared photographic transform', async ({ 
   await expect(scene).toHaveAttribute('data-chapter', 'Computation');
   await expect(scene.locator('[data-scene]')).toHaveAttribute('data-relief', '');
   expect(await mountain.evaluate(node => node.style.transform)).not.toBe(recomposed);
+  const monitor = scene.locator('[data-study="monitor"]');
+  await expect(monitor).toBeHidden();
+  await scrub(frameAt('monitor'));
+  await expect(scene).toHaveAttribute('data-chapter', 'Computation');
+  await expect(monitor).toHaveCSS('opacity', '1');
+  await expect(monitor).toBeInViewport({ ratio: 1 });
+  await expect(scene.locator('[data-scene]')).toHaveAttribute('data-relief', '');
+  await scrub(frameAt('monitor-hold'));
+  await expect(monitor).toHaveCSS('opacity', '1');
   await scrub(frameAt('swell'));
   await expect(scene).toHaveAttribute('data-chapter', 'Flow');
+  await expect(monitor).toBeHidden();
   await expect(scene.locator('[data-study="intake"]')).toHaveCSS('opacity', '1');
   await scrub(frameAt('orbit'));
   await expect(scene).toHaveAttribute('data-chapter', 'Orbit');
@@ -195,6 +212,7 @@ test('reduced motion uses the composed editorial sections in reading order', asy
   const headings = await page.locator('.cinema-chapter h2').evaluateAll(elements => elements.map(element => element.id));
   expect(headings).toEqual(['design-title', 'systems-title', 'flow-title', 'orbit-title', 'resolution-title']);
   await expect(page.getByText('Contours derived from the photograph')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Transaction Monitor' })).toBeVisible();
 });
 
 test('a mouse-wheel step eases the artwork while the browser scrolls normally', async ({ page }, testInfo) => {

@@ -2,7 +2,7 @@
 
 export const chapterNames = ['Introduction', 'Design', 'Computation', 'Flow', 'Orbit', 'Resolution'] as const;
 export const copyNames = ['intro', 'design', 'systems', 'flow', 'orbit', 'resolve'] as const;
-export const studyNames = ['project', 'relief', 'intake'] as const;
+export const studyNames = ['project', 'relief', 'intake', 'monitor'] as const;
 
 export type PlanePose = {
   x: number; y: number; width: number; height: number;
@@ -57,7 +57,7 @@ const field = (light: number, analysis: number, mist: number, grid: number, draf
   ({ light, analysis, mist, grid, draft, current, route, map });
 const study = (x: number, y: number, width: number, opacity = 0): StudyPose => ({ x, y, width, opacity });
 const studies = (project = study(18, 46, 35), relief = study(64, 62, 29), intake = study(42, 73, 48)): Composition['studies'] =>
-  ({ project, relief, intake });
+  ({ project, relief, intake, monitor: study(52, 42, 44) });
 
 function text(active: typeof copyNames[number], x?: number, y?: number): Composition['copy'] {
   const positions: Record<typeof copyNames[number], CopyPose> = {
@@ -88,6 +88,25 @@ const opening: Composition = {
   }),
   copy: text('intro', 0, 0),
   studies: studies(),
+};
+
+const transactionMonitor: Composition = {
+  id: 'monitor', label: 'Transaction monitor', chapter: 'Computation', at: 0.51,
+  camera: camera(0.045, 0.055, 8.12, 38.5, 0.01),
+  field: field(0.8, 0.58, 0.12, 0.5, 0.24, 0, 0.2),
+  planes: layout({
+    mountains: [44, 9, 49, 45, 0.91, 5, 0.54, 0.39, 0, 1, 1, 0.78],
+    alpineDetail: [31, 53, 27, 24, 0.63, 4, 0.29, 0.8, -0.6, 1.35, 3],
+    architecture: [7, 10, 24, 33, 0.38, 5, 0.64, 0.35, -0.3, 1, -1],
+    road: [16, 65, 27, 20, 0.46, 8, 0.45, 0.58, 0, 1, 0],
+    ocean: [76, 73, 18, 14, 0.35, 2, 0.7],
+    clouds: [71, 5, 26, 28, 0.24],
+    terrain: [63, 42, 34, 46, 0.59, 5, 0.65, 0.5, 0, 1, 0],
+    earth: [76, 74, 21, 15, 0.26],
+    topography: [38, 51, 41, 34, 0.5, 0, 0.61],
+  }),
+  copy: text('systems', 6, 30),
+  studies: { ...studies(), relief: study(60, 63, 34, 0.61), monitor: study(47, 27, 47, 1) },
 };
 
 export const defaultSequence: SequenceSettings = {
@@ -151,6 +170,12 @@ export const defaultSequence: SequenceSettings = {
       }),
       copy: text('systems', 6, 30),
       studies: studies(study(36, 52, 27), study(61, 58, 28, 1)),
+    },
+    transactionMonitor,
+    {
+      ...transactionMonitor,
+      id: 'monitor-hold', label: 'Reconciliation review', at: 0.56,
+      studies: { ...transactionMonitor.studies, monitor: study(46.5, 28, 47.5, 1) },
     },
     {
       id: 'swell', label: 'Currents and operational handoffs', chapter: 'Flow', at: 0.63,
