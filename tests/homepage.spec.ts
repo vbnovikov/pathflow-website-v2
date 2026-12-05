@@ -11,7 +11,8 @@ function startsBelowNavigation(element: Element) {
 
 test('renders the homepage and navigates to content', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Your business. One connected system.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Technology designed around your business.' })).toBeVisible();
+  await expect(page.locator('.hero-description')).toHaveText('Pathflow develops software products, designs and builds websites, and engineers custom solutions for business automation, CRM integration and data engineering.');
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(navigation).toBeVisible();
   await expect(page.locator('[data-product]')).toHaveCount(6);
@@ -84,7 +85,7 @@ test('the portfolio showcase opens the exhibit named by a product link', async (
 test('preserves editorial content and controls without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await context.newPage(); await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Your business. One connected system.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Technology designed around your business.' })).toBeVisible();
   await expect(page.locator('[data-scene]')).toHaveAttribute('data-render', 'fallback');
   await expect(page.locator('[data-product]')).toHaveCount(6);
   await expect(page.locator('[data-cinematic="on"]')).toHaveCount(0);

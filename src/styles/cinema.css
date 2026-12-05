@@ -251,7 +251,7 @@
 
 @media (max-width: 790px) {
   .cinema .ecosystem { height: clamp(18rem, 95vw, 32rem); margin-top: 1.65rem; }
-  .cinema .hero > .ecosystem { flex: 1 0 clamp(15rem, min(75vw, 41svh), 29rem); height: auto; }
+  .cinema .hero > .ecosystem { flex: 1 0 clamp(12rem, min(75vw, 31svh), 29rem); height: auto; }
   .cinema .photo-mountains { inset: 1% 0 auto 11%; height: 81%; }
   .cinema .photo-architecture { height: 54%; }
   .cinema .photo-road { top: 59%; height: 33%; }
@@ -277,7 +277,7 @@
 
 @media (max-width: 790px) and (max-height: 740px) {
   .cinema:not([data-manual]) .hero .panel-acquisitions { top: 25%; }
-  .cinema:not([data-manual]) .hero .panel-dataloader { top: 43%; }
+  .cinema:not([data-manual]) .hero .panel-dataloader { top: min(27%, calc(100% - 11rem)); left: 4%; width: min(34%, 10rem); }
   .cinema:not([data-manual]) .hero :is(.panel-documents, .product-index) { top: auto; bottom: 1.95rem; }
   .cinema:not([data-manual]) .hero .product-index a { min-height: 1.65rem; }
 }
